@@ -1,7 +1,6 @@
 <script>
     import { getContext } from "svelte";
-    import { SwitchCtrl, ChoiceCtrl, Option } from "$lib/ui/ctrls";
-    import Icon from "$lib/ui/Icon.svelte";
+    import { Icon } from "@svelte/einkui/icon";
     import CharacterCtrl from "./Character.svelte";
     import schema from "$lib/schemas/character.schema.json"
     import { recursiveDefaults } from "$lib/schemas"
@@ -9,6 +8,7 @@
     import Paran from "$lib/characters/paran.json";
     import Yiig from "$lib/characters/yiig.json";
     import { current, characters } from "$lib/characters";
+    import { Button } from "@svelte/einkui/button";
 
     let stats = getContext("stats");
     let prefs = getContext("prefs");
@@ -90,25 +90,35 @@
 
 <div class=page>
     <Icon 
-        file="/assets/logo.svg"
-        font-size=15rem
+        src="/assets/logo.svg#root"
+        size=15rem
         color="var(--text-on-base)"
     />
     
     <CharacterCtrl />
-    <!-- <SwitchCtrl 
-        bind:value={prefs.edit}
-        labels={{
-            NO: "Play",
-            YES: "Edit"
-        }}
-        edit
-    /> -->
     <div class=file-ctrls>
         <!-- <button onclick={newCharacter}>New Character</button> -->
-        <button onclick={loadCharacter}>Import Character</button>
-        <button onclick={saveCharacter}>Export Character</button>
-        <button onclick={resetCharacters}>Reset characters</button>
+        <Button
+            label="Import Character"
+            onclick={loadCharacter}
+            comfy
+            stretch
+            center
+        />
+        <Button
+            label="Export Character"
+            onclick={saveCharacter}
+            comfy
+            stretch
+            center
+        />
+        <Button
+            label="Reset Character"
+            onclick={resetCharacters}
+            comfy
+            stretch
+            center
+        />
     </div>
 </div>
 
@@ -128,15 +138,4 @@
         flex-direction: column;
         gap: .5rem;
     }
-
-    button {
-        background-color: var(--crust);
-        color: var(--text-on-crust);
-        border-radius: .5rem;
-        padding: .5rem 1rem;
-        border: none;
-        outline: none;
-    }
-
-    
 </style>

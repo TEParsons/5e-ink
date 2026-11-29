@@ -1,9 +1,10 @@
 <script>
     import { getContext } from "svelte";
-    import { SlotsCtrl } from "$lib/ui/ctrls";
+    import { SlotsSlider } from "@svelte/einkui/slider";
     import { getTotalSlots, getAdvancements, sentenceCase } from "$lib/utils";
     import Spell from "./Spell.svelte"
     import SpellStatsCtrl from "./SpellStatsCtrl.svelte";
+    import { Array, ArrayItem } from "@svelte/einkui/array";
 
     let stats = getContext("stats");
     let prefs = getContext("prefs");
@@ -13,40 +14,49 @@
     <SpellStatsCtrl />
 
     <div class=level-header>
-        <h2>Cantrips</h2>
+        <h3>Cantrips</h3>
     </div>
-    <div class=spell-list>
+    <Array
+        flush
+    >
         {#each getAdvancements(stats) as advancement}
             {#each Object.keys(advancement.casting?.cantrips || []) as i}
-                <Spell 
-                    bind:spell={advancement.casting.cantrips[i]}
-                />
+                <ArrayItem>
+                    <Spell 
+                        bind:spell={advancement.casting.cantrips[i]}
+                    />
+                </ArrayItem>
             {/each}
         {/each}
-    </div>
-
+    </Array>
     {#each Object.keys(stats.current.spellslots) as level}
         {#if stats.current.spellslots[level] !== undefined}
             <div class=level-header>
-                <h2>
+                <h3>
                     {`${sentenceCase(level)} level`}
-                </h2>
-                <SlotsCtrl 
-                    bind:used={stats.current.spellslots[level]}
+                </h3>
+                <SlotsSlider 
+                    bind:value={stats.current.spellslots[level]}
                     total={getTotalSlots(stats, level)}
+                    inverse
+                    round
                 />
             </div>
-            <div class=spell-list>
+            <Array
+                flush
+            >
                 {#each getAdvancements(stats) as advancement}
                     {#each Object.entries(advancement.casting?.spells || []) as [i, spell]}
                         {#if spell.level === level}
-                            <Spell 
-                                bind:spell={advancement.casting.spells[i]}
-                            />
+                            <ArrayItem>
+                                <Spell 
+                                    bind:spell={advancement.casting.spells[i]}
+                                />
+                            </ArrayItem>
                         {/if}
                     {/each}
                 {/each}
-            </div>
+        </Array>
         {/if}
     {/each}
 </div>

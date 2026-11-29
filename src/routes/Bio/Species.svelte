@@ -1,9 +1,9 @@
 <script>
-    import { ChoiceCtrl, Option, TextCtrl } from "$lib/ui/ctrls";
-    import Choice from "$lib/ui/ctrls/Choice.svelte";
+    import { TextCtrl } from "$lib/ui/ctrls";
     import { getContext } from "svelte";
 
     let stats = getContext("stats");
+    let edit = getContext("edit");
 
     let species = {
         dragonborn: {
@@ -114,30 +114,29 @@
 </script>
 
 <div class=species-ctrl>
-<Choice
-    label="Species"
-    bind:value={stats.species.name}
-    onselect={(evt, index, data) => {
-        Object.assign(stats.species, data)
-    }}
->
-    {#each Object.entries(species) as [label, specie]}
-        <Option
-            index={label}
-            data={specie}
-        >
-            {label[0].toUpperCase() + label.slice(1)}
-        </Option>
-    {/each}
-    {#if !(stats.species.name in species)}
-        <Option
-            index={stats.species.name}
-            data={stats.species.name}
-        >
-            {stats.species.name[0].toUpperCase() + stats.species.name.slice(1)}
-        </Option>
-    {/if}
-</Choice>
+{#if edit}
+    <Select
+        bind:selection={stats.species.name}
+        onselect={(evt, value) => {
+            Object.assign(stats.species, species[value])
+        }}
+    >
+        {#each Object.keys(species) as value}
+            <Option
+                value={value}
+                label={label[0].toUpperCase() + label.slice(1)}
+            />
+        {/each}
+        {#if !(stats.species.name in species)}
+            <Option
+                value={stats.species.name}
+                label={stats.species.name[0].toUpperCase() + stats.species.name.slice(1)}
+            />
+        {/if}
+    </Select>
+{:else}
+    {stats.species.name[0].toUpperCase() + stats.species.name.slice(1)}
+{/if}
 
 {#if stats.species.subtype}
     (

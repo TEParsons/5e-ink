@@ -1,7 +1,7 @@
 <script>
     import { getContext } from "svelte";
     import TextCtrl from "./Text.svelte";
-    import NumberCtrl from "./Number.svelte";
+    import { NumberInput } from "@svelte/einkui/input";
 
     let prefs = getContext("prefs")
 
@@ -27,7 +27,7 @@
                     />
                 {/if}
                 {#if valType === "number"}
-                    <NumberCtrl 
+                    <NumberInput 
                         bind:value={value[i]} 
                         edit
                     />

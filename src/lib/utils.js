@@ -330,3 +330,22 @@ export function getScore(stats, key) {
 
     return base
 }
+
+
+export function getMaxHealth(stats) {
+    // get total levels
+    let lvl = totalLevels(stats.class)
+    // start at con * lvl
+    let hp = score2modifier(getScore(stats, "con")) * lvl
+    // add from each advancement
+    for (let source of getAdvancements(stats)) {
+        // do any addition
+        hp += source.buffs?.maxhealth?.add || 0
+        // do any setting
+        hp = Math.max(source.buffs?.maxhealth?.set || hp)
+        // do any perlevel addition
+        hp += (source.buffs?.maxhealth?.perlevel || 0) * lvl
+    }
+
+    return hp
+}

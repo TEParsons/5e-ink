@@ -1,4 +1,6 @@
 <script>
+    import { Card } from "@svelte/einkui/card";
+    import { Label } from "@svelte/einkui/label";
     import { level2proficiency, totalLevels, score2modifier, getScore } from "$lib/utils.js"
     import { getContext } from "svelte";
     
@@ -37,10 +39,15 @@
 
 
 <div class=stats>
-    <div class=stat-output>
-        <span class=label>
-            Modifier
-        </span>
+    <Card 
+        center
+        comfy
+    >
+        {#snippet header()}
+            <Label 
+                value="Modifier"
+            />
+        {/snippet}
         {#each Object.entries(modifiers) as [cls, modifier]}
             <div class=value>
                 {modifier >= 0 ? `+${modifier}` : `${modifier}`}
@@ -49,11 +56,16 @@
                 {/if}
             </div>
         {/each}
-    </div>
-    <div class=stat-output>
-        <span class=label>
-            Attack
-        </span>
+    </Card>
+    <Card 
+        center
+        comfy
+    >
+        {#snippet header()}
+            <Label 
+                value="Attack"
+            />
+        {/snippet}
         {#each Object.entries(attacks) as [cls, attack]}
             <div class=value>
                 {attack >= 0 ? `+${attack}` : `${attack}`}
@@ -62,11 +74,16 @@
                 {/if}
             </div>
         {/each}
-    </div>
-    <div class=stat-output>
-        <span class=label>
-            Save DC
-        </span>
+    </Card>
+    <Card 
+        center
+        comfy
+    >
+        {#snippet header()}
+            <Label 
+                value="Save DC"
+            />
+        {/snippet}
         {#each Object.entries(saves) as [cls, save]}
             <div class=value>
                 {save}
@@ -75,7 +92,7 @@
                 {/if}
             </div>
         {/each}
-    </div>
+    </Card>
 </div>
 
 <style>
@@ -86,23 +103,7 @@
         gap: 1rem;
     }
 
-    .stat-output {
-        display: flex;
-        flex-grow: 1;
-        flex-direction: column;
-        align-items: center;
-        gap: .5rem;
-        border: 2px solid var(--mantle);
-        padding: .5rem;
-        border-radius: .5rem;
-    }
-
-    .stat-output .label,
-    .stat-output .value .label {
-        font-size: 1rem;
-    }
-
-    .stat-output .value {
+    .value {
         white-space: nowrap;
         font-size: 1.5rem;
     }

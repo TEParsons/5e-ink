@@ -1,6 +1,5 @@
 <script>
-    import { NumberCtrl } from "$lib/ui/ctrls";
-
+    import { NumberInput } from "@svelte/einkui/input";
     let {
         item=$bindable(),
         edit=$bindable()
@@ -9,10 +8,9 @@
 
 
 <div class=quantity-ctrl>
-    Quantity:
-    <NumberCtrl 
+    Quantity: 
+    <NumberInput 
         bind:value={item.params.quantity}
-        label=Quantity
         min={0}
         edit
     />

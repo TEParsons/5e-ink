@@ -1,7 +1,7 @@
 <script>
     import { getContext } from "svelte";
     import { totalLevels, score2modifier, level2proficiency, getSkillMultiplier, getAllSkills, sentenceCase, getScore } from "$lib/utils"
-    import { ProficiencyCtrl } from "$lib/ui/ctrls"
+    import { Checkbox } from "@svelte/einkui/checkbox";
 
     let {
         id
@@ -46,9 +46,14 @@
 <div
     class=skill-score
 >
-    <ProficiencyCtrl
-        label={sentenceCase(id)}
-        value={getSkillMultiplier(stats, id)}
+    <Checkbox
+        aria-label={sentenceCase(id)}
+        checked={getSkillMultiplier(stats, id)}
+        half
+        double
+        round
+        small
+        readonly
     />
 
     <output
@@ -62,9 +67,6 @@
     >
         {sentenceCase(id)} ({base})
     </label>
-    
-    
-    
 </div>
 
 <style>
@@ -74,10 +76,6 @@
         grid-template-columns: min-content min-content max-content min-content;
         align-items: center;
         line-height: 1em;
-    }
-    .skill-score:not(:first-child) {
-        border-top: 1px solid var(--mantle);
-        padding-top: .5rem;
     }
 
     output {

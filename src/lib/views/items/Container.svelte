@@ -1,11 +1,12 @@
 <script>
     import { getContext } from "svelte";
     import Dialog from "$lib/ui/Dialog.svelte";
-    import { NumberCtrl, TextCtrl } from "$lib/ui/ctrls";
+    import { TextCtrl } from "$lib/ui/ctrls";
     import { recursiveDefaults } from "$lib/schemas";
     import { ItemView } from "$lib/views";
     import ItemSchema from "$lib/schemas/item.schema.json";
     import ConsumableSchema from "$lib/schemas/items/consumable.schema.json";
+    import { NumberInput } from "@svelte/einkui/input";
 
     let {
         item=$bindable(),
@@ -22,12 +23,11 @@
     <div class=contents-ctrl>
         {#each Object.keys(item.params.contents) as i}
             <div class=subitem>
-                <NumberCtrl 
+                <NumberInput 
                     bind:value={item.params.contents[i].params.quantity}
                     label="Quantity of {item.params.contents[i].name}"
                     max={item.params.capacity.weight.lb / item.params.contents[i].weight.lb || Infinity}
                     min={0}
-                    edit
                 />
                 <h4>
                     <TextCtrl

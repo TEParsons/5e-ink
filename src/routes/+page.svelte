@@ -1,13 +1,13 @@
 <script>
     import { onMount, setContext } from "svelte";
-
+    import { init } from "@svelte/einkui";
     import AbilitiesPage from "./Abilities/Page.svelte";
     import SpellsPage from "./Spells/Page.svelte";
     import CombatPage from "./Combat/Page.svelte";
     import InventoryPage from "./Inventory/Page.svelte";
     import BioPage from "./Bio/Page.svelte";
     import SettingsPage from "./Settings/Page.svelte";
-    import { Notebook, NotebookPage } from "$lib/ui/notebook";
+    import { Notebook, NotebookPage, NotebookGap } from "@svelte/einkui/notebook";
     import { characters, current } from "$lib/characters";
 
     setContext("stats", current.stats)
@@ -24,6 +24,9 @@
     )
 
     onMount(() => {
+        // init ui
+        init()
+
         // load stats from local data on reload, if possible
         if (localStorage["5eink:characters"]) {
             // get saved data
@@ -51,6 +54,7 @@
 <svelte:window 
     onbeforeprint={evt => prefs.printing = true}
     onafterprint={evt => prefs.printing = false}
+    ondblclick={evt => evt.preventDefault()}
 />
 <svelte:head>
     <title>
@@ -59,54 +63,53 @@
 </svelte:head>
 
 <div class=content>
-    <Notebook>
+    <Notebook
+        comfy
+        center
+        disabled={!Object.keys(current.stats).length}
+    >
         <NotebookPage
-            label="📋"
-            tooltip="Abilities"
-            emoji
-            disabled={!Object.keys(current.stats).length}
+            icon="📋"
+            aria-label="Abilities"
+            stretch
         >
             <AbilitiesPage />
         </NotebookPage>
         <NotebookPage
-            label="⚔︎"
-            tooltip="Combat"
-            emoji
-            disabled={!Object.keys(current.stats).length}
+            icon="⚔︎"
+            aria-label="Combat"
+            stretch
         >
             <CombatPage />
         </NotebookPage>
         {#if caster}
             <NotebookPage
-                label="✨"
-                tooltip="Spells"
-                emoji
-                disabled={!Object.keys(current.stats).length}
+                icon="✨"
+                aria-label="Spells"
+                stretch
             >
                 <SpellsPage />
             </NotebookPage>
         {/if}
         <NotebookPage
-            label="🪎"
-            tooltip="Inventory"
-            emoji
-            disabled={!Object.keys(current.stats).length}
+            icon="🪎"
+            aria-label="Inventory"
+            stretch
         >
             <InventoryPage />
         </NotebookPage>
         <NotebookPage
-            label="👤"
-            tooltip="Biography"
-            emoji
-            disabled={!Object.keys(current.stats).length}
+            icon="👤"
+            aria-label="Biography"
+            stretch
         >
             <BioPage />
         </NotebookPage>
         <NotebookPage
-            label="≡"
-            tooltip="Settings"
-            emoji
+            icon="≡"
+            aria-label="Settings"
             initial
+            stretch
         >
             <SettingsPage />
         </NotebookPage>
@@ -116,7 +119,11 @@
 <style>
     .content {
         position: relative;
-        min-height: 100vh;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
         background-color: var(--base);
         color: var(--text-on-base);
     }

@@ -1,5 +1,8 @@
 <script>
-    import { DetailsCtrl } from "$lib/ui/ctrls";
+    import { DialogButton } from "@svelte/einkui/dialog";
+    import { DetailsButton } from "@svelte/einkui/details";
+    import { Button } from "@svelte/einkui/button";
+    import { Icon } from "@svelte/einkui/icon";
     import { getContext } from "svelte";
 
     let {
@@ -14,55 +17,39 @@
         action: $state.snapshot(action),
         pool: undefined
     }
+    
+    let name = $derived(action.name + (action.level ? ` (${action.level} level)` : ""))
 </script>
 
-
-<DetailsCtrl
-    onopen={evt => {
-        // store action's state on open
+<DetailsButton
+    title={name}
+    label={name}
+    icon={icon}
+    ontoggle={(evt, expanded) => {
+        // only on open, not on close
+        if (!expanded) return
+        // store action's state
         restore.action = $state.snapshot(action);
         if (action.pool) {
             restore.pool = $state.snapshot(stats.current.pools?.[action.pool])
         }
     }}
-    buttons={{
-        OK: evt => {},
-        CANCEL: evt => {
-            // reset action to its state on open
-            Object.assign(action, restore.action)
-            if (action.pool) {
-                stats.current.pools[action.pool] = restore.pool
-            }
-        }
-    }}
+    stretch
+    square
+    ghost
+    children={children}
 >
-    {#snippet summary()}
-        <div class=action-summary>
-            <div class=icon>{icon}</div>
-            <div class=action-label>{action.name}</div>
-        </div>
+    {#snippet buttons()}
+        <DialogButton action=OK />
+        <DialogButton 
+            action=CANCEL
+            onclick={evt => {
+                // reset action to its state on open
+                Object.assign(action, restore.action)
+                if (action.pool) {
+                    stats.current.pools[action.pool] = restore.pool
+                }
+            }} 
+        />
     {/snippet}
-    
-    {@render children?.()}
-</DetailsCtrl>
-
-<style>
-    .action-summary {
-        display: flex;
-        flex-direction: row;
-        justify-content: start;
-        gap: .5rem;
-    }
-
-    .action-label {
-        text-align: left;
-    }
-
-    .icon {
-        font-family: var(--emoji);
-        width: 1rem;
-        direction: rtl;
-        text-align: right;
-        padding: 0 .5rem;
-    }
-</style>
+</DetailsButton>

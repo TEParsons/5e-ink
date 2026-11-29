@@ -3,36 +3,41 @@
     import CurrencyCtrl from "./CurrencyCtrl.svelte";
     import ItemCtrl from "./ItemCtrl.svelte";
     import NewItemCtrl from "./NewItemCtrl.svelte";
+    import { Array, ArrayItem } from "@svelte/einkui/array";
 
     let stats = getContext("stats");
 </script>
 
 <div class=page>
     <CurrencyCtrl />
-    <h2>Equipped</h2>
-    <div 
-        class=items-list
-        role=none
+
+    <Array
+        label="### Equipped"
+        flush
     >
         {#each Object.keys(stats.inventory.items) as i}
             {#if stats.inventory.items[i].equipped}
-                <ItemCtrl bind:item={stats.inventory.items[i]} />
+                <ArrayItem>
+                    <ItemCtrl bind:item={stats.inventory.items[i]} />
+                </ArrayItem>
             {/if}
         {/each}
         <NewItemCtrl equipped />
-    </div>
-    <h2>Backpack</h2>
-    <div 
-        class=items-list
-        role=none
+    </Array>
+
+    <Array
+        label="### Backpack"
+        flush
     >
         {#each Object.keys(stats.inventory.items) as i}
             {#if !stats.inventory.items[i].equipped}
-                <ItemCtrl bind:item={stats.inventory.items[i]} />
+                <ArrayItem>
+                    <ItemCtrl bind:item={stats.inventory.items[i]} />
+                </ArrayItem>
             {/if}
         {/each}
         <NewItemCtrl />
-    </div>
+    </Array>
 </div>
 
 <style>
