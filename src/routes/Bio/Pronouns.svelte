@@ -1,9 +1,9 @@
 <script>
-    import { ChoiceCtrl, Option } from "$lib/ui/ctrls";
-    import Choice from "$lib/ui/ctrls/Choice.svelte";
+    import { Select, Option } from "@svelte/einkui/select";
     import { getContext } from "svelte";
 
     let stats = getContext("stats");
+    let edit = getContext("edit");
 
     let options = [
         "they/them",
@@ -22,23 +22,24 @@
     })
 </script>
 
-<Choice
-    label="Alignment"
-    bind:value={stats.details.pronouns}
-    onselect={(evt, index, data) => {
-        stats.details.pronouns = data
-    }}
->
-    {#each options as value}
-        <Option
-            index={value}
-            data={value}
-        >{value}</Option>
-    {/each}
-    <Option 
-        index={other}
-        data={other}
+{#if edit}
+    <Select
+        bind:selection={stats.details.pronouns}
     >
-        <input type=text class=other bind:value={other} />
-    </Option>
-</Choice>
+        {#each options as value}
+            <Option
+                value={value}
+                label={value}
+            />
+        {/each}
+        <Option 
+            value=other
+            label=other
+        />
+        {#if stats.details.pronouns === "other"}
+            <input type=text class=other bind:value={other} />
+        {/if}
+    </Select>
+{:else}
+    {stats.details.pronouns}
+{/if}

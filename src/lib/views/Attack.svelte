@@ -1,9 +1,10 @@
 <script>
     import { getContext } from "svelte";
     import { totalLevels, score2modifier, level2proficiency, getProficiencies, getScore, sentenceCase } from "$lib/utils";
-    import { TextCtrl, EditToggle, MarkdownCtrl, SlotsCtrl, ChoiceCtrl, Option, NumberCtrl, Break } from "$lib/ui/ctrls";
+    import { TextCtrl, EditToggle, MarkdownCtrl, Break } from "$lib/ui/ctrls";
     import AttackSchema from "$lib/schemas/attack.schema.json";
     import { recursiveDefaults } from "$lib/schemas";
+    import { Select, Option } from "@svelte/einkui/select";
 
     let stats = getContext("stats");
     let prefs = getContext("prefs");
@@ -38,31 +39,8 @@
 
 <p>
     <i>
-        <b>
-            <TextCtrl 
-                bind:value={attack.name}
-                edit={edit}
-            />.
-        </b> 
-        <Break shown={edit} />
-        {attack.distance.range ? "Ranged" : "Melee"} 
-        {#if edit}
-            <ChoiceCtrl
-                label="Weapon type"
-                bind:value={attack.weapontype}
-                edit={edit}
-            >
-                {#each AttackSchema.properties.weapontype.enum as opt}
-                    <Option
-                        data={opt}
-                        index={opt}
-                    >{opt}</Option>
-                {/each}
-            </ChoiceCtrl>
-        {/if}
-        weapon attack:
+        <b>{attack.name}.</b> {attack.distance.range ? "Ranged" : "Melee"} weapon attack:
     </i>
-    <Break shown={edit} />
     {#if modifier + proficiency >= 0}
         +{modifier + proficiency}
     {:else}
@@ -70,87 +48,27 @@
     {/if}
     to hit, 
     {#if attack.distance.range || edit}
-        <Break shown={edit} />
-        range
-        <NumberCtrl 
-            label="Range"
-            bind:value={attack.distance.range}
-            edit={edit}
-        />
-        ft. / 
-        <NumberCtrl 
-            label="Max range"
-            bind:value={attack.distance.maxrange}
-            edit={edit}
-        />
-        ft.
+        range {attack.distance.range} ft. / {attack.distance.maxrange}ft.
     {/if}
     {#if !attack.distance.range || edit}
-        <Break shown={edit} />
-        reach 
-        <NumberCtrl 
-            label="Reach"
-            bind:value={attack.distance.reach}
-            edit={edit}
-        />
-        ft. 
-        {#if edit}
-            <input 
-                type=checkbox
-                bind:checked={
-                    () => attack.distance.thrown,
-                    (value) => attack.distance.thrown = value ? attack.distance.thrown || recursiveDefaults(AttackSchema.properties.distance.properties.thrown) : undefined
-                }
-            />
-        {/if}
+        reach {attack.distance.reach}ft. 
         {#if attack.distance.thrown}
-            (
-            <NumberCtrl 
-                label="Thrown range"
-                bind:value={attack.distance.thrown.range}
-                edit={edit}
-            />
-            ft. / 
-            <NumberCtrl 
-                label="Max thrown range"
-                bind:value={attack.distance.thrown.maxrange}
-                edit={edit}
-            />
-            ft. thrown)
+            ({attack.distance.thrown.range}ft. / {attack.distance.thrown.maxrange}ft. thrown)
         {/if}
     {/if}
     . 
-    <Break shown={edit} />
     <i>Hit:</i> 
-    <Break shown={edit} />
     {#each Object.keys(AttackSchema.properties.damage.properties.dice.properties) as die}
-        {#if attack.damage.dice[die] || edit}
-            <NumberCtrl 
-                label={die}
-                bind:value={attack.damage.dice[die]}
-                edit={edit}
-            />{die}
+        {#if attack.damage.dice[die]}
+            {attack.damage.dice[die]}{die}
         {/if}
     {/each}
-    <Break shown={edit} />
     {#if modifier > 0}
         +{modifier}
     {:else if modifier < 0}
         {modifier}
     {/if}
-    <ChoiceCtrl
-        label="Damage type"
-        bind:value={attack.damage.type}
-        edit={edit}
-    >
-        {#each AttackSchema.properties.damage.properties.type.enum as opt}
-            <Option
-                data={opt}
-                index={opt}
-            >{opt}</Option>
-        {/each}
-    </ChoiceCtrl>
-    damage.
+    {attack.damage.type} damage.
 </p>
 
 <style>

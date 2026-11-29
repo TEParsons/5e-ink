@@ -1,6 +1,6 @@
 <script>
     import Dialog from "$lib/ui/Dialog.svelte";
-    import { Button, SwitchCtrl } from "$lib/ui/ctrls";
+    import { Button } from "$lib/ui/ctrls";
     import { ItemView } from "$lib/views";
     import ItemSchema from "$lib/schemas/item.schema.json";
     import { recursiveDefaults } from "$lib/schemas";

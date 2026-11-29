@@ -1,15 +1,21 @@
 <script>
     import { getContext } from "svelte";
     import { Icon } from "@svelte/einkui/icon";
-    import AbilityScore from "./AbilityScore.svelte";
+    import AbilityScore from "./AbilityScores.svelte";
     import SkillScore from "./SkillScore.svelte";
     import { TraitView } from "$lib/views";
-    import ProficiencyGroup from "./ProficiencyGroup.svelte";
-    import { DetailsCtrl, SlotsCtrl } from "$lib/ui/ctrls";
-    import { actualize, getAllSkills, getAdvancements, sourceIcons, getPools } from "$lib/utils";
+    import { Button } from "@svelte/einkui/button";
+    import { DialogButton } from "@svelte/einkui/dialog";
+    import { DetailsButton } from "@svelte/einkui/details";
+    import { SlotsSlider } from "@svelte/einkui/slider";
+    import { Array, ArrayItem } from "@svelte/einkui/array";
+    import { Chips } from "@svelte/einkui/chips";
+    import { actualize, getAllSkills, getAdvancements, getProficiencies, sourceIcons, getPools, sentenceCase } from "$lib/utils";
     import { totalLevels, level2proficiency } from "$lib/utils";
 
     let stats = getContext("stats")
+
+    let test = $state(["common", "dwarvish"])
 </script>
 
 <div class=page>
@@ -21,80 +27,114 @@
         {/each}
     </div>
 
-    <h3>Skills</h3>
-    <div id=skill-scores>
+    <Array
+        label="### Skills"
+        edgeless
+        comfy
+    >
         {#each Object.keys(getAllSkills(stats)) as key}
-            <SkillScore
-                id={key}
-            />
+            <ArrayItem>
+                <SkillScore
+                    id={key}
+                />
+            </ArrayItem>
         {/each}
-    </div>
-    <i>(Proficiency: +{level2proficiency(totalLevels(stats.class))})</i>
+        <i>(Proficiency: +{level2proficiency(totalLevels(stats.class))})</i>
+    </Array>
 
-    <h3>Traits</h3>
-    <div class=traits-ctrl>
+    <Array
+        label="### Traits"
+        flush
+    >
         {#each Object.entries(getAdvancements(stats, false)) as [source, advancements]}
             {#each advancements as advancement}
                 {#each Object.entries(advancement.traits || []) as [i, trait]}
                     {#if trait?.tags?.includes("narrative")}
-                        <DetailsCtrl>
-                            {#snippet summary()}
-                                    <Icon 
-                                        src={sourceIcons[source]}
-                                    />
-                                    <span class=trait-label>{trait.name}</span>
-                            {/snippet}
-
-                            <TraitView 
-                                bind:trait={advancement.traits[i]}
-                            />
-                        </DetailsCtrl>
+                        <ArrayItem>
+                            <DetailsButton
+                                label={trait.name}
+                                title={trait.name}
+                                icon={sourceIcons[source]}
+                                stretch
+                                square
+                                ghost
+                            >
+                                <TraitView 
+                                    bind:trait={advancement.traits[i]}
+                                />
+                            </DetailsButton>
+                        </ArrayItem>
                     {/if}
                 {/each}
             {/each}
         {/each}
-    </div>
+    </Array>
 
-    <h3>Pools</h3>
-    <div class=pools-ctrl>
+    <Array
+        label="### Pools"
+        comfy
+        ghost
+    >
         <!-- hit dice -->
         {#each Object.keys(stats.class) as cls}
-            <div class=pool-ctrl>
-                <SlotsCtrl 
-                    bind:used={stats.current.hitdice[cls]}
+            <ArrayItem>
+                <SlotsSlider 
+                    label="**Hit dice ({cls})**"
+                    bind:value={stats.current.hitdice[cls]}
                     total={Object.keys(stats.class[cls].levels).length}
+                    inverse
+                    round
                 />
-                <b>Hit dice ({cls})</b>
-            </div>
+            </ArrayItem>
         {/each}
         <!-- pools -->
         {#each Object.entries(getPools(stats)) as [index, pool]}
-            <div class=pool-ctrl>
-                <SlotsCtrl 
-                    bind:used={stats.current.pools[index]}
+            <ArrayItem>
+                <SlotsSlider 
+                    label="**{pool.name}**"
+                    bind:value={stats.current.pools[index]}
                     total={pool.total}
+                    inverse
+                    round
                 />
-                <b>{pool.name}</b>
-            </div>
+            </ArrayItem>
         {/each}
-    </div>
+    </Array>
 
-    <div class=proficiencies>
-        <h3>Proficiencies</h3>
-        <ProficiencyGroup 
-            tag="languages"
-        />
-        <ProficiencyGroup 
-            tag="tools"
-        />
-        <ProficiencyGroup 
-            tag="weapons"
-        />
-        <ProficiencyGroup 
-            tag="armour"
-        />
-    </div>
-    
+    <Array 
+        label="### Proficiencies"
+        comfy
+        ghost
+    >
+        <ArrayItem>
+            <Chips
+                label="**Languages**"
+                value={getProficiencies(stats, "languages").map(label => sentenceCase(label))}
+                readonly
+            />
+        </ArrayItem>
+        <ArrayItem>
+            <Chips
+                label="**Tools**"
+                value={getProficiencies(stats, "tools").map(label => sentenceCase(label))}
+                readonly
+            />
+        </ArrayItem>
+        <ArrayItem>
+            <Chips 
+                label="**Weapons**"
+                value={getProficiencies(stats, "weapons").map(label => sentenceCase(label))}
+                readonly
+            />
+        </ArrayItem>
+        <ArrayItem>
+            <Chips 
+                label="**Armour**"
+                value={getProficiencies(stats, "armour").map(label => sentenceCase(label))}
+                readonly
+            />
+        </ArrayItem>
+    </Array>    
 </div>
 
 <style>

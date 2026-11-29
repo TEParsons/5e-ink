@@ -1,5 +1,5 @@
 <script>
-    import { SlotsCtrl } from "$lib/ui/ctrls"
+    import { SlotsSlider } from "@svelte/einkui/slider";
     import { getPools } from "$lib/utils";
     import { getContext } from "svelte";
 
@@ -11,16 +11,15 @@
 </script>
 
 
-<h2>{trait.name}</h2>
 <p>{trait.description}</p>
 
 {#if trait.pool}
     {@const pool = getPools(stats)[trait.pool]}
-    <h4>
-        {pool.name}
-    </h4>
-    <SlotsCtrl
-        bind:used={stats.current.pools[trait.pool]}
+    <SlotsSlider
+        label="**{pool.name} charges**"
+        bind:value={stats.current.pools[trait.pool]}
         total={pool.total}
+        inverse
+        round
     />
 {/if}

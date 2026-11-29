@@ -1,9 +1,9 @@
 <script>
-    import { ChoiceCtrl, Option } from "$lib/ui/ctrls";
-    import Choice from "$lib/ui/ctrls/Choice.svelte";
+    import { Select, Option } from "@svelte/einkui/select";
     import { getContext } from "svelte";
 
     let stats = getContext("stats");
+    let edit = getContext("edit");
 
     let options = [
         "lawful good",
@@ -18,17 +18,17 @@
     ]
 </script>
 
-<Choice
-    label="Alignment"
-    bind:value={stats.details.alignment}
-    onselect={(evt, index, data) => {
-        stats.details.alignment = data
-    }}
->
-    {#each options as value}
-        <Option
-            index={value}
-            data={value}
-        >{value}</Option>
-    {/each}
-</Choice>
+{#if edit}
+    <Select
+        bind:selection={stats.details.alignment}
+    >
+        {#each options as value}
+            <Option
+                value={value}
+                label={value}
+            />
+        {/each}
+    </Select>
+{:else}
+    {stats.details.alignment}
+{/if}

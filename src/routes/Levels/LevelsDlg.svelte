@@ -2,7 +2,8 @@
     import Dialog from "$lib/ui/Dialog.svelte"
     import ClassMgr from "./ClassMgr.svelte";
     import { sentenceCase } from "$lib/utils";
-    import { Notebook, NotebookPage, ButtonTab } from "$lib/ui/notebook";
+    import { Button } from "@svelte/einkui/button";
+    import { Notebook, NotebookPage } from "@svelte/einkui/notebook";
     import { getContext } from "svelte";
 
     let {
@@ -36,9 +37,9 @@
                     />
                 </NotebookPage>
             {/each}
-            <ButtonTab
-            
-            ></ButtonTab>
+            <Button
+                label="+"
+            />
         </Notebook>
     </div>
 </Dialog>

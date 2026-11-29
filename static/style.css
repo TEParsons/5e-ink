@@ -33,36 +33,18 @@
 body {
     margin: 0;
     padding: 0;
-    background-color: var(--mantle);
-}
-body,
-dialog {
-    background-color: var(--outline);
-    /* preview mode */
-    /* filter: grayscale(100%) sepia(10%) hue-rotate(5deg) contrast(95%); */
-}
-
-button, input {
-    color: var(--text-on-base);
-    font-size: 1rem;
-    font-family: var(--body);
-    outline: none;
-    border: none;
-}
-dialog {
-    background-color: var(--base);
-    color: var(--text-on-base);
-    border: 2px solid var(--crust);
-    border-radius: .5rem;
-    padding: 1rem;
 }
 
 h1, h2, h3, h4, h5, h6 {
     margin-bottom: .5rem;
 }
 
+p {
+    margin-top: .5rem;
+    margin-bottom: 1rem;
+}
+
 blockquote {
-    border-left: 2px solid var(--mantle);
-    padding-left: 1rem;
-    margin-left: .5rem;
+    border-left: 1px solid var(--einkui-color-overlay);
+    padding-left: .5rem;
 }

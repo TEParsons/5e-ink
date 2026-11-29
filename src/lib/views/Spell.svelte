@@ -1,7 +1,9 @@
 <script>
     import { getContext } from "svelte";
     import SpellSchema from "$lib/schemas/spell.schema.json";
-    import { TextCtrl, MarkdownCtrl, SlotsCtrl, ChoiceCtrl, NumberCtrl, Option, EditToggle } from "$lib/ui/ctrls";
+    import { TextCtrl, MarkdownCtrl, EditToggle } from "$lib/ui/ctrls";
+    import { SlotsSlider } from "@svelte/einkui/slider";
+    import { Select, Option } from "@svelte/einkui/select";
     import { getTotalSlots, sentenceCase } from "$lib/utils"
 
     let {
@@ -26,48 +28,41 @@
 </script>
 
 <div class=spell-view>
-    <h1>
-        <TextCtrl 
-            bind:value={spell.name}
-            edit={edit}
-        />
-        <EditToggle 
-            bind:value={edit}
-        />
-    </h1>
     <i class=subtitle>
-        <ChoiceCtrl
-            label="Spell school"
-            bind:value={spell.school}
-            edit={edit}
-        >
-            {#each SpellSchema.properties.school.enum as opt}
-                <Option
-                    index={opt}
-                    data={opt}
-                >
-                    {sentenceCase(opt)}
-                </Option>
-            {/each}
-        </ChoiceCtrl>
+        {#if edit}
+            <Select
+                label="Spell school"
+                bind:selection={spell.school}
+            >
+                {#each SpellSchema.properties.school.enum as opt}
+                    <Option
+                        value={opt}
+                        label={opt}
+                    />
+                {/each}
+            </Select>
+        {:else}
+            {sentenceCase(spell.school)}
+        {/if}
         {#if spell.level === "cantrip"}
             cantrip
         {:else}
             spell (
-            <ChoiceCtrl
-                label="Spell level"
-                bind:value={spell.level}
-                edit={edit}
-            >
-                {#each SpellSchema.properties.level.enum as opt}
-                    <Option
-                        index={opt}
-                        data={opt}
-                    >
-                        {sentenceCase(opt)}
-                    </Option>
-                {/each}
-            </ChoiceCtrl>
+            {#if edit}
+                <Select
+                    label="Spell level"
+                    bind:selection={spell.level}
+                >
+                    {#each SpellSchema.properties.level.enum as opt}
+                        <Option
+                            value={opt}
+                            label={opt}
+                        />
+                    {/each}
+                </Select>
+            {:else}
+                {sentenceCase(spell.level)}
+            {/if}
             level)
         {/if}
     </i>
@@ -87,25 +82,14 @@
         <span>
             {#each Object.keys(spell.range?.aoe || {}) as shape}
                 {#if shape === "targets"}
-                    <NumberCtrl 
-                        bind:value={spell.range.aoe.targets} 
-                    />
-                    target{spell.range.aoe.targets > 1 ? "s" : ""}
+                    {spell.range.aoe.targets}target{spell.range.aoe.targets > 1 ? "s" : ""}
                 {/if}
                 {#if ["radius", "cube", "cone"].includes(shape)}
-                    <NumberCtrl 
-                        bind:value={spell.range.aoe[shape]} 
-                    />ft. {shape}
+                    {spell.range.aoe[shape]} ft. {shape}
                 {/if}
                 {#if ["line", "rectangle", "cylinder"].includes(shape)}
-                    <NumberCtrl 
-                        bind:value={spell.range.aoe[shape].wide}
-                    />
-                    ft. x
-                    <NumberCtrl 
-                        bind:value={spell.range.aoe[shape].long}
-                    />
-                    ft. {shape}
+                    {spell.range.aoe[shape].wide}ft. x
+                    {spell.range.aoe[shape].long}ft. {shape}
                 {/if}
             {/each}
         </span>
@@ -113,64 +97,41 @@
     <div class=attribute>
         <b>Time</b> 
         <span>
-            <NumberCtrl 
-                bind:value={spell.time.amount}
-                min=1
-            />
-            <ChoiceCtrl
-                bind:value={spell.time.type}
-            >
-                {#each SpellSchema.properties.time.properties.type.enum as opt}
-                    <Option
-                        index={opt}
-                        value={opt}
-                    >
-                        {sentenceCase(opt)}
-                    </Option>
-                {/each}
-                {#if !SpellSchema.properties.time.properties.type.enum.includes(spell.time.type)}
-                    <Option
-                        index={spell.time.type}
-                        value={spell.time.type}
-                    >
-                        {sentenceCase(spell.time.type)}
-                    </Option>
-                {/if}
-            </ChoiceCtrl>
+            {spell.time.amount}
+            {sentenceCase(spell.time.type)}
         </span>
     </div>
     <div class=attribute>
         <b>Duration</b>
         <span>
-            <ChoiceCtrl
-                bind:value={spell.duration.type}
-            >
-                <Option
-                    index=instantaneous
-                    value=instantaneous
+            {#if edit}
+                <Select
+                    bind:selection={spell.duration.type}
                 >
-                    Instantaneous
-                </Option>
-                <Option
-                    index=concentration
-                    value=concentration
-                >
-                    Concentration
-                </Option>
-                <Option
-                    index=dispell
-                    value=dispell
-                >
-                    Until dispelled
-                </Option>
-            </ChoiceCtrl>
+                    <Option
+                        value=instantaneous
+                        label="Instantaneous"
+                    />
+                    <Option
+                        value=concentration
+                        label="Concentration"
+                    />
+                    <Option
+                        value=dispell
+                        label="Until dispelled"
+                    />
+                </Select>
+            {:else}
+                {{
+                    instantaneous: "Instantaneous",
+                    concentration: "Concentration",
+                    dispell: "Until dispelled"
+                }[spell.duration.type]}
+            {/if}
             {#if spell.duration.maximum}
                 , up to
                 {#each Object.keys(spell.duration.maximum) as unit}
-                    <NumberCtrl 
-                        bind:value={spell.duration.maximum[unit]}
-                    />
-                    {unit.slice(0, -1)}{(spell.duration.maximum > 1 ? "s" : "")}
+                    {spell.duration.maximum[unit]} {unit.slice(0, -1)}{(spell.duration.maximum > 1 ? "s" : "")}
                 {/each}
             {/if}
         </span>
@@ -185,12 +146,12 @@
     />
 
     {#if stats.current.spellslots[spell.level] !== undefined}
-        <h4>
-            {`${sentenceCase(spell.level)} level`} spell slots
-        </h4>
-        <SlotsCtrl 
-            bind:used={stats.current.spellslots[spell.level]}
+        <SlotsSlider
+            label="**{`${sentenceCase(spell.level)} level`} spell slots**"
+            bind:value={stats.current.spellslots[spell.level]}
             total={getTotalSlots(stats, spell.level)}
+            inverse
+            round
         />
     {/if}
 
@@ -208,13 +169,13 @@
             ) as upcastLevel}
                 {#if getTotalSlots(stats, upcastLevel)}
                     <div class=pool-ctrl>
-                        <SlotsCtrl 
-                            bind:used={stats.current.spellslots[upcastLevel]}
+                        <SlotsSlider 
+                            label="**{`${sentenceCase(upcastLevel)} level`} spellslots**"
+                            bind:value={stats.current.spellslots[upcastLevel]}
                             total={getTotalSlots(stats, upcastLevel)}
+                            inverse
+                            round
                         />
-                        <b>
-                            {`${sentenceCase(upcastLevel)} level`} spellslots
-                        </b>
                     </div>
                 {/if}
             {/each}

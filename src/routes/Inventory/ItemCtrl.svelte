@@ -1,37 +1,40 @@
 <script>
     import { getContext } from "svelte";
-    import { DetailsCtrl, SwitchCtrl } from "$lib/ui/ctrls";
+    import { DetailsButton } from "@svelte/einkui/details";
+    import { Button } from "@svelte/einkui/button";
+    import { DialogButton } from "@svelte/einkui/dialog";
     import { ItemView } from "$lib/views"
 
     let {
         item=$bindable()
     } = $props()
 
-    let temp = $state({
-        equipped: $state.snapshot(item.equipped)
-    })
+    let temp = $state({})
 </script>
 
 
-<DetailsCtrl
-    buttons={{
-        OK: evt => item.equipped = $state.snapshot(temp.equipped),
-        CANCEL: evt => temp.equipped = $state.snapshot(item.equipped)
+<DetailsButton
+    title={item.name}
+    label={item.name}
+    ontoggle={(evt, expanded) => {
+        // only on open, not on close
+        if (!expanded) return
+        // store item's state
+        Object.assign(temp, $state.snapshot(item))
     }}
+    stretch
+    square
+    ghost
 >
-    {#snippet summary()}
-        <div class=item-label>
-            {item.name}
-        </div>
-    {/snippet}
-
     <ItemView 
-        bind:item={item}
-    /> 
-</DetailsCtrl>
+        bind:item={temp}
+    />
 
-<style>
-    .item-label {
-        text-align: left;
-    }
-</style>
+    {#snippet buttons()}
+        <DialogButton 
+            action=OK 
+            onclick={evt => Object.assign(item, temp)} 
+        />
+        <DialogButton action=CANCEL />
+    {/snippet}
+</DetailsButton>

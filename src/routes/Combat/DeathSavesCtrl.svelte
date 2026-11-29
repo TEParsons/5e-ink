@@ -1,19 +1,14 @@
 <script>
     import { getContext, onMount, untrack } from "svelte";
-    import { SlotsCtrl } from "$lib/ui/ctrls";
+    import { SlotsSlider } from "@svelte/einkui/slider";
+    import { getMaxHealth, longRest } from "$lib/utils.js";
 
     let stats = getContext("stats")
+    
 
     let deathSaves = $state.raw(3);
     // reset saves on load
     onMount(() => deathSaves = 3);
-
-    // on stablisation, reset health
-    $effect(() => {
-        if (deathSaves === 6) {
-            untrack(() => stats.health.current = 1)
-        }
-    })
 </script>
 
 <h3>Death saves</h3>
@@ -22,10 +17,15 @@
         class=death-save-label
         style:opacity={(6-deathSaves)/3}
     >Dead</span>
-    <SlotsCtrl
-        bind:used={deathSaves}
+    <SlotsSlider
+        bind:value={deathSaves}
         total={6}
-        edit={false}
+        onchange={
+            (evt, value) => {
+                // on stablisation, reset health
+                if (value === 6) stats.current.damage = getMaxHealth(stats) - 1
+            }
+        }
     />
     <span 
         class=death-save-label
