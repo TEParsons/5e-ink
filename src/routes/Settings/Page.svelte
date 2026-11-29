@@ -90,7 +90,7 @@
 
 <div class=page>
     <Icon 
-        src="/assets/logo.svg#root"
+        src="assets/logo.svg#root"
         size=15rem
         color="var(--text-on-base)"
     />
