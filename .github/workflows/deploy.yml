@@ -11,8 +11,9 @@ jobs:
       uses: actions/checkout@v4
     - name: Checkout einkui
       uses: actions/checkout@v4
-      repository: TEParsons/einkui
-      path: "einkui"
+      with:
+        repository: TEParsons/einkui
+        path: "einkui"
     - name: Install Node.js
       uses: actions/setup-node@v4
       with:
