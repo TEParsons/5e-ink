@@ -168,6 +168,16 @@ export function longRest(stats) {
 }
 
 
+/**
+ * Add a + or - to a number according to its polarity
+ * 
+ * @param {number} value Number to add sign to 
+ */
+export function polarity(value) {
+    return `${value < 0 ? "" : "+"}${value}`
+}
+
+
 export function sentenceCase(value) {
     // convert camelCase
     value = String(value).replaceAll(
@@ -348,4 +358,76 @@ export function getMaxHealth(stats) {
     }
 
     return hp
+}
+
+
+export function getArmourClass(stats) {
+    let output = 0;
+    // what armour are we wearing?
+    let armour;
+    for (let item of stats.inventory.items) {
+        if (item.type === "armour" && item.equipped) {
+            armour = item
+        }
+    }
+    // add ac from armour
+    if (armour) {
+        // get base ac
+        output += armour.params.ac
+        // add modifier according to category
+        if (armour.params.type === "light" && getProficiencies(stats, "armour").includes("light")) {
+            output += score2modifier(getScore(stats, "dex"))
+        }
+        if (armour.params.type === "medium" && getProficiencies(stats, "armour").includes("medium")) {
+            output += Math.min(score2modifier(getScore(stats, "dex")), 2)
+        }
+        // do we have any bonus?
+        if (armour.params.bonus) {
+            output += armour.params.bonus
+        }
+    } else {
+        // unarmoured
+        output += 10
+        // add modifier according to class
+        if ("barbarian" in stats.class) {
+            output += score2modifier(getScore(stats, "con"))
+        }
+        if ("monk" in stats.class) {
+            output += score2modifier(getScore(stats, "wis"))
+        }
+    }
+    // do we have a shield?
+    let shield;
+    for (let item of stats.inventory.items) {
+        if (item.type === "shield" && item.equipped) {
+            shield = item
+        }
+    }
+    // add ac from shield
+    if (shield) {
+        output += 2
+    }
+    
+    return output
+}
+
+
+export function getMovement(stats) {
+    let output = {};
+    // iterate through advancements
+    for (let source of getAdvancements(stats)) {
+        // look for buffs to movement
+        for (let key of Object.keys(source.buffs?.movement || {})) {
+            // make sure key exists
+            output[key] = output[key] || 0
+            // do any addition
+            output[key] += source.buffs?.movement?.[key]?.add || 0
+            // do any subtraction
+            output[key] -= source.buffs?.movement?.[key]?.sub || 0
+            // do any setting
+            output[key] = Math.max(source.buffs?.movement?.[key]?.set || output[key])
+        }
+    }
+    
+    return output
 }

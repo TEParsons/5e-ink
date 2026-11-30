@@ -87,55 +87,45 @@
     }
 </script>
 
-
-<div class=page>
+<section id=logo>
     <Icon 
         src="assets/logo.svg#root"
-        size=15rem
-        color="var(--text-on-base)"
+        size=12rem
+        color="var(--einkui-color-text-on-base)"
     />
-    
+</section>
+
+<section id=character>
     <CharacterCtrl />
-    <div class=file-ctrls>
-        <!-- <button onclick={newCharacter}>New Character</button> -->
-        <Button
-            label="Import Character"
-            onclick={loadCharacter}
-            comfy
-            stretch
-            center
-        />
-        <Button
-            label="Export Character"
-            onclick={saveCharacter}
-            comfy
-            stretch
-            center
-        />
-        <Button
-            label="Reset Character"
-            onclick={resetCharacters}
-            comfy
-            stretch
-            center
-        />
-    </div>
-</div>
+    <Button
+        label="Import Character"
+        onclick={loadCharacter}
+        comfy
+        stretch
+        center
+    />
+    <Button
+        label="Export Character"
+        onclick={saveCharacter}
+        comfy
+        stretch
+        center
+    />
+    <Button
+        label="Reset Character"
+        onclick={resetCharacters}
+        comfy
+        stretch
+        center
+    />
+</section>
 
 <style>
-    .page {
-        margin: auto;
-        max-width: 20cm;
-        padding: 1rem;
-
+    #logo,
+    #character {
         display: flex;
         flex-direction: column;
-        gap: 2rem;
-    }
-
-    .file-ctrls {
-        display: flex;
-        flex-direction: column;
+        align-items: stretch;
         gap: .5rem;
     }
 </style>

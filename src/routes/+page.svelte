@@ -72,6 +72,7 @@
             icon="📋"
             aria-label="Abilities"
             stretch
+            comfy
         >
             <AbilitiesPage />
         </NotebookPage>
@@ -79,6 +80,7 @@
             icon="⚔︎"
             aria-label="Combat"
             stretch
+            comfy
         >
             <CombatPage />
         </NotebookPage>
@@ -87,6 +89,7 @@
                 icon="✨"
                 aria-label="Spells"
                 stretch
+                comfy
             >
                 <SpellsPage />
             </NotebookPage>
@@ -95,6 +98,7 @@
             icon="🪎"
             aria-label="Inventory"
             stretch
+            comfy
         >
             <InventoryPage />
         </NotebookPage>
@@ -102,6 +106,7 @@
             icon="👤"
             aria-label="Biography"
             stretch
+            comfy
         >
             <BioPage />
         </NotebookPage>
@@ -110,6 +115,7 @@
             aria-label="Settings"
             initial
             stretch
+            comfy
         >
             <SettingsPage />
         </NotebookPage>

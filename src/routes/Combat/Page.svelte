@@ -1,10 +1,7 @@
 <script>
     import { getContext } from "svelte";
-    import { getAdvancements, sourceIcons } from "$lib/utils.js";
+    
     import HealthCtrl from "./HealthCtrl.svelte";
-    import ArmourCtrl from "./ArmourCtrl.svelte";
-    import MovementCtrl from "./MovementCtrl.svelte";
-    import InitiativeCtrl from "./InitiativeCtrl.svelte";
     import ActionCtrl from "./ActionCtrl.svelte";
     import { TraitView, SpellView, ActionView, AttackView, ItemView } from "$lib/views";
     import { Array, ArrayItem } from "@svelte/einkui/array";
@@ -12,8 +9,27 @@
     import { Icon } from "@svelte/einkui/icon";
     import { Label } from "@svelte/einkui/label";
     import { Card } from "@svelte/einkui/card";
+    import { 
+        polarity,
+        score2modifier,
+        getScore,
+        getArmourClass,
+        getMovement,
+        getAdvancements, 
+        sourceIcons 
+    } from "$lib/utils.js";
 
     let stats = getContext("stats");
+
+    // icons denoting walk speed
+    let movementIcons = {
+        walk: undefined,
+        swim: "🐟",
+        fly: "🦅",
+        burrow: "🦡",
+        climg: "🐒",
+        hover: "🚁"
+    }
 
     let options = $state({
         showSpells: false
@@ -118,101 +134,96 @@
     </Array>
 {/snippet}
 
-<div class=page>
-    <div class=stats>
-        <Card
-            center
-            comfy
-        >
-            {#snippet header()}
-                <Label 
-                    value="Armour"
-                />
-            {/snippet}
-            <ArmourCtrl />
-        </Card>
-        <Card
-            center
-            comfy
-        >
-            {#snippet header()}
-                <Label 
-                    value="Initiative"
-                />
-            {/snippet}
-            <InitiativeCtrl />
-        </Card>
-        <Card
-            center
-            comfy
-        >
-            {#snippet header()}
-                <Label 
-                    value="Movement"
-                />
-            {/snippet}
-            <MovementCtrl />
-        </Card>
-    </div>
-    
-    <HealthCtrl />
-
-    <Array
-        label="### Traits"
-        flush
+<section id=stats>
+    <Card
+        header=Armour
+        center
+        comfy
     >
-        {#each Object.entries(getAdvancements(stats, false)) as [source, advancements]}
-            {#each advancements as advancement}
-                {#each Object.entries(advancement.traits || []) as [i, trait]}
-                    {#if trait?.tags?.includes("combat")}
-                        <ArrayItem>
-                            <ActionCtrl
-                                bind:action={advancement.traits[i]}
-                                icon={sourceIcons[source]}
-                            >
-                                <TraitView 
-                                    bind:trait={advancement.traits[i]}
-                                />
-                            </ActionCtrl>
-                        </ArrayItem>
-                    {/if}
-                {/each}
+        <span style:font-size=1.5rem>
+            {getArmourClass(stats)}
+        </span>
+    </Card>
+    <Card
+        header=Initiative
+        center
+        comfy
+    >
+        <span style:font-size=1.5rem>
+            {polarity(score2modifier(getScore(stats, "dex")))}
+        </span>
+    </Card>
+    <Card
+        header=Movement
+        center
+        comfy
+    >
+        {#each Object.entries(getMovement(stats)) as [key, value]}
+            {#if value && value > 0}
+                <span
+                    style:font-size={key === "walk" ? "1.5em" : "inherit"}
+                >
+                    <Icon
+                        src={movementIcons[key]}
+                    />
+                    {value}ft.
+                </span>
+            {/if}
+        {/each}
+    </Card>
+</section>
+
+<section id=health>
+    <HealthCtrl />
+</section>
+
+<Array
+    label="### Traits"
+    flush
+>
+    {#each Object.entries(getAdvancements(stats, false)) as [source, advancements]}
+        {#each advancements as advancement}
+            {#each Object.entries(advancement.traits || []) as [i, trait]}
+                {#if trait?.tags?.includes("combat")}
+                    <ArrayItem>
+                        <ActionCtrl
+                            bind:action={advancement.traits[i]}
+                            icon={sourceIcons[source]}
+                        >
+                            <TraitView 
+                                bind:trait={advancement.traits[i]}
+                            />
+                        </ActionCtrl>
+                    </ArrayItem>
+                {/if}
             {/each}
         {/each}
-    </Array>
-    
-    {#key options.showSpells}
-        {@render actions("Actions", "action")}
+    {/each}
+</Array>
 
-        {@render actions("Bonus Actions", "bonusaction")}
+{#key options.showSpells}
+    {@render actions("Actions", "action")}
 
-        {@render actions("Reactions", "reaction")}
-    {/key}
+    {@render actions("Bonus Actions", "bonusaction")}
 
-    <div class=ctrls>
-        <Checkbox 
-            label="Show spells?"
-            bind:checked={options.showSpells}
-            round
-        />
-    </div>
+    {@render actions("Reactions", "reaction")}
+{/key}
+
+<div class=ctrls>
+    <Checkbox 
+        label="Show spells?"
+        bind:checked={options.showSpells}
+        round
+    />
 </div>
 
 <style>
-    .page {
-        display: grid;
-        margin: auto;
-        max-width: 20cm;
-        padding: 1rem;
-    }
-
-    .stats {
+    #stats {
         display: grid;
         grid-template-columns: 1fr 1fr 1fr;
-        justify-content: stretch;
+        text-align: center;
         gap: 1rem;
     }
-
     .ctrls {
         display: flex;
         flex-direction: column;

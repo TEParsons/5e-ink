@@ -23,6 +23,7 @@
 		"@capacitor/android": "^7.4.4",
 		"@capacitor/core": "^7.4.4",
 		"@capacitor/filesystem": "^7.1.4",
+		"@svelte/einkui": "file:../einkui/packages/svelte",
 		"ajv": "^8.17.1",
 		"json-schema": "^0.4.0",
 		"json-schema-defaults": "^0.4.0",
