@@ -19,22 +19,20 @@
 </script>
 
 <section id=ability-scores>
-    {#each Object.keys(character.abilities) as key}       
+    {#each Object.entries(character.abilities) as [key, {score, modifier, save}]}       
         <Card
             header={sentenceCase(key)}
             center
             comfy
         >
             <span style:font-size=1.5rem>
-                {polarity(character.abilityModifiers[key])}
+                {polarity(modifier)}
             </span>
-            {#if character.proficiencies.saves?.[key]}
-                {polarity(
-                    character.abilityModifiers[key] + character.proficiencies.saves[key] * character.proficiency
-                )} to saves
+            {#if save}
+                {polarity(modifier + save * character.proficiency)} to saves
             {/if}
             <span style:color=var(--einkui-color-mantle)>
-                {character.abilities[key]}
+                {score}
             </span>
         </Card>
     {/each}
@@ -49,11 +47,11 @@
         edgeless
         comfy
     >
-        {#each Object.entries(character.skillBases) as [key, base]}
+        {#each Object.entries(character.skills) as [key, {base, proficient, modifier}]}
             <ArrayItem>
                 <Checkbox
                     aria-label={sentenceCase(key)}
-                    checked={character.proficiencies.skills[key]}
+                    checked={proficient}
                     half
                     double
                     round
@@ -62,8 +60,8 @@
                 >
                     {#snippet label()}
                         <div class=skill-score-label>
-                            <b>{polarity(character.skillModifiers[key])}</b>
-                            <span>{sentenceCase(key)} ({sentenceCase(character.skillBases[key])})</span>
+                            <b>{polarity(modifier)}</b>
+                            <span>{sentenceCase(key)} ({sentenceCase(base)})</span>
                         </div>
                     {/snippet}
                 </Checkbox>

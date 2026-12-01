@@ -121,15 +121,21 @@ export class Character {
         }
         // is it an ability modifier?
         if (tag in this.abilities) {
-            if (subtag === "raw") {
-                return this.abilities[tag]
+            if (!subtag) {
+                // no subtag means modifier
+                return this.abilities[tag].modifier
             } else {
-                return this.abilityModifiers[tag]
+                return this.abilities[tag][subtag] || 0
             }
         }
         // is it a skill modifier?
-        if (tag in this.skillModifiers) {
-            return this.skillModifiers[tag]
+        if (tag in this.skills) {
+            if (!subtag) {
+                // no subtag means modifier
+                return this.skills[tag].modifier
+            } else {
+                return this.skills[tag][subtag] || 0
+            }
         }
         // is it levels?
         if (tag === "lvl") {
@@ -196,54 +202,13 @@ export class Character {
         )
     ].filter(item => item))
 
-    /** @type {object{string: number}} Ability scores, accounting for advancements via e.g. levelling */
-    abilities = $derived.by(() => {
-        let output = $state.snapshot(this.scores)
-        // add anything from advancements
-        for (let advancement of this.advancements) {
-            for (let [key, buff] of Object.entries(advancement.buffs?.scores || {})) {
-                // addition
-                output[key] += buff?.add || 0
-                // setting
-                output[key] = Math.max(buff?.set || output[key])
-            }
-        }
-
-        return output
-    })
-
-    /** @type {object<string>} Maps skills to their base ability, including custom skills */
-    skillBases = $derived({
-        athletics: "str",
-        acrobatics: "dex",
-        sleightOfHand: "dex",
-        stealth: "dex",
-        arcana: "int",
-        history: "int",
-        investigation: "int",
-        nature: "int",
-        religion: "int",
-        animalHandling: "wis",
-        insight: "wis",
-        medicine: "wis",
-        perception: "wis",
-        survival: "wis",
-        deception: "chr",
-        intimidation: "chr",
-        performance: "chr",
-        persuasion: "chr",
-        ...Object.fromEntries(Object.values(this.advancements).map(
-            advancement => Object.entries(advancement?.proficiencies?.skills?.create || {})
-        ).flat())
-    })
-
     /** @type {object{string: 0|0.5|1|2}} Proficiency multiplier for applicable skills */
     proficiencies = $derived.by(() => {
         let output = {
             skills: {}
         }
         // make sure skills each have an entry
-        Object.keys(this.skillBases).forEach(
+        Object.keys(this._skillBases).forEach(
             key => output.skills[key] = 0
         )
         // add from advancements
@@ -276,15 +241,62 @@ export class Character {
         return output
     })
 
-    /** @type {object{string: number}} Modifiers for abilities and skills, taking account of advancements and proficiencies */
-    abilityModifiers = $derived(Object.fromEntries(
-        Object.entries(this.abilities).map(
-            ([key, value]) => [key, Math.floor(character.abilities[key] / 2) - 5
-        ])
+    /** @type {object{string: number}} Ability scores, modifiers and saves (accounting for advancements via e.g. levelling) */
+    _abilityScores = $derived.by(() => {
+        let output = $state.snapshot(this.scores)
+        // add anything from advancements
+        for (let advancement of this.advancements) {
+            for (let [key, buff] of Object.entries(advancement.buffs?.scores || {})) {
+                // addition
+                output[key] += buff?.add || 0
+                // setting
+                output[key] = Math.max(buff?.set || output[key])
+            }
+        }
+
+        return output
+    })
+    abilities = $derived(Object.fromEntries(
+        Object.entries(this._abilityScores).map(
+            ([key, score]) => [key, {
+                score: score,
+                modifier: Math.floor(score / 2) - 5,
+                save: this.proficiencies.saves[key] || 0
+            }]
+        )
     ))
-    skillModifiers = $derived(Object.fromEntries(
-        Object.entries(this.skillBases).map(
-            ([key, base]) => [key, this.abilityModifiers[base] + this.proficiency * this.proficiencies.skills[key]]
+
+    /** @type {object<string>} Skill proficiencies, base ability and modifiers (accounting custom skills and for advancements via e.g. levelling) */
+    _skillBases = $derived({
+        acrobatics: "dex",
+        animalHandling: "wis",
+        arcana: "int",
+        athletics: "str",
+        deception: "chr",
+        history: "int",
+        insight: "wis",
+        intimidation: "chr",
+        investigation: "int",
+        medicine: "wis",
+        nature: "int",
+        perception: "wis",
+        performance: "chr",
+        persuasion: "chr",
+        religion: "int",
+        sleightOfHand: "dex",
+        stealth: "dex",
+        survival: "wis",
+        ...Object.fromEntries(Object.values(this.advancements).map(
+            advancement => Object.entries(advancement?.proficiencies?.skills?.create || {})
+        ).flat())
+    })
+    skills = $derived(Object.fromEntries(
+        Object.entries(this._skillBases).map(
+            ([key, base]) => [key, {
+                base: base,
+                proficient: this.proficiencies[key],
+                modifier: this.abilities[base].modifier + this.proficiency * (this.proficiencies[key] || 0)
+            }]
         )
     ))
 
