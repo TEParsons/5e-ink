@@ -1,6 +1,7 @@
 <script>
     import { getContext } from "svelte";
-    import { TextCtrl, MarkdownCtrl, DictionaryCtrl, EditToggle } from "$lib/ui/ctrls";
+    import { Text } from "@svelte/einkui/text";
+    import { TextCtrl } from "$lib/ui/ctrls";
     import SpeciesCtrl from "./Species.svelte";
     import AlignmentCtrl from "./Alignment.svelte";
     import PronounsCtrl from "./Pronouns.svelte";
@@ -49,9 +50,8 @@
 </div>
 <div>
     <h3>Backstory</h3>
-    <MarkdownCtrl 
-        bind:value={stats.details.backstory} 
-        edit={edit}
+    <Text 
+        value={stats.details.backstory} 
     />
     
     <h3>Personality</h3>
@@ -60,36 +60,32 @@
             {#snippet header()}
                 <b>Traits</b>
             {/snippet}
-            <MarkdownCtrl 
-                bind:value={stats.details.personality.traits} 
-                edit={edit}
+            <Text 
+                value={stats.details.personality.traits} 
             />
         </Card>
         <Card>
             {#snippet header()}
                 <b>Ideals</b>
             {/snippet}
-            <MarkdownCtrl 
-                bind:value={stats.details.personality.ideals} 
-                edit={edit}
+            <Text 
+                value={stats.details.personality.ideals} 
             />
         </Card>
         <Card>
             {#snippet header()}
                 <b>Bonds</b>
             {/snippet}
-            <MarkdownCtrl 
-                bind:value={stats.details.personality.bonds} 
-                edit={edit}
+            <Text 
+                value={stats.details.personality.bonds} 
             />
         </Card>
         <Card>
             {#snippet header()}
                 <b>Flaws</b>
             {/snippet}
-            <MarkdownCtrl 
-                bind:value={stats.details.personality.flaws} 
-                edit={edit}
+            <Text 
+                value={stats.details.personality.flaws} 
             />
         </Card>
     </div>

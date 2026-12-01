@@ -1,5 +1,5 @@
 <script>
-    import { MarkdownCtrl } from "$lib/ui/ctrls";
+    import { Text } from "@svelte/einkui/text";
     import { SlotsSlider } from "@svelte/einkui/slider";
     import { sentenceCase } from "text-case";
     import { getCharacter } from "$lib/character";
@@ -90,7 +90,7 @@
         </span>
     </p>
 
-    <MarkdownCtrl 
+    <Text 
         value={spell.description}
     />
 
@@ -108,7 +108,7 @@
 
     {#if spell.upcast}
         <h3>Upcast</h3>
-        <MarkdownCtrl 
+        <Text 
             value={spell.upcast}
         />
         <div class=pools-ctrl>

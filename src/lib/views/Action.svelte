@@ -1,5 +1,5 @@
 <script>
-    import { MarkdownCtrl } from "$lib/ui/ctrls";
+    import { Text } from "@svelte/einkui/text";
     import { SlotsSlider } from "@svelte/einkui/slider";
     import { getCharacter } from "$lib/character";
 
@@ -11,7 +11,7 @@
 </script>
 
 
-<MarkdownCtrl 
+<Text 
     value={action.description}
 />
 

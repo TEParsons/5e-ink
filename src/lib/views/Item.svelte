@@ -1,5 +1,4 @@
 <script>
-    import { TextCtrl, MarkdownCtrl, EditToggle, Break } from "$lib/ui/ctrls";
     import { AttackView, ActionView } from "$lib/views";
     import ItemSchema from "$lib/schemas/item.schema.json";
     import { itemTypes, recursiveDefaults } from "$lib/schemas";
@@ -48,9 +47,8 @@
         {@render tagline(item)}
     </div>
     {#if item.description || edit}
-        <MarkdownCtrl
-            bind:value={item.description}
-            edit={edit}
+        <Text
+            value={item.description}
         />
     {/if}
     {#each Object.entries(item.grants?.attacks || []) as [i, attack]}

@@ -1,13 +1,10 @@
 <script>
-    import { getContext } from "svelte";
-    import { TextCtrl, EditToggle, MarkdownCtrl, Break } from "$lib/ui/ctrls";
+    import { Text } from "@svelte/einkui/text";
     import AttackSchema from "$lib/schemas/attack.schema.json";
     import { recursiveDefaults } from "$lib/schemas";
-    import { Select, Option } from "@svelte/einkui/select";
     import { getCharacter } from "$lib/character";
     import { polarity, sentenceCase } from "$lib/utils";
 
-    let prefs = getContext("prefs");
     let character = $derived(getCharacter())
 
     let {
@@ -16,7 +13,7 @@
 </script>
 
 {#if attack.description}
-    <MarkdownCtrl
+    <Text
         value={attack.description}
     />
 {/if}
