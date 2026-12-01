@@ -197,10 +197,10 @@ export class Character {
         ...this.inventory.items.map(
             item => {return {
                 ...item?.grants,
-                source: "item"
+                source: item.type
             }}
         )
-    ].filter(item => item))
+    ].filter(advancement => advancement))
 
     /** @type {object{string: 0|0.5|1|2}} Proficiency multiplier for applicable skills */
     proficiencies = $derived.by(() => {
@@ -337,7 +337,6 @@ export class Character {
         return output
     })
 
-
     /** @type {array} Traits from all sources */
     traits = $derived(
         this.advancements.map(
@@ -348,6 +347,41 @@ export class Character {
                 }}
             )
         ).flat().filter(item => item)
+    )
+
+    /** @type {array} All actions from across various sources */
+    attacks = $derived(
+        this.advancements.map(
+            advancement => (advancement.attacks || []).map(
+                attack => {return {
+                    ...attack,
+                    source: advancement.source
+                }}
+            )
+        ).flat()
+    )
+
+    /** @type {array} All actions from across various sources */
+    actions = $derived(
+        this.advancements.map(
+            advancement => [
+                ...(advancement.actions || []).map(
+                    action => {return {
+                        ...action,
+                        source: advancement.source
+                    }}
+                ),
+                ...[
+                    ...(advancement.casting?.cantrips || []),
+                    ...(advancement.casting?.spells || [])
+                ].map(
+                    spell => {return {
+                        ...spell,
+                        source: "spell"
+                    }}
+                )
+            ]
+        ).flat()
     )
 }
 

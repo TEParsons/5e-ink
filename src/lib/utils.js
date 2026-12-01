@@ -1,14 +1,25 @@
 // icons describing the sources for advancements, actions, etc.
 export var sourceIcons = {
     species: "🧬",
+    subspecies: "🧬",
     background: "🎭",
     custom: "📖",
     class: "🎓",
+    subclass: "🎓",
     item: "👜",
     consumable: "🍄",
     weapon: "⚔︎",
     armour: "🛡",
     spell: "✨"
+}
+// icons for different types of movement speed
+export var movementIcons = {
+    walk: undefined,
+    swim: "🐟",
+    fly: "🦅",
+    burrow: "🦡",
+    climg: "🐒",
+    hover: "🚁"
 }
 
 

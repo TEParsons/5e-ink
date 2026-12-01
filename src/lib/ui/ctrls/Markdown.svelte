@@ -9,6 +9,19 @@
         value=$bindable(),
         edit=prefs.edit
     } = $props();
+
+    let rendered = $derived.by(() => {
+        try {
+            return marked(value)
+        } catch (err) {
+            console.error(
+                `Failed to render text: \n${value}\n\n...with error:\n${err}`
+            )
+            throw err
+
+            return value
+        }
+    })
 </script>
 
 {#if edit}
@@ -19,6 +32,6 @@
     />
 {:else}
     <div class=markdown>
-        {@html marked(value)}
+        {@html rendered}
     </div>
 {/if}

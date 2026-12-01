@@ -9,8 +9,8 @@
     import { Array, ArrayItem } from "@svelte/einkui/array";
     import { Chips } from "@svelte/einkui/chips";
     import { getContext } from "svelte";
-    import { getCharacter } from "$lib/character";
     import { sentenceCase } from "text-case";
+    import { getCharacter } from "$lib/character";
     import { polarity, sourceIcons } from "$lib/utils";
 
     let character = $derived(
