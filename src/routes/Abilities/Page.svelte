@@ -11,11 +11,11 @@
     import { Chips } from "@svelte/einkui/chips";
     import { getContext } from "svelte";
     import { sentenceCase } from "text-case";
+    import { getCharacter } from "$lib/character";
     import { 
         actualize,
         totalLevels, 
         score2modifier, 
-        level2proficiency, 
         getAllSkills,
         getProficiencies, 
         getAdvancements,
@@ -27,37 +27,35 @@
     } from "$lib/utils";
 
     let stats = getContext("stats")
-
-    let proficiency = $derived(
-        level2proficiency(
-            totalLevels(stats.class)
-        )
+    let character = $derived(
+        getCharacter()
     )
+    $inspect(character.advancements, character.abilityModifiers, character.skillModifiers)
 </script>
 
 <section id=ability-scores>
-    {#each Object.keys(stats.scores) as key}
-        {@const score = getScore(stats, key)}
-        {@const modifier = score2modifier(score)}
-        {@const save = getProficiencies(stats, "saves").includes(key) ? modifier + proficiency : modifier}
+    {#each Object.keys(character.abilities) as key}
+        {@const modifier = Math.floor(character.abilities[key] / 2) - 5}
+        {@const save = character.abilityModifiers[key] + (character.proficiencies.saves?.[key] || 0) * character.proficiency}
+        
         <Card
             header={sentenceCase(key)}
             center
             comfy
         >
             <span style:font-size=1.5rem>
-                {polarity(modifier)}
+                {polarity(character.abilityModifiers[key])}
             </span>
-            {#if save !== modifier}
+            {#if save !== character.abilityModifiers[key]}
                 {polarity(save)} to saves
             {/if}
             <span style:color=var(--einkui-color-mantle)>
-                {score}
+                {character.abilities[key]}
             </span>
         </Card>
     {/each}
     <i style:grid-column-start=2>
-        Proficiency {polarity(proficiency)}
+        Proficiency {polarity(character.proficiency)}
     </i>
 </section>
 
@@ -67,15 +65,11 @@
         edgeless
         comfy
     >
-        {#each Object.keys(getAllSkills(stats)) as key}
-            {@const base = getAllSkills(stats)[key]}
-            {@const score = getScore(stats, base)}
-            {@const multiplier = getSkillMultiplier(stats, key)}
-            {@const modifier = score2modifier(score) + Math.floor(proficiency * multiplier)}
+        {#each Object.entries(character.skillBases) as [key, base]}
             <ArrayItem>
                 <Checkbox
                     aria-label={sentenceCase(key)}
-                    checked={multiplier}
+                    checked={character.proficiencies.skills[key]}
                     half
                     double
                     round
@@ -84,8 +78,8 @@
                 >
                     {#snippet label()}
                         <div class=skill-score-label>
-                            <b>{polarity(modifier)}</b>
-                            <span>{sentenceCase(key)} ({sentenceCase(base)})</span>
+                            <b>{polarity(character.skillModifiers[key])}</b>
+                            <span>{sentenceCase(key)} ({sentenceCase(character.skillBases[key])})</span>
                         </div>
                     {/snippet}
                 </Checkbox>

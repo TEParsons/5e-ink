@@ -3,16 +3,29 @@
     import { Icon } from "@svelte/einkui/icon";
     import { Select, Option } from "@svelte/einkui/select";
     import { characters, current } from "$lib/characters";
+    import { presets, setCharacter, getCharacter } from "$lib/character";
 
     $effect(() => {
-        if (current.index) {
-            Object.assign(current.stats, characters[current.index])
+        let character = getCharacter()
+        if (character) {
+            Object.assign(current.stats, {
+                details: character.details,
+                scores: character.abilities,
+                class: character.class,
+                species: character.species,
+                background: character.background,
+                current: character.current,
+                inventory: character.inventory,
+            })
         }
     })
 </script>
 
 <Select 
-    bind:selection={current.index}
+    bind:selection={
+        () => getCharacter()?.id, 
+        setCharacter
+    }
     title="Characters"
 >
     <Option
@@ -21,51 +34,22 @@
         large
         comfy
         stretch
-    >
-    </Option>
-    {#await Filesystem.readdir({
-        directory: Directory.Documents
-    })}
-        Loading characters...
-    {:then characters}
-        {#each Object.entries(characters).filter(
-            ([i, file]) => file.endsWith(".json")
-        ).map(
-            ([i, file]) => [i, file, import(file)] /* @vite-ignore */
-        ) as [i, file, profile]}
-            <Option 
-                value={i}
-                label={profile.details.name}
-                large
-                comfy
-                stretch
-            >
-                {#snippet icon()}
-                    <Icon 
-                        src={profile.details.avatar}
-                        size=4em
-                    />
-                {/snippet}
-            </Option>
-        {/each}
-    {:catch err}
-        <!-- this will always be shown if not on mobile -->
-        {#each Object.entries(characters) as [i, profile]}
-            <Option 
-                value={i}
-                label={profile.details.name}
-                large
-                comfy
-                stretch
-            >
-                {#snippet icon()}
-                    <Icon 
-                        src={profile.details.avatar}
-                        size=4em
-                        round
-                    />
-                {/snippet}
-            </Option>
-        {/each}
-    {/await}
+    />
+    {#each Object.entries(presets) as [i, profile]}
+        <Option 
+            value={i}
+            label={profile.details.name}
+            large
+            comfy
+            stretch
+        >
+            {#snippet icon()}
+                <Icon 
+                    src={profile.details.avatar}
+                    size=4em
+                    round
+                />
+            {/snippet}
+        </Option>
+    {/each}
 </Select>

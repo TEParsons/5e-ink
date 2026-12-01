@@ -9,7 +9,11 @@
     import SettingsPage from "./Settings/Page.svelte";
     import { Notebook, NotebookPage, NotebookGap } from "@svelte/einkui/notebook";
     import { characters, current } from "$lib/characters";
+    import { presets, setCharacter, getCharacter } from "$lib/character";
 
+    let character = $derived(
+        getCharacter()
+    )
     setContext("stats", current.stats)
 
     let prefs = $state({
