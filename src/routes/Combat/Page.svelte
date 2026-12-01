@@ -2,6 +2,7 @@
     import { getContext } from "svelte";
     
     import HealthCtrl from "./HealthCtrl.svelte";
+    import DeathSavesCtrl from "./DeathSavesCtrl.svelte";
     import { TraitView, SpellView, ActionView, AttackView, ItemView } from "$lib/views";
     import { Array, ArrayItem } from "@svelte/einkui/array";
     import { Checkbox } from "@svelte/einkui/checkbox";
@@ -9,6 +10,8 @@
     import { Label } from "@svelte/einkui/label";
     import { Card } from "@svelte/einkui/card";
     import { DetailsButton } from "@svelte/einkui/details";
+    import { SlotsSlider, ProgressSlider } from "@svelte/einkui/slider";
+    import { Button } from "@svelte/einkui/button";
     import { getCharacter } from "$lib/character";
     import { 
         polarity,
@@ -20,7 +23,6 @@
         sourceIcons 
     } from "$lib/utils.js";
 
-    let stats = getContext("stats");
     let character = $derived(getCharacter());
 
     let options = $state({
@@ -48,7 +50,7 @@
         comfy
     >
         <span style:font-size=1.5rem>
-            {getArmourClass(stats)}
+            {character.ac}
         </span>
     </Card>
     <Card
@@ -57,7 +59,7 @@
         comfy
     >
         <span style:font-size=1.5rem>
-            {polarity(score2modifier(getScore(stats, "dex")))}
+            {polarity(character.abilities.dex.modifier)}
         </span>
     </Card>
     <Card
@@ -65,7 +67,7 @@
         center
         comfy
     >
-        {#each Object.entries(getMovement(stats)) as [key, value]}
+        {#each Object.entries(character.movement) as [key, value]}
             {#if value && value > 0}
                 <span
                     style:font-size={key === "walk" ? "1.5em" : "inherit"}
@@ -82,7 +84,39 @@
 
 <section id=health>
     <HealthCtrl />
+    <div class=healing>
+        {#each Object.keys(character.class) as cls}
+            <SlotsSlider 
+                bind:value={character.current.hitdice[cls]}
+                label="Hit dice ({cls}, d{character.class[cls].hitdie})"
+                total={Object.keys(character.class[cls].levels).length}
+                inverse
+                round
+            />
+        {/each}
+        <div class=rest>
+            <!-- <Button 
+                label="Short rest"
+                icon=⛺
+                onclick={evt => character.shortRest(stats)}
+                confirmation
+            /> -->
+            <Button 
+                label="Long rest"
+                icon=🌙
+                onclick={evt => character.longRest()}
+                confirmation
+            />
+        </div>
+    </div>
 </section>
+
+{#if character.current.damage >= character.maxhealth}
+    <section id=deathsaves>
+        <h3>Death saves</h3>
+        <DeathSavesCtrl />
+    </section>
+{/if}
 
 <section id=traits>
     <h3>Traits</h3>
@@ -202,13 +236,13 @@
     </section>
 {/if}
 
-<div class=ctrls>
+<section id=options>
     <Checkbox 
         label="Show spells?"
         bind:checked={options.showSpells}
         round
     />
-</div>
+</section>
 
 <style>
     #stats {
@@ -217,10 +251,24 @@
         text-align: center;
         gap: 1rem;
     }
-    .ctrls {
+    #health {
         display: flex;
         flex-direction: column;
-        align-items: flex-end;
-        margin: 1rem;
+        align-items: stretch;
+        gap: .5rem;
+    }
+    .healing {
+        display: flex;
+        flex-direction: row;
+        align-items: start;
+        justify-content: space-between;
+    }
+    #options {
+        margin: 1rem 0;
+    }
+    .rest {
+        display: flex;
+        flex-direction: column;
+        align-items: end;
     }
 </style>

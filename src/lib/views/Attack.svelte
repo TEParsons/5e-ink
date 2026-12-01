@@ -32,7 +32,7 @@
 
 {#if attack.description || edit}
     <MarkdownCtrl
-        bind:value={attack.description}
+        value={attack.description}
         edit={edit}
     />
 {/if}

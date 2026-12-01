@@ -49,6 +49,7 @@ export class Character {
     current = $state({
         damage: 0,
         hptemp: 0,
+        deathsaves: 0,
         pools: {},
         hitdice: {},
         spellslots: {}
@@ -153,6 +154,44 @@ export class Character {
         }
         
         return value
+    }
+
+    /**
+     * Apply changes from a long rest
+     */
+    longRest() {
+        // restore all HP
+        this.current.damage = 0
+        // restore all hitdice
+        for (let cls in this.current.hitdice) {
+            this.current.hitdice[cls] = 0
+        }
+        // restore all spell slots
+        for (let lvl in this.current.spellslots) {
+            this.current.spellslots[lvl] = 0
+        }
+        // restore any pools which refresh on a long rest
+        for (let [index, pool] of Object.entries(this.pools)) {
+            for (let [evt, amount] of Object.entries(pool.refresh || {})) {
+                if (evt === "longrest" || evt === "shortrest") {
+                    // * means restore all
+                    if (amount === "*") {
+                        this.current.pools[index] = 0
+                    } 
+                    // otherwise, restore as many as indicated
+                    if (typeof amount === "number") {
+                        this.current.pools[index] = Math.max(
+                            this.current.pools[index] - amount,
+                            0
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    shortRest() {
+        // TODO
     }
 
     /** @type {number} Total level, accounting for all classes */
@@ -383,6 +422,95 @@ export class Character {
             ]
         ).flat()
     )
+
+    /** @type {number} Armour class */
+    ac = $derived.by(() => {
+        let output = 0;
+        // what armour are we wearing?
+        let armour;
+        for (let item of this.inventory.items) {
+            if (item.type === "armour" && item.equipped) {
+                armour = item
+            }
+        }
+        // add ac from armour
+        if (armour) {
+            // get base ac
+            output += armour.params.ac
+            // add modifier according to category
+            if (armour.params.type === "light" && this.proficiencies.armour.light) {
+                output += this.abilities.dex.modifier
+            }
+            if (armour.params.type === "medium" && this.proficiencies.armour.medium) {
+                output += Math.min(this.abilities.dex.modifier, 2)
+            }
+            // do we have any bonus?
+            if (armour.params.bonus) {
+                output += armour.params.bonus
+            }
+        } else {
+            // unarmoured
+            output += 10
+            // add modifier according to class
+            if ("barbarian" in this.class) {
+                output += this.abilities.con.modifier
+            }
+            if ("monk" in this.class) {
+                output += this.abilities.wis.modifier
+            }
+        }
+        // do we have a shield?
+        let shield;
+        for (let item of this.inventory.items) {
+            if (item.type === "shield" && item.equipped) {
+                shield = item
+            }
+        }
+        // add ac from shield
+        if (shield) {
+            output += 2
+        }
+        
+        return output
+    })
+
+    /** @type {object} Various movement speeds (walk, climb, fly, etc.) */
+    movement = $derived.by(() => {
+        let output = {}
+
+        for (let advancement of this.advancements) {
+            // look for buffs to movement
+            for (let key of Object.keys(advancement.buffs?.movement || {})) {
+                // make sure key exists
+                output[key] = output[key] || 0
+                // do any addition
+                output[key] += advancement.buffs?.movement?.[key]?.add || 0
+                // do any subtraction
+                output[key] -= advancement.buffs?.movement?.[key]?.sub || 0
+                // do any setting
+                output[key] = Math.max(advancement.buffs?.movement?.[key]?.set || output[key])
+            }
+        }
+
+        return output
+    })
+
+    /** @type {number} Max health */
+    maxhealth = $derived.by(() => {
+        // start at con * lvl
+        let output = this.abilities.con.modifier * this.level
+        // add from each advancement
+        for (let advancement of this.advancements) {
+            // do any addition
+            output += advancement.buffs?.maxhealth?.add || 0
+            // do any setting
+            output = Math.max(advancement.buffs?.maxhealth?.set || output)
+            // do any perlevel addition
+            output += (advancement.buffs?.maxhealth?.perlevel || 0) * this.level
+        }
+
+        return output
+    })
 }
 
 var character = $state.raw();
