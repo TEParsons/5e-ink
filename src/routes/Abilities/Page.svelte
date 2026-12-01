@@ -4,40 +4,22 @@
     import { Card } from "@svelte/einkui/card";
     import { Checkbox } from "@svelte/einkui/checkbox";
     import { Button } from "@svelte/einkui/button";
-    import { DialogButton } from "@svelte/einkui/dialog";
     import { DetailsButton } from "@svelte/einkui/details";
     import { SlotsSlider } from "@svelte/einkui/slider";
     import { Array, ArrayItem } from "@svelte/einkui/array";
     import { Chips } from "@svelte/einkui/chips";
     import { getContext } from "svelte";
-    import { sentenceCase } from "text-case";
     import { getCharacter } from "$lib/character";
-    import { 
-        actualize,
-        totalLevels, 
-        score2modifier, 
-        getAllSkills,
-        getProficiencies, 
-        getAdvancements,
-        getSkillMultiplier,
-        getScore, 
-        polarity, 
-        sourceIcons,
-        getPools
-    } from "$lib/utils";
+    import { sentenceCase } from "text-case";
+    import { polarity, sourceIcons } from "$lib/utils";
 
-    let stats = getContext("stats")
     let character = $derived(
         getCharacter()
     )
-    $inspect(character.advancements, character.abilityModifiers, character.skillModifiers)
 </script>
 
 <section id=ability-scores>
-    {#each Object.keys(character.abilities) as key}
-        {@const modifier = Math.floor(character.abilities[key] / 2) - 5}
-        {@const save = character.abilityModifiers[key] + (character.proficiencies.saves?.[key] || 0) * character.proficiency}
-        
+    {#each Object.keys(character.abilities) as key}       
         <Card
             header={sentenceCase(key)}
             center
@@ -46,8 +28,10 @@
             <span style:font-size=1.5rem>
                 {polarity(character.abilityModifiers[key])}
             </span>
-            {#if save !== character.abilityModifiers[key]}
-                {polarity(save)} to saves
+            {#if character.proficiencies.saves?.[key]}
+                {polarity(
+                    character.abilityModifiers[key] + character.proficiencies.saves[key] * character.proficiency
+                )} to saves
             {/if}
             <span style:color=var(--einkui-color-mantle)>
                 {character.abilities[key]}
@@ -93,102 +77,72 @@
     <Array
         flush
     >
-        {#each Object.entries(getAdvancements(stats, false)) as [source, advancements]}
-            {#each advancements as advancement}
-                {#each Object.entries(advancement.traits || []) as [i, trait]}
-                    {#if trait?.tags?.includes("narrative")}
-                        <ArrayItem>
-                            <DetailsButton
-                                label={trait.name}
-                                title={trait.name}
-                                icon={sourceIcons[source]}
-                                stretch
-                                square
-                                ghost
-                            >
-                                <TraitView 
-                                    bind:trait={advancement.traits[i]}
-                                />
-                            </DetailsButton>
-                        </ArrayItem>
-                    {/if}
-                {/each}
-            {/each}
+        {#each character.traits.filter(trait => trait.tags?.includes("narrative")) as trait}
+            <ArrayItem>
+                <DetailsButton
+                    label={trait.name}
+                    title={trait.name}
+                    icon={sourceIcons[trait.source]}
+                    stretch
+                    square
+                    ghost
+                >
+                    <TraitView 
+                        trait={trait}
+                    />
+                </DetailsButton>
+            </ArrayItem>
         {/each}
     </Array>
 </section>
 
-<Array
-    label="### Pools"
-    comfy
-    ghost
->
-    <!-- hit dice -->
-    {#each Object.keys(stats.class) as cls}
-        <ArrayItem>
-            <SlotsSlider 
-                label="**Hit dice ({cls})**"
-                bind:value={stats.current.hitdice[cls]}
-                total={Object.keys(stats.class[cls].levels).length}
-                inverse
-                round
-            />
-        </ArrayItem>
+<section id=pools>
+    <h3>Pools</h3>
+    {#each Object.keys(character.current.hitdice) as cls}
+        <SlotsSlider 
+            label="**Hit dice ({cls})**"
+            bind:value={character.current.hitdice[cls]}
+            total={Object.keys(character.class[cls].levels).length}
+            inverse
+            round
+        />
     {/each}
-    <!-- pools -->
-    {#each Object.entries(getPools(stats)) as [index, pool]}
-        <ArrayItem>
-            <SlotsSlider 
-                label="**{pool.name}**"
-                bind:value={stats.current.pools[index]}
-                total={pool.total}
-                inverse
-                round
-            />
-        </ArrayItem>
+    {#each Object.entries(character.pools) as [index, pool]}
+        <SlotsSlider 
+            label="**{pool.name}**"
+            bind:value={character.current.pools[index]}
+            total={pool.total}
+            inverse
+            round
+        />
     {/each}
-</Array>
+</section>
 
-<Array 
-    label="### Proficiencies"
-    comfy
-    ghost
->
-    <ArrayItem>
-        <Chips
-            label="**Languages**"
-            value={getProficiencies(stats, "languages").map(label => sentenceCase(label))}
-            readonly
-        />
-    </ArrayItem>
-    <ArrayItem>
-        <Chips
-            label="**Tools**"
-            value={getProficiencies(stats, "tools").map(label => sentenceCase(label))}
-            readonly
-        />
-    </ArrayItem>
-    <ArrayItem>
-        <Chips 
-            label="**Weapons**"
-            value={getProficiencies(stats, "weapons").map(label => sentenceCase(label))}
-            readonly
-        />
-    </ArrayItem>
-    <ArrayItem>
-        <Chips 
-            label="**Armour**"
-            value={getProficiencies(stats, "armour").map(label => sentenceCase(label))}
-            readonly
-        />
-    </ArrayItem>
-</Array>    
+<section id=proficiencies>
+    <h3>Proficiencies</h3>
+    {#each Object.entries(character.proficiencies) as [key, profs]}
+        {#if !["skills", "saves"].includes(key)}
+            <Chips
+                label="**{sentenceCase(key)}**"
+                value={Object.entries(profs || {}).filter(([key, score]) => score).map(([key, score]) => sentenceCase(key))}
+                readonly
+            />
+        {/if}
+    {/each}
+</section>
 
 <style>
     #ability-scores {
         display: grid;
         grid-template-columns: 1fr 1fr 1fr;
         text-align: center;
+        gap: 1rem;
+    }
+
+    #pools,
+    #proficiencies {
+        display: flex;
+        flex-direction: column;
         gap: 1rem;
     }
 

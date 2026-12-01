@@ -82,7 +82,71 @@ export class Character {
         if (id in saved) {
             Object.assign(this.current, saved[id].current)
             Object.assign(this.inventory, saved[id].inventory)
+        } else {
+            // provide defaults if no save state
+            Object.keys(this.pools).forEach(pool => this.current.pools = 0)
+            Object.keys(this.class).forEach(cls => this.current.hitdice = 0)
         }
+    }
+
+    /**
+     * Convert live values (e.g. $wis) to their calculated value
+     * 
+     * @param {*} value Value to actualize
+     * 
+     * @returns {number} Calculated value
+     */
+    actualize(value) {
+        // actualize all values in given objects
+        if (Array.isArray(value)) {
+            return value.map(
+                subvalue => this.actualize(subvalue)
+            )
+        } else if (typeof value === "object") {
+            return Object.fromEntries(
+                Object.entries(value).map(
+                    ([key, subvalue]) => [key, this.actualize(subvalue)] 
+                )
+            )
+        }
+        // return non-strings as-is
+        if (typeof value !== "string") {
+            return value
+        }
+        // get tag from value
+        let [_, tag, subtag] = String(value).match(/\$([\w\d]+):?([\w\d]+)/)
+        // return as-is if no tag found
+        if (!tag) {
+            return value
+        }
+        // is it an ability modifier?
+        if (tag in this.abilities) {
+            if (subtag === "raw") {
+                return this.abilities[tag]
+            } else {
+                return this.abilityModifiers[tag]
+            }
+        }
+        // is it a skill modifier?
+        if (tag in this.skillModifiers) {
+            return this.skillModifiers[tag]
+        }
+        // is it levels?
+        if (tag === "lvl") {
+            if (!subtag) {
+                // no subtag = all classes
+                return this.level
+            } else {
+                // subtag = specific class
+                if (subtag in this.class) {
+                    return this.class[subtag].levels?.length || 0
+                } else {
+                    return 0
+                }
+            }
+        }
+        
+        return value
     }
 
     /** @type {number} Total level, accounting for all classes */
@@ -96,13 +160,40 @@ export class Character {
 
     /** @type {array<object>} Combined advancements from across all sources (species, subspecies, class, subclass, background and custom) */
     advancements = $derived([
-        this.species,
-        this.species.subtype,
-        this.background,
-        this.custom,
-        ...Object.values(this.class).map(cls => Object.values(cls.levels)).flat(),
-        ...Object.values(this.class).map(cls => cls.subtype?.advancements).flat(),
-        ...this.inventory.items.map(item => item?.grants)
+        {
+            ...this.species,
+            source: "species"
+        },
+        {
+            ...this.species.subtype,
+            source: "subspecies"
+        },
+        {
+            ...this.background,
+            source: "background"
+        },
+        {
+            ...this.custom,
+            source: "custom"
+        },
+        ...Object.values(this.class).map(cls => Object.values(cls.levels)).flat().map(
+            advancement => {return {
+                ...advancement,
+                source: "class"
+            }}
+        ),
+        ...Object.values(this.class).map(cls => cls.subtype?.advancements).flat().map(
+            advancement => {return {
+                ...advancement,
+                source: "subclass"
+            }}
+        ),
+        ...this.inventory.items.map(
+            item => {return {
+                ...item?.grants,
+                source: "item"
+            }}
+        )
     ].filter(item => item))
 
     /** @type {object{string: number}} Ability scores, accounting for advancements via e.g. levelling */
@@ -163,9 +254,6 @@ export class Character {
                 // list of strings means set 1
                 if (Array.isArray(profs)) {
                     profs.forEach(
-                        // prof => output[tag][prof] = Math.max([
-                        //     1, output[tag]?.[prof] || 0
-                        // ])
                         prof => output[tag][prof] = Math.max(
                             1, output[tag][prof] || 0
                         )
@@ -199,6 +287,56 @@ export class Character {
             ([key, base]) => [key, this.abilityModifiers[base] + this.proficiency * this.proficiencies.skills[key]]
         )
     ))
+
+    /** @type {object} Pools for actions and traits with a limited number of uses */
+    pools = $derived.by(() => {
+        let output = {}
+        // add from advancements
+        for (let advancement of this.advancements) {
+            for (let [key, pool] of Object.entries(advancement?.pools ||{})) {
+                // make sure there's an entry
+                if (!(key in output)) {
+                    output[key] = {
+                        index: key,
+                        name: key,
+                        description: "",
+                        total: 0,
+                        refresh: {}
+                    }
+                }
+                // update name and description
+                output[key].name = pool.name || output[key].name
+                output[key].description = pool.description || output[key].description
+                // addition
+                output[key].total += this.actualize(pool.add) || 0
+                // setting
+                output[key].total = Math.max(
+                    this.actualize(pool.set) || 0, output[key].total
+                )
+                // update refresh condition
+                if (pool.refresh) {
+                    Object.assign(
+                        output[key].refresh, pool.refresh
+                    )
+                }
+            }
+        }
+
+        return output
+    })
+
+
+    /** @type {array} Traits from all sources */
+    traits = $derived(
+        this.advancements.map(
+            advancement => advancement.traits?.map?.(
+                trait => {return {
+                    ...trait,
+                    source: advancement.source
+                }}
+            )
+        ).flat().filter(item => item)
+    )
 }
 
 var character = $state.raw();
