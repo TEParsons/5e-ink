@@ -1,7 +1,10 @@
 <script>
     import { Text } from "@svelte/einkui/text";
     import { SlotsSlider } from "@svelte/einkui/slider";
+    import { DialogButton } from "@svelte/einkui/dialog";
     import { sentenceCase } from "text-case";
+    import { onMount } from "svelte";
+    import { SpellView } from "$lib/views";
     import { getCharacter } from "$lib/character";
 
     let {
@@ -22,110 +25,134 @@
 
     let character = $derived(getCharacter())
 
+    // make any changes to a buffer
+    let temp = $state({});
+    function resetTemp() {
+        console.log("RESET")
+        for (let lvl in character.spellslots) {
+            temp[lvl] = $state.snapshot(character.current.spellslots[lvl])
+        }
+    }
+    function applyTemp() {
+        console.log("APPLY")
+        for (let lvl in character.spellslots) {
+            character.current.spellslots[lvl] = $state.snapshot(temp[lvl])
+        }
+    }
+    onMount(resetTemp)
 </script>
 
-<div class=spell-view>
-    <i>
-        {sentenceCase(spell.school)}
-        {#if spell.level === "cantrip"}
-            cantrip
-        {:else}
-            spell ({sentenceCase(spell.level)} level)
-        {/if}
-    </i>
-
-    <p>
-        <span class=attribute>
-            <b>Range</b>
-            <span>
-                {#if ["self", "touch"].includes(spell.range?.distance)}
-                    {sentenceCase(spell.range.distance)}
-                {:else if spell.range?.distance}
-                    {spell.range.distance}ft.
-                {/if}
-            </span>
-        </span>
-        <span class=attribute>
-            <b>Area</b>
-            <span>
-                {#each Object.keys(spell.range?.aoe || {}) as shape}
-                    {#if shape === "targets"}
-                        {spell.range.aoe.targets}target{spell.range.aoe.targets > 1 ? "s" : ""}
-                    {/if}
-                    {#if ["radius", "cube", "cone"].includes(shape)}
-                        {spell.range.aoe[shape]} ft. {shape}
-                    {/if}
-                    {#if ["line", "rectangle", "cylinder"].includes(shape)}
-                        {spell.range.aoe[shape].wide}ft. x
-                        {spell.range.aoe[shape].long}ft. {shape}
-                    {/if}
-                {/each}
-            </span>
-        </span>
-        <span class=attribute>
-            <b>Time</b> 
-            <span>
-                {spell.time.amount}
-                {sentenceCase(spell.time.type)}
-            </span>
-        </span>
-        <span class=attribute>
-            <b>Duration</b>
-            <span>
-                {{
-                    instantaneous: "Instantaneous",
-                    concentration: "Concentration",
-                    dispell: "Until dispelled"
-                }[spell.duration.type]}
-                {#if spell.duration.maximum}
-                    , up to
-                    {#each Object.keys(spell.duration.maximum) as unit}
-                        {spell.duration.maximum[unit]} {unit.slice(0, -1)}{(spell.duration.maximum > 1 ? "s" : "")}
-                    {/each}
-                {/if}
-            </span>
-        </span>
-        <span class=attribute>
-            <b>Components</b> {spell.components.join(", ")}
-        </span>
-    </p>
-
-    <Text 
-        value={spell.description}
-    />
-
-    {#if spell.level in character.spellslots}
-        <SlotsSlider
-            label="**{`${sentenceCase(spell.level)} level`} spell slots**"
-            bind:value={character.current.spellslots[spell.level]}
-            total={character.spellslots[spell.level]}
-            inverse
-            round
-        />
+<i>
+    {sentenceCase(spell.school)}
+    {#if spell.level === "cantrip"}
+        cantrip
+    {:else}
+        spell ({sentenceCase(spell.level)} level)
     {/if}
+</i>
 
-    
-
-    {#if spell.upcast}
-        <h3>Upcast</h3>
-        <Text 
-            value={spell.upcast}
-        />
-        <div class=pools-ctrl>
-            {#each Object.entries(character.spellslots) as [level, slots]}
-                {#if levelNames.indexOf(level) > levelNames.indexOf(spell.level)}
-                    <SlotsSlider 
-                        label="**{`${sentenceCase(level)} level`} spellslots**"
-                        bind:value={character.current.spellslots[level]}
-                        total={slots}
-                        inverse
-                        round
-                    />
+<p>
+    <span class=attribute>
+        <b>Range</b>
+        <span>
+            {#if ["self", "touch"].includes(spell.range?.distance)}
+                {sentenceCase(spell.range.distance)}
+            {:else if spell.range?.distance}
+                {spell.range.distance}ft.
+            {/if}
+        </span>
+    </span>
+    <span class=attribute>
+        <b>Area</b>
+        <span>
+            {#each Object.keys(spell.range?.aoe || {}) as shape}
+                {#if shape === "targets"}
+                    {spell.range.aoe.targets}target{spell.range.aoe.targets > 1 ? "s" : ""}
+                {/if}
+                {#if ["radius", "cube", "cone"].includes(shape)}
+                    {spell.range.aoe[shape]} ft. {shape}
+                {/if}
+                {#if ["line", "rectangle", "cylinder"].includes(shape)}
+                    {spell.range.aoe[shape].wide}ft. x
+                    {spell.range.aoe[shape].long}ft. {shape}
                 {/if}
             {/each}
-        </div>
-    {/if}
-</div>
+        </span>
+    </span>
+    <span class=attribute>
+        <b>Time</b> 
+        <span>
+            {spell.time.amount}
+            {sentenceCase(spell.time.type)}
+        </span>
+    </span>
+    <span class=attribute>
+        <b>Duration</b>
+        <span>
+            {{
+                instantaneous: "Instantaneous",
+                concentration: "Concentration",
+                dispell: "Until dispelled"
+            }[spell.duration.type]}
+            {#if spell.duration.maximum}
+                , up to
+                {#each Object.keys(spell.duration.maximum) as unit}
+                    {spell.duration.maximum[unit]} {unit.slice(0, -1)}{(spell.duration.maximum > 1 ? "s" : "")}
+                {/each}
+            {/if}
+        </span>
+    </span>
+    <span class=attribute>
+        <b>Components</b> {spell.components.join(", ")}
+    </span>
+</p>
+
+<Text 
+    value={spell.description}
+    paragraph
+/>
+
+{#if spell.level in character.spellslots}
+    <SlotsSlider
+        label="**{`${sentenceCase(spell.level)} level`} spell slots**"
+        bind:value={temp[spell.level]}
+        total={character.spellslots[spell.level]}
+        inverse
+        round
+    />
+{/if}
+
+{#if spell.upcast}
+    <h3>Upcast</h3>
+    <Text 
+        value={spell.upcast}
+        paragraph
+    />
+    <div class=pools-ctrl>
+        {#each Object.entries(character.spellslots) as [level, slots]}
+            {#if levelNames.indexOf(level) > levelNames.indexOf(spell.level)}
+                <SlotsSlider 
+                    label="**{`${sentenceCase(level)} level`} spellslots**"
+                    bind:value={temp[level]}
+                    total={slots}
+                    inverse
+                    round
+                />
+            {/if}
+        {/each}
+    </div>
+{/if}
+
+<DialogButton 
+    action=OK 
+    onclick={applyTemp}
+    force
+/>
+<DialogButton 
+    action=CANCEL
+    onclick={resetTemp}
+    force
+/>
 
 <style>
     .attribute {

@@ -15,6 +15,7 @@
 {#if attack.description}
     <Text
         value={attack.description}
+        paragraph
     />
 {/if}
 

@@ -49,6 +49,7 @@
     {#if item.description || edit}
         <Text
             value={item.description}
+            paragraph
         />
     {/if}
     {#each Object.entries(item.grants?.attacks || []) as [i, attack]}
