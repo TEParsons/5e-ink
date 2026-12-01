@@ -52,6 +52,7 @@
     <h3>Backstory</h3>
     <Text 
         value={stats.details.backstory} 
+        paragraph
     />
     
     <h3>Personality</h3>
@@ -62,6 +63,7 @@
             {/snippet}
             <Text 
                 value={stats.details.personality.traits} 
+                paragraph
             />
         </Card>
         <Card>
@@ -70,6 +72,7 @@
             {/snippet}
             <Text 
                 value={stats.details.personality.ideals} 
+                paragraph
             />
         </Card>
         <Card>
@@ -78,6 +81,7 @@
             {/snippet}
             <Text 
                 value={stats.details.personality.bonds} 
+                paragraph
             />
         </Card>
         <Card>
@@ -86,6 +90,7 @@
             {/snippet}
             <Text 
                 value={stats.details.personality.flaws} 
+                paragraph
             />
         </Card>
     </div>
