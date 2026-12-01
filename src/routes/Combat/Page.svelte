@@ -13,15 +13,7 @@
     import { SlotsSlider, ProgressSlider } from "@svelte/einkui/slider";
     import { Button } from "@svelte/einkui/button";
     import { getCharacter } from "$lib/character";
-    import { 
-        polarity,
-        score2modifier,
-        getScore,
-        getArmourClass,
-        getMovement,
-        movementIcons,
-        sourceIcons 
-    } from "$lib/utils.js";
+    import { polarity,movementIcons, sourceIcons } from "$lib/utils.js";
 
     let character = $derived(getCharacter());
 

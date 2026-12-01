@@ -524,6 +524,25 @@ export class Character {
 
         return output
     })
+
+    /** @type {object} All spells from all sources */
+    spells = $derived.by(() => {
+        let output = {}
+        // get from advancements
+        for (let advancement of this.advancements) {
+            for (let spell of [
+                ...(advancement.casting?.cantrips || []),
+                ...(advancement.casting?.spells || [])
+            ]) {
+                // make sure there's an entry
+                output[spell.level] = output[spell.level] || []
+                // add spell
+                output[spell.level].push(spell)
+            }
+        }
+
+        return output
+    })
 }
 
 var character = $state.raw();

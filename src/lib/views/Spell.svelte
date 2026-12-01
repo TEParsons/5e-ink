@@ -28,13 +28,11 @@
     // make any changes to a buffer
     let temp = $state({});
     function resetTemp() {
-        console.log("RESET")
         for (let lvl in character.spellslots) {
             temp[lvl] = $state.snapshot(character.current.spellslots[lvl])
         }
     }
     function applyTemp() {
-        console.log("APPLY")
         for (let lvl in character.spellslots) {
             character.current.spellslots[lvl] = $state.snapshot(temp[lvl])
         }
