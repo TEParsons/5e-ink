@@ -511,6 +511,19 @@ export class Character {
 
         return output
     })
+
+    /** @type {object} Total spellslots for each level */
+    spellslots = $derived.by(() => {
+        let output = {}
+        // get from advancements
+        for (let advancement of this.advancements) {
+            for (let [level, slots] of Object.entries(advancement.casting?.spellslots || {})) {
+                output[level] = (output[level] || 0) + slots
+            }
+        }
+
+        return output
+    })
 }
 
 var character = $state.raw();

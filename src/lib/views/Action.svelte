@@ -1,31 +1,26 @@
 <script>
-    import { getContext } from "svelte";
-    import { getPools } from "$lib/utils";
     import { MarkdownCtrl } from "$lib/ui/ctrls";
     import { SlotsSlider } from "@svelte/einkui/slider";
+    import { getCharacter } from "$lib/character";
 
     let {
-        action=$bindable(),
-        spellslots=$bindable()
+        action=$bindable()
     } = $props()
 
-    let stats = getContext("stats");
-
+    let character = $derived(getCharacter())
 </script>
 
-<div class=class-action-view>
-    <MarkdownCtrl 
-        value={action.description}
-    />
 
-    {#if action.pool}
-        {@const pool = getPools(stats)[action.pool]}
-        <SlotsSlider
-            label="**{pool.name} charges**"
-            bind:value={stats.current.pools[action.pool]}
-            total={pool.total}
-            inverse
-            round
-        />
-    {/if}
-</div>
+<MarkdownCtrl 
+    value={action.description}
+/>
+
+{#if action.pool}
+    <SlotsSlider
+        label="**{character.pools[action.pool].name} charges**"
+        bind:value={character.current.pools[action.pool]}
+        total={character.pools[action.pool].total}
+        inverse
+        round
+    />
+{/if}

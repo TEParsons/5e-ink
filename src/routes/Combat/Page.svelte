@@ -174,9 +174,15 @@
                         square
                         ghost
                     >
-                        <ActionView 
-                            action={action}
-                        />
+                        {#if action.source === "spell" || action.source === "cantrip"}
+                            <SpellView 
+                                spell={action}
+                            />
+                        {:else}
+                            <ActionView 
+                                action={action}
+                            />
+                        {/if}
                     </DetailsButton>
                 </ArrayItem>
             {/each}
@@ -200,9 +206,15 @@
                         square
                         ghost
                     >
-                        <ActionView 
-                            action={action}
-                        />
+                        {#if action.source === "spell" || action.source === "cantrip"}
+                            <SpellView 
+                                spell={action}
+                            />
+                        {:else}
+                            <ActionView 
+                                action={action}
+                            />
+                        {/if}
                     </DetailsButton>
                 </ArrayItem>
             {/each}
@@ -226,9 +238,15 @@
                         square
                         ghost
                     >
-                        <ActionView 
-                            action={action}
-                        />
+                        {#if action.source === "spell" || action.source === "cantrip"}
+                            <SpellView 
+                                spell={action}
+                            />
+                        {:else}
+                            <ActionView 
+                                action={action}
+                            />
+                        {/if}
                     </DetailsButton>
                 </ArrayItem>
             {/each}
