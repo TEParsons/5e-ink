@@ -86,8 +86,8 @@ export class Character {
             // add to cache
             cache[id] = {}
             // provide defaults if no save state
-            Object.keys(this.pools).forEach(pool => this.current.pools = 0)
-            Object.keys(this.class).forEach(cls => this.current.hitdice = 0)
+            Object.keys(this.pools).forEach(pool => this.current.pools[pool] = 0)
+            Object.keys(this.class).forEach(cls => this.current.hitdice[cls] = 0)
         }
     }
 
