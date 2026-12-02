@@ -9,7 +9,7 @@
     import SettingsPage from "./Settings/Page.svelte";
     import { Notebook, NotebookPage, NotebookGap } from "@svelte/einkui/notebook";
     import { characters, current } from "$lib/characters";
-    import { presets, setCharacter, getCharacter } from "$lib/character";
+    import { presets, cache, setCharacter, getCharacter } from "$lib/character";
 
     let character = $derived(
         getCharacter()
@@ -27,31 +27,19 @@
         Object.values(current.stats.class || {}).every(val => val.spellcasting)
     )
 
+    // setup load/save behaviour
+    $effect(() => {
+        if (character) {
+            cache[character.id] = {
+                current: $state.snapshot(character.current),
+                inventory: $state.snapshot(character.inventory),
+            }
+        }
+    })
+
     onMount(() => {
         // init ui
         init()
-
-        // load stats from local data on reload, if possible
-        if (localStorage["5eink:characters"]) {
-            // get saved data
-            let saved = JSON.parse(localStorage["5eink:characters"])
-            console.log("Found saved data", saved)
-            // apply current and inventory
-            for (let key in saved) {
-                Object.assign(characters[key].current, saved[key].current)
-                Object.assign(characters[key].inventory, saved[key].inventory)
-            }
-            
-        }
-
-        $effect(() => {
-            // update character details in characters array when they change
-            if (current.index) {
-                Object.assign(characters[current.index], current.stats)
-            }
-            // update local data with stats whenever they change
-            localStorage.setItem("5eink:characters", JSON.stringify(characters))
-        })
     })
 </script>
 

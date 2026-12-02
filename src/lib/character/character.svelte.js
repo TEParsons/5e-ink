@@ -1,4 +1,5 @@
 import { presets } from "./presets";
+import { cache } from "./cache";
 
 
 export class Character {
@@ -77,13 +78,13 @@ export class Character {
         Object.assign(this.species, presets[id].species)
         Object.assign(this.background, presets[id].background)
         Object.assign(this.custom, presets[id].custom)
-        // get cached data
-        let saved = JSON.parse(localStorage["5eink:characters"] || "{}")
         // load current and inventory if present
-        if (id in saved) {
-            Object.assign(this.current, saved[id].current)
-            Object.assign(this.inventory, saved[id].inventory)
+        if (id in cache) {
+            Object.assign(this.current, cache[id].current)
+            Object.assign(this.inventory, cache[id].inventory)
         } else {
+            // add to cache
+            cache[id] = {}
             // provide defaults if no save state
             Object.keys(this.pools).forEach(pool => this.current.pools = 0)
             Object.keys(this.class).forEach(cls => this.current.hitdice = 0)
@@ -190,6 +191,9 @@ export class Character {
         }
     }
 
+    /**
+     * Apply changes from a short rest (not done yet)
+     */
     shortRest() {
         // TODO
     }
