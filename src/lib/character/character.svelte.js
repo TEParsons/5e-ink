@@ -333,8 +333,8 @@ export class Character {
         Object.entries(this._skillBases).map(
             ([key, base]) => [key, {
                 base: base,
-                proficient: this.proficiencies[key],
-                modifier: this.abilities[base].modifier + this.proficiency * (this.proficiencies[key] || 0)
+                proficient: this.proficiencies.skills[key],
+                modifier: this.abilities[base].modifier + this.proficiency * (this.proficiencies.skills[key] || 0)
             }]
         )
     ))
