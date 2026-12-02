@@ -88,6 +88,7 @@ export class Character {
             // provide defaults if no save state
             Object.keys(this.pools).forEach(pool => this.current.pools[pool] = 0)
             Object.keys(this.class).forEach(cls => this.current.hitdice[cls] = 0)
+            Object.keys(this.spellslots).forEach(lvl => this.current.spellslots[lvl] = 0)
         }
     }
 
