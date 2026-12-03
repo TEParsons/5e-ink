@@ -550,6 +550,7 @@
                 "cost": {
                     "gp": 25
                 },
+                "quantity": null,
                 "description": "A lighter, more maneuverable crossbow.",
                 "equipped": true,
                 "grants": {
@@ -595,6 +596,7 @@
                 "cost": {
                     "gp": 25
                 },
+                "quantity": null,
                 "description": "A thin, pointed blade for refined combatants.",
                 "equipped": true,
                 "grants": {
@@ -636,6 +638,7 @@
                 "cost": {
                     "gp": 3
                 },
+                "quantity": null,
                 "description": "A wooden shaft for throwing or piercing.",
                 "equipped": false,
                 "grants": {
@@ -677,6 +680,7 @@
                 "cost": {
                     "gp": 10
                 },
+                "quantity": null,
                 "description": "The breastplate and shoulder protectors of this armor are made of leather that has been stiffened by being boiled in oil. The rest of the armor is made of softer and more flexible materials.",
                 "equipped": true,
                 "params": {
@@ -693,6 +697,7 @@
                 "cost": {
                     "gp": 2
                 },
+                "quantity": null,
                 "description": "This set of clothes could consist of a loose shirt and baggy breeches, or a loose shirt and skirt or overdress. Cloth wrappings are used for shoes.",
                 "equipped": true
             },
@@ -705,6 +710,7 @@
                 "cost": {
                     "gp": 1
                 },
+                "quantity": null,
                 "description": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.",
                 "equipped": true
             },
@@ -717,6 +723,7 @@
                 "cost": {
                     "gp": 1
                 },
+                "quantity": null,
                 "description": "A Robe has vocational or ceremonial significance. Some events and locations admit only people wearing a Robe bearing certain colors or symbols.",
                 "equipped": false
             },
@@ -729,6 +736,7 @@
                 "cost": {
                     "sp": 5
                 },
+                "quantity": null,
                 "description": "While wrapped in a blanket, you have Advantage on saving throws against extreme cold.",
                 "equipped": false
             },
@@ -741,6 +749,7 @@
                 "cost": {
                     "gp": 25
                 },
+                "quantity": 1,
                 "description": "When you take the Attack action, you can replace one of your attacks with throwing a flask of Holy Water. Target one creature you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d8 Radiant damage if it is a Fiend or an Undead.",
                 "params": {
                     "quantity": 1,
@@ -760,6 +769,7 @@
                 "cost": {
                     "sp": 5
                 },
+                "quantity": null,
                 "description": "A Lamp burns Oil as fuel to cast Bright Light in a 15-foot radius and Dim Light for an additional 30 feet.",
                 "equipped": false
             },
@@ -773,6 +783,7 @@
                     "gp": 3,
                     "sp": 5
                 },
+                "quantity": 7,
                 "description": "Rations consist of travel-ready food, including jerky, dried fruit, hardtack, and nuts. See “Malnutrition” for the risks of not eating.",
                 "params": {
                     "quantity": 7,
@@ -792,6 +803,7 @@
                 "cost": {
                     "sp": 5
                 },
+                "quantity": 1,
                 "description": "A Tinderbox is a small container holding flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a Candle, Lamp, Lantern, or Torch—or anything else with exposed fuel—takes a Bonus Action. Lighting any other fire takes 1 minute.",
                 "params": {
                     "quantity": 1,

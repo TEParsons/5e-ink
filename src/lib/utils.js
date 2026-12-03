@@ -282,6 +282,31 @@ export function getTotalSlots(stats, level) {
     return spellslots
 }
 
+export function sortCoins({
+    copper=0, 
+    silver=0, 
+    electrum=0, 
+    gold=0,
+    platinum=0
+}) {
+    // get total currency as copper
+    let total = (
+        copper
+        + silver * 10
+        + electrum * 50
+        + gold * 100
+        + platinum * 1000
+    )
+    // sort into currency units
+    return {
+        copper: total % 10,
+        silver: Math.floor(total % 50 / 10),
+        electrum: Math.floor(total % 100 / 50),
+        gold: Math.floor(total % 1000 / 100),
+        platinum: Math.floor(total / 1000),
+    }
+}
+
 
 export function getAllSkills(stats) {
     // start off with core skills

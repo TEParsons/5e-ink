@@ -804,6 +804,7 @@
                 "cost": {
                     "gp": 20
                 },
+                "quantity": null,
                 "description": "You gain a +1 bonus to AC while you wear this armor. You are considered proficient with this armor even if you lack proficiency with medium armor.",
                 "equipped": true,
                 "params": {
@@ -821,6 +822,7 @@
                 "cost": {
                     "gp": 10
                 },
+                "quantity": null,
                 "description": "The breastplate and shoulder protectors of this armor are made of leather that has been stiffened by being boiled in oil. The rest of the armor is made of softer and more flexible materials.",
                 "equipped": false,
                 "params": {
@@ -837,6 +839,7 @@
                 "cost": {
                     "gp": 15
                 },
+                "quantity": null,
                 "description": "This set of clothes is designed specifically to be expensive and to show it, including fancy, tailored clothes in whatever fashion happens to be the current style in the courts of the nobles. Precious metals and gems could be worked into the clothing.",
                 "equipped": true
             },
@@ -845,6 +848,7 @@
                 "type": "clothing",
                 "weight": null,
                 "cost": null,
+                "quantity": null,
                 "description": "Leaves tracks of any medium humanoid.",
                 "equipped": true
             },
@@ -857,6 +861,7 @@
                 "cost": {
                     "sp": 1
                 },
+                "quantity": null,
                 "description": "Proficiency with a Sling allows you to add your proficiency bonus to the attack roll for any attack you make with it.",
                 "equipped": true,
                 "grants": {
@@ -893,6 +898,7 @@
                 "type": "weapon",
                 "weight": 4,
                 "cost": null,
+                "quantity": null,
                 "description": "The crystal at the end of this staff glows when ergonite is close. Its brightness is proportional to the potency and proximity of the ergonite.",
                 "equipped": true,
                 "grants": {
@@ -935,6 +941,7 @@
                 "type": "consumable",
                 "weight": null,
                 "cost": "180g",
+                "quantity": 9,
                 "description": "Single use, augments Magic Stone to deal 2d6 fire damage in 10ft radius (in addition to normal damage)",
                 "equipped": true,
                 "grants": {
@@ -958,6 +965,7 @@
                 "type": "misc",
                 "weight": null,
                 "cost": null,
+                "quantity": 1,
                 "description": "A reminder of home",
                 "equipped": false
             },
@@ -966,6 +974,7 @@
                 "type": "misc",
                 "weight": null,
                 "cost": null,
+                "quantity": null,
                 "description": "Sales receipts for ergonite, mentions of a mining group, Duke was involved",
                 "equipped": false
             }

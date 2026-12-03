@@ -1,94 +1,100 @@
 <script>
-    import { AttackView, ActionView } from "$lib/views";
-    import ItemSchema from "$lib/schemas/item.schema.json";
-    import { itemTypes, recursiveDefaults } from "$lib/schemas";
-    import { getContext, setContext } from "svelte";
-    import { params } from "$lib/views/items";
+    import { DialogButton } from "@svelte/einkui/dialog";
     import { Select, Option } from "@svelte/einkui/select";
     import { SwitchButton } from "@svelte/einkui/button";
-
-    let prefs = getContext("prefs");
+    import { NumberInput } from "@svelte/einkui/input";
+    import { Text } from "@svelte/einkui/text";
+    import { AttackView, ActionView } from "$lib/views";
+    import ItemSchema from "$lib/schemas/item.schema.json";
+    import { onMount } from "svelte";
 
     let {
-        item=$bindable(),
-        edit=$bindable()
+        item,
+        equipped=$bindable(),
+        quantity=$bindable()
     } = $props()
 
-    let ParamsComponent = $derived(
-        params[item.type]
-    )
-
-    setContext("snippets", {tagline: tagline})
-    
+    // make any changes to a buffer
+    let temp = $state({});
+    function resetTemp() {
+        temp.equipped = $state.snapshot(equipped)
+        temp.quantity = $state.snapshot(quantity)
+    }
+    function applyTemp() {
+        equipped = $state.snapshot(temp.equipped)
+        quantity = $state.snapshot(temp.quantity)
+    }
+    onMount(resetTemp)
 </script>
 
-{#snippet tagline(item)}
-    <i>
-        {item.type}
-        {#if item.weight}
-            |
-            {#if item.weight}
-                {item.weight.lb}lb.
-            {/if}
-        {/if}
-        {#if item.cost}
-            |
-            {#each Object.keys(ItemSchema.properties.cost.properties) as unit}
-                {#if item.cost[unit]}
-                    {item.cost[unit]}{unit}
-                {/if}
-            {/each}
-        {/if}
-    </i>
-{/snippet}
 
-<div class=item-view>
-    <div class=tagline>
-        {@render tagline(item)}
-    </div>
-    {#if item.description || edit}
-        <Text
-            value={item.description}
-            paragraph
+<i>
+    {item.type}
+    {#if item.weight}
+        |
+        {#if item.weight}
+            {item.weight.lb}lb.
+        {/if}
+    {/if}
+    {#if item.cost}
+        |
+        {#each Object.keys(ItemSchema.properties.cost.properties) as unit}
+            {#if item.cost[unit]}
+                {item.cost[unit]}{unit}
+            {/if}
+        {/each}
+    {/if}
+</i>
+
+{#if item.description}
+    <Text
+        value={item.description}
+        paragraph
+    />
+{/if}
+<!-- {#each item.grants?.attacks || [] as attack}
+    <h4>{attack.name}</h4>
+    <AttackView 
+        attack={attack}
+    />
+{/each}
+{#each item.grants?.actions || [] as action}
+    <h4>Action: {action.name}</h4>
+    <ActionView 
+        action={action}
+    />
+{/each} -->
+<div class=ctrls>
+    {#if typeof item.quantity === "number"}
+        <NumberInput 
+            label="**Quantity**"
+            bind:value={temp.quantity}
         />
     {/if}
-    {#each Object.entries(item.grants?.attacks || []) as [i, attack]}
-        <AttackView 
-            bind:attack={item.grants.attacks[i]}
-            edit={edit}
-        />
-    {/each}
-    {#each Object.entries(item.grants?.actions || []) as [i, action]}
-        <ActionView 
-            bind:action={item.grants.actions[i]}
-            edit={edit}
-        />
-    {/each}
-    <ParamsComponent
-        bind:item={item}
-        bind:edit={edit}
-    />
     <SwitchButton 
-        bind:checked={item.equipped}
+        bind:checked={temp.equipped}
         labels={["Equipped", "Backpack"]}
         comfy
     />
 </div>
 
-<style>
-    .heading {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-    }
+<DialogButton 
+    action=OK 
+    onclick={applyTemp}
+    force
+/>
+<DialogButton 
+    action=CANCEL
+    onclick={resetTemp}
+    force
+/>
 
-    .item-view {
+<style>
+    .ctrls {
         display: flex;
         flex-direction: column;
-        gap: .5rem;
-    }
-
-    .tagline {
-        position: relative;
+        align-items: start;
+        gap: 1rem;
+        justify-content: space-between;
     }
 </style>
