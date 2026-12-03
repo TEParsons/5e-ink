@@ -1,5 +1,4 @@
 <script>
-    import { getContext } from "svelte";
     import { getMaxHealth, longRest } from "$lib/utils.js";
     import { NumberInput } from "@svelte/einkui/input";
     import { Stepper } from "@svelte/einkui/stepper";
@@ -7,9 +6,7 @@
     import { getCharacter } from "$lib/character";
     import { SlotsSlider, ProgressSlider } from "@svelte/einkui/slider";
     import DeathSavesCtrl from "./DeathSavesCtrl.svelte";
-    import { current } from "$lib/characters";
 
-    let stats = getContext("stats")
     let character = $derived(getCharacter())
 
     let hitdice = {
@@ -35,7 +32,7 @@
 </script>
 
 <ProgressSlider 
-    bind:value={stats.current.damage}
+    bind:value={character.current.damage}
     label="### Health"
     total={character.maxhealth}
     inverse
@@ -81,10 +78,10 @@
     {/snippet}
 </ProgressSlider>
 
-{#if stats.current.hptemp}
+{#if character.current.hptemp}
     <SlotsSlider 
-        bind:value={stats.current.hptemp}
-        total={stats.current.hptemp}
+        bind:value={character.current.hptemp}
+        total={character.current.hptemp}
         readonly
     />
 {/if}
