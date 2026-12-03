@@ -98,10 +98,12 @@ export class Character {
         // restore defaults to dynamic attributes
         Object.assign(this.current, Character.defaultCurrent)
         Object.assign(this.inventory, Character.defaultInventory)
-        // provide defaults for current
+        // provide defaults for subfields of current based on static attributes
         Object.keys(this.pools).forEach(pool => this.current.pools[pool] = 0)
         Object.keys(this.class).forEach(cls => this.current.hitdice[cls] = 0)
         Object.keys(this.spellslots).forEach(lvl => this.current.spellslots[lvl] = 0)
+        // restore inventory from static attributes
+        Object.assign(this.inventory, presets[this.id].inventory)
     }
 
     /**
