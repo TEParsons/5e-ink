@@ -46,16 +46,16 @@ export class Character {
     custom= $state({})
 
     // dynamic stats
-
-    current = $state({
+    static defaultCurrent = {
         damage: 0,
         hptemp: 0,
         deathsaves: 0,
         pools: {},
         hitdice: {},
         spellslots: {}
-    })
-    inventory = $state({
+    }
+    current = $state(Character.defaultCurrent)
+    static defaultInventory = {
         currency: {
             platinum: 0,
             gold: 0,
@@ -64,7 +64,8 @@ export class Character {
             copper: 0
         },
         items: []
-    })
+    }
+    inventory = $state(Character.defaultInventory)
 
     constructor(
         id
@@ -83,13 +84,24 @@ export class Character {
             Object.assign(this.current, cache[id].current)
             Object.assign(this.inventory, cache[id].inventory)
         } else {
-            // add to cache
-            cache[id] = {}
-            // provide defaults if no save state
-            Object.keys(this.pools).forEach(pool => this.current.pools[pool] = 0)
-            Object.keys(this.class).forEach(cls => this.current.hitdice[cls] = 0)
-            Object.keys(this.spellslots).forEach(lvl => this.current.spellslots[lvl] = 0)
+            // reset character to create a blank entry in cache
+            this.reset()
         }
+    }
+
+    /**
+     * Reset this character's dynamic stats to defaults
+     */
+    reset() {
+        // clear entry in cache
+        cache[this.id] = {}
+        // restore defaults to dynamic attributes
+        Object.assign(this.current, Character.defaultCurrent)
+        Object.assign(this.inventory, Character.defaultInventory)
+        // provide defaults for current
+        Object.keys(this.pools).forEach(pool => this.current.pools[pool] = 0)
+        Object.keys(this.class).forEach(cls => this.current.hitdice[cls] = 0)
+        Object.keys(this.spellslots).forEach(lvl => this.current.spellslots[lvl] = 0)
     }
 
     /**
