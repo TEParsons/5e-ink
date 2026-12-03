@@ -1,90 +1,10 @@
 <script>
-    import { getContext } from "svelte";
-    import { Icon } from "@svelte/einkui/icon";
-    import CharacterCtrl from "./Character.svelte";
-    import schema from "$lib/schemas/character.schema.json"
-    import { recursiveDefaults } from "$lib/schemas"
-    import Cerys from "$lib/characters/cerys.json";
-    import Paran from "$lib/characters/paran.json";
-    import Yiig from "$lib/characters/yiig.json";
-    import { current, characters } from "$lib/characters";
     import { Button } from "@svelte/einkui/button";
+    import { Icon } from "@svelte/einkui/icon";
+    import { Select, Option } from "@svelte/einkui/select";
+    import { presets, setCharacter, getCharacter } from "$lib/character";
 
-    let stats = getContext("stats");
-    let prefs = getContext("prefs");
-
-    function newCharacter(evt) {
-        // wipe stats array
-        for (var key in stats) delete stats[key];
-        // assign defaults from schema
-        Object.assign(
-            stats, recursiveDefaults(schema)
-        )
-    }
-
-    async function loadCharacter(evt) {
-        // get file handle from system dialog
-        let handle = await window.showOpenFilePicker({
-            types: [
-                {
-                    description: "JSON Character Sheet",
-                    accept: {
-                        "text/json": [".json"]
-                    }
-                }
-            ]
-        });
-        // get file blob from handle
-        let file = await handle[0].getFile();
-        // get content from file
-        let content = await file.text();
-        // parse JSON
-        let data = JSON.parse(content);
-        // validate and sanitize
-        data = validate(data)
-        // apply data
-        Object.assign(stats, data)
-    }
-
-    async function saveCharacter(evt) {
-        // get file handle from system dialog
-        let handle = await window.showSaveFilePicker({
-            types: [
-                {
-                    description: "JSON Character Sheet",
-                    accept: {
-                        "text/json": [".json"]
-                    }
-                }
-            ],
-            suggestedName: `${stats.details.name.replace(" ", "-")}.json`
-        });
-        // get file writable from handle
-        let file = await handle.createWritable();
-        // stringify JSON
-        let content = JSON.stringify(stats, null, 4);
-        // write to file
-        file.seek(0);
-        file.write(content);
-        file.close();
-    }
-
-    async function resetCharacters(evt) {
-        // reset characters from loaded JSON
-        Object.assign(
-            characters,
-            {
-                cerys: Cerys,
-                paran: Paran,
-                yiig: Yiig
-            }
-        )
-        // reset current char stats
-        Object.assign(
-            stats,
-            characters[current.index]
-        )
-    }
+    let character = $derived(getCharacter())
 </script>
 
 <section id=logo>
@@ -96,8 +16,39 @@
 </section>
 
 <section id=character>
-    <CharacterCtrl />
-    <Button
+    <Select 
+        bind:selection={
+            () => getCharacter()?.id, 
+            setCharacter
+        }
+        title="Characters"
+    >
+        <Option
+            label="**Select character**"
+            placeholder
+            large
+            comfy
+            stretch
+        />
+        {#each Object.entries(presets) as [i, profile]}
+            <Option 
+                value={i}
+                label={profile.details.name}
+                large
+                comfy
+                stretch
+            >
+                {#snippet icon()}
+                    <Icon 
+                        src={profile.details.avatar}
+                        size=4em
+                        round
+                    />
+                {/snippet}
+            </Option>
+        {/each}
+    </Select>
+    <!-- <Button
         label="Import Character"
         onclick={loadCharacter}
         comfy
@@ -110,14 +61,17 @@
         comfy
         stretch
         center
-    />
-    <Button
-        label="Reset Character"
-        onclick={resetCharacters}
-        comfy
-        stretch
-        center
-    />
+    /> -->
+    {#if character}
+        <Button
+            label="Reset Character"
+            onclick={evt => character.reset()}
+            confirmation
+            comfy
+            stretch
+            center
+        />
+    {/if}
 </section>
 
 <style>

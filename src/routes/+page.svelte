@@ -11,22 +11,22 @@
     import { characters, current } from "$lib/characters";
     import { presets, cache, setCharacter, getCharacter } from "$lib/character";
 
-    let character = $derived(
-        getCharacter()
-    )
-    setContext("stats", current.stats)
-
+    // legacy stuff
     let prefs = $state({
         printing: false,
         edit: false
     })
     setContext("prefs", prefs)
+    setContext("stats", current.stats)
 
+    // get character
+    let character = $derived(
+        getCharacter()
+    )
     // if no class has a spellcasting ability, we don't need a spells page
     let caster = $derived(
-        Object.values(current.stats.class || {}).every(val => val.spellcasting)
+        Object.values(character?.class || {}).every(val => val.spellcasting)
     )
-
     // setup load/save behaviour
     $effect(() => {
         if (character) {
@@ -36,9 +36,8 @@
             }
         }
     })
-
+    // init ui
     onMount(() => {
-        // init ui
         init()
     })
 </script>
@@ -50,7 +49,7 @@
 />
 <svelte:head>
     <title>
-        {prefs.printing ? current.stats.details?.name : `5e Ink: ${current.stats.details?.name || "No character"}`}
+        {prefs.printing ? character?.details?.name : character?.details?.name ? `5e Ink: ${character?.details?.name}` : "5e Ink"}
     </title>
 </svelte:head>
 
@@ -58,7 +57,7 @@
     <Notebook
         comfy
         center
-        disabled={!Object.keys(current.stats).length}
+        disabled={!character}
     >
         <NotebookPage
             icon="📋"
