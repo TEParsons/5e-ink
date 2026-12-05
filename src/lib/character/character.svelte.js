@@ -107,6 +107,24 @@ export class Character {
     }
 
     /**
+     * Get this character as a JSON object or string
+     * 
+     * @argument {boolean} stringify Whether to convert to a string
+     */
+    getJSON(stringify=false) {
+        let data = {
+            details: $state.snapshot(this.details),
+            scores: $state.snapshot(this.scores),
+            class: $state.snapshot(this.class),
+            species: $state.snapshot(this.species),
+            background: $state.snapshot(this.background),
+            custom: $state.snapshot(this.custom),
+        }
+
+        return stringify ? JSON.stringify(data) : data
+    }
+
+    /**
      * Convert live values (e.g. $wis) to their calculated value
      * 
      * @param {*} value Value to actualize
