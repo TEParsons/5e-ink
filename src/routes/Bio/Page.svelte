@@ -1,60 +1,51 @@
 <script>
-    import { getContext } from "svelte";
     import { Text } from "@svelte/einkui/text";
-    import { TextCtrl } from "$lib/ui/ctrls";
-    import SpeciesCtrl from "./Species.svelte";
-    import AlignmentCtrl from "./Alignment.svelte";
-    import PronounsCtrl from "./Pronouns.svelte";
-    import LevelsCtrl from "../Levels/LevelsCtrl.svelte";
     import { Icon } from "@svelte/einkui/icon";
     import { Card } from "@svelte/einkui/card";
     import { Array, ArrayItem } from "@svelte/einkui/array";
     import { DetailsButton } from "@svelte/einkui/details";
+    import { getCharacter } from "$lib/character";
+    import { sentenceCase } from "text-case"
 
-    let stats = getContext("stats")
-    let edit = $state.raw(false)
+    let character = $derived(getCharacter())
 </script>
 
-<div class=header>
-    <Icon 
-        src={stats.details.avatar}
-        size=10rem
-    />
-    <div class=header-text>
-        <div>
-            <h1>
-                <TextCtrl
-                    bind:value={stats.details.name}
-                    edit={edit}
-                />
-            </h1>
-            <LevelsCtrl 
-                edit={edit}
-            />
-        </div>
-        <div class=demographics>
-            <span class=label>Species</span>
-            <SpeciesCtrl 
-                edit={edit}
-            />
-            <span class=label>Alignment</span>
-            <AlignmentCtrl 
-                edit={edit}
-            />
-            <span class=label>Pronouns</span>
-            <PronounsCtrl 
-                edit={edit}
-            />
-        </div>
+<section id=header>
+    <div id=avatar>
+        <Icon 
+            src={character.details.avatar}
+            size=10rem
+        />
     </div>
-</div>
-<div>
+    <h1 id=name>
+        {character.details.name}
+    </h1>
+    <div id=class>
+        {#each Object.entries(character.class) as [cls, {levels, subtype}]}
+            <span>
+                Level {Object.keys(levels).length} {cls} 
+                {#if subtype}
+                    ({sentenceCase(subtype.name)})
+                {/if}
+            </span>
+        {/each}
+    </div>
+    <div id=demographics class=keyvalue>
+        <i>Species</i> {sentenceCase(character.species.name)}
+        <i>Alignment</i> {sentenceCase(character.details.alignment)}
+        <i>Pronouns</i> {sentenceCase(character.details.pronouns)}
+    </div>
+</section>
+
+<section id=backstory>
     <h3>Backstory</h3>
     <Text 
-        value={stats.details.backstory} 
+        value={character.details.backstory} 
         paragraph
     />
-    
+</section>
+
+<section id=personality>
     <h3>Personality</h3>
     <div class=cards>
         <Card>
@@ -62,7 +53,7 @@
                 <b>Traits</b>
             {/snippet}
             <Text 
-                value={stats.details.personality.traits} 
+                value={character.details.personality.traits} 
                 paragraph
             />
         </Card>
@@ -71,7 +62,7 @@
                 <b>Ideals</b>
             {/snippet}
             <Text 
-                value={stats.details.personality.ideals} 
+                value={character.details.personality.ideals} 
                 paragraph
             />
         </Card>
@@ -80,7 +71,7 @@
                 <b>Bonds</b>
             {/snippet}
             <Text 
-                value={stats.details.personality.bonds} 
+                value={character.details.personality.bonds} 
                 paragraph
             />
         </Card>
@@ -89,17 +80,19 @@
                 <b>Flaws</b>
             {/snippet}
             <Text 
-                value={stats.details.personality.flaws} 
+                value={character.details.personality.flaws} 
                 paragraph
             />
         </Card>
     </div>
+</section>
 
+<section id=organisations>
+    <h3>Organisations</h3>
     <Array
-        label="### Organisations"
         flush
     >
-        {#each Object.entries(stats.details.organisations) as [name, details]}
+        {#each Object.entries(character.details.organisations) as [name, details]}
             <ArrayItem>
                 <DetailsButton 
                     label={name}
@@ -113,12 +106,14 @@
             </ArrayItem>
         {/each}
     </Array>
+</section>
 
+<section id=allies>
+    <h3>Allies</h3>
     <Array
-        label="### Allies"
         flush
     >
-        {#each Object.entries(stats.details.allies) as [name, details]}
+        {#each Object.entries(character.details.allies) as [name, details]}
             <ArrayItem>
                 <DetailsButton 
                     label={name}
@@ -132,12 +127,14 @@
             </ArrayItem>
         {/each}
     </Array>
+</section>
 
+<section id=enemies>
+    <h3>Enemies</h3>
     <Array
-        label="### Enemies"
         flush
     >
-        {#each Object.entries(stats.details.enemies) as [name, details]}
+        {#each Object.entries(character.details.enemies) as [name, details]}
             <ArrayItem>
                 <DetailsButton 
                     label={name}
@@ -151,48 +148,38 @@
             </ArrayItem>
         {/each}
     </Array>
-</div>
+</section>
 
 <style>
-    .header {
-        display: flex;
-        flex-direction: row;
+    section#header {
+        display: grid;
+        grid-template-columns: min-content 1fr;
         gap: .5rem 1rem;
+        justify-content: start;
         align-content: start;
     }
-    .header-text {
-        display: flex;
-        flex-direction: column;
-        flex-grow: 1;
+    #name {
+        margin-top: 0;
+        margin-bottom: -.5rem;
     }
-
-    .header h1 {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        gap: .5rem;
-        margin: 0;
+    #avatar {
+        grid-row-start: 1;
+        grid-row-end: span 4;
     }
-    .demographics {
-        display: grid;
-        grid-template-columns: [labels] min-content [ctrls] 1fr;
-        gap: 0 1rem;
-        margin-top: .5rem;
+    #demographics {
         padding-top: .5rem;
-        border-top: 1px solid var(--mantle);
+        border-top: 1px solid var(--einkui-color-mantle);
     }
-    .demographics .label {
-        font-style: italic;
-        grid-column-start: labels;
+    #demographics i {
+        margin-right: 1rem;
+    }
+    .keyvalue {
+        display: grid;
+        grid-template-columns: min-content 1fr;
     }
     .cards {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: .5rem;
-    }
-
-    h3 {
-        margin-top: 1rem;
-        margin-bottom: 0.5rem;
     }
 </style>
