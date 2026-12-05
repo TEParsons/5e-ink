@@ -8,7 +8,6 @@
     import BioPage from "./Bio/Page.svelte";
     import SettingsPage from "./Settings/Page.svelte";
     import { Notebook, NotebookPage, NotebookGap } from "@svelte/einkui/notebook";
-    import { characters, current } from "$lib/characters";
     import { presets, cache, setCharacter, getCharacter } from "$lib/character";
 
     // legacy stuff
@@ -17,7 +16,6 @@
         edit: false
     })
     setContext("prefs", prefs)
-    setContext("stats", current.stats)
 
     // get character
     let character = $derived(
