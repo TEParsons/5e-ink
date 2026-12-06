@@ -33,7 +33,7 @@
     <div id=demographics class=keyvalue>
         <i>Species</i> {sentenceCase(character.species.name)}
         <i>Alignment</i> {sentenceCase(character.details.alignment)}
-        <i>Pronouns</i> {sentenceCase(character.details.pronouns)}
+        <i>Pronouns</i> {character.details.pronouns}
     </div>
 </section>
 
