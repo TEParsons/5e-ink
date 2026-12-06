@@ -15,9 +15,18 @@ export const linkedCharacters = CachedObject("characters", (target) => {
         try {
             let url = new URL(value)
             // fetch JSON data
-            fetch(url).then(
-                resp => resp.json()
+            fetch(url, { cache: "no-cache" }).catch(
+                // try first to get from remove, but use cache if this fails
+                err => {
+                    return fetch(url, { cache: "force-cache" })
+                }
             ).then(
+                // parse to JSON
+                resp => {
+                    return resp.json()
+                }
+            ).then(
+                // update profiles state
                 resp => { profiles[id] = resp }
             )
         } catch {
