@@ -1,3 +1,1 @@
-export { Character, setCharacter, getCharacter } from "./character.svelte.js";
-export { presets } from "./presets";
-export { cache } from "./cache";
+export { Character, setCharacter, getCharacter, getProfiles, cache, linkedCharacters } from "./character.svelte.js";

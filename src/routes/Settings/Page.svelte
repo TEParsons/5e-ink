@@ -3,9 +3,15 @@
     import { Icon } from "@svelte/einkui/icon";
     import { Select, Option } from "@svelte/einkui/select";
     import { Tooltip } from "@svelte/einkui/tooltip";
-    import { presets, setCharacter, getCharacter } from "$lib/character";
+    import LinkCharacterDlg from "./LinkCharacterDlg.svelte";
+    import { getProfiles, setCharacter, getCharacter } from "$lib/character";
 
     let character = $derived(getCharacter())
+    let profiles = $derived(getProfiles())
+
+    let show = $state({
+        linkCharacterDlg: false
+    })
 </script>
 
 <section id=logo>
@@ -31,7 +37,7 @@
             comfy
             stretch
         />
-        {#each Object.entries(presets) as [i, profile]}
+        {#each Object.entries(profiles) as [i, profile]}
             <Option 
                 value={i}
                 label={profile.details.name}
@@ -54,7 +60,7 @@
 <section id=character-controls>
     {#if character}
         <Button
-            label="Reset Character"
+            label="Reset character"
             tooltip="Reload your character from file, clearing any local data on dynamic attributes (health, spellslots, currency, etc.)"
             onclick={evt => character.reset()}
             confirmation
@@ -63,6 +69,17 @@
             center
         />
     {/if}
+    <Button
+        label="Load character"
+        tooltip="Load a new character, adding it to the list of available characters."
+        onclick={evt => show.linkCharacterDlg = true}
+        comfy
+        stretch
+        center
+    />
+    <LinkCharacterDlg 
+        bind:shown={show.linkCharacterDlg}
+    />
 </section>
 
 <style>

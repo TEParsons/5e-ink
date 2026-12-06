@@ -1,5 +1,36 @@
-import { presets } from "./presets";
-import { cache } from "./cache";
+import { CachedObject } from "./cache";
+
+// stores dynamic data on each character
+export const cache = CachedObject("cache");
+// stores the loaded profiles for all linked characters
+let profiles = $state({})
+export function getProfiles() {
+    return profiles
+}
+// when linked characters change, loads their profiles
+export const linkedCharacters = CachedObject("characters", (target) => {
+    // iterate through not-yet-loaded characters
+    for (let [id, value] of Object.entries(target).filter(([id, value]) => !(id in profiles))) {
+        // try to load as a URL
+        try {
+            let url = new URL(value)
+            // fetch JSON data
+            fetch(url).then(
+                resp => resp.json()
+            ).then(
+                resp => { profiles[id] = resp }
+            )
+        } catch {
+            // if that fails, assume it's JSON data
+            profiles[id] = JSON.parse(value)
+        }
+    }
+    // iterate through profiles for unlinked characters
+    for (let id in Object.keys(profiles).filter(id => !(id in linkedCharacters))) {
+        // delete them
+        delete profiles[id]
+    }
+})
 
 
 export class Character {
@@ -73,12 +104,12 @@ export class Character {
         // store ID
         this.id = id
         // apply stats
-        Object.assign(this.details, presets[id].details)
-        Object.assign(this.scores, presets[id].scores)
-        Object.assign(this.class, presets[id].class)
-        Object.assign(this.species, presets[id].species)
-        Object.assign(this.background, presets[id].background)
-        Object.assign(this.custom, presets[id].custom)
+        Object.assign(this.details, $state.snapshot(profiles[id].details))
+        Object.assign(this.scores, $state.snapshot(profiles[id].scores))
+        Object.assign(this.class, $state.snapshot(profiles[id].class))
+        Object.assign(this.species, $state.snapshot(profiles[id].species))
+        Object.assign(this.background, $state.snapshot(profiles[id].background))
+        Object.assign(this.custom, $state.snapshot(profiles[id].custom))
         // load current and inventory if present
         if (id in cache) {
             Object.assign(this.current, cache[id].current)
@@ -103,7 +134,7 @@ export class Character {
         Object.keys(this.class).forEach(cls => this.current.hitdice[cls] = 0)
         Object.keys(this.spellslots).forEach(lvl => this.current.spellslots[lvl] = 0)
         // restore inventory from static attributes
-        Object.assign(this.inventory, presets[this.id].inventory)
+        Object.assign(this.inventory, $state.snapshot(profiles[this.id].inventory))
     }
 
     /**

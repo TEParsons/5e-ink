@@ -8,7 +8,7 @@
     import BioPage from "./Bio/Page.svelte";
     import SettingsPage from "./Settings/Page.svelte";
     import { Notebook, NotebookPage, NotebookGap } from "@svelte/einkui/notebook";
-    import { presets, cache, setCharacter, getCharacter } from "$lib/character";
+    import { cache, setCharacter, getCharacter } from "$lib/character";
 
     // legacy stuff
     let prefs = $state({

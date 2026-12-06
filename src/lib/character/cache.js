@@ -1,13 +1,31 @@
-export const cache = new Proxy(
-    JSON.parse(localStorage["5eink:characters"] || "{}"),
-    {
-        set(target, property, value, receiver) {
-            // do actual setting
-            target[property] = value
-            // store value in local browser cache
-            localStorage.setItem("5eink:characters", JSON.stringify(target))
-            // reflect success
-            return Reflect.set(target, property, value, receiver);
+/**
+ * Proxied object which updates a tag in the browser tag whenever it changes
+ * 
+ * @param {string} tag Tag to use in local cache
+ * @param {function} callback Optional callback to execute when the value changes, receives the object after change
+ */
+export function CachedObject(
+    tag, 
+    callback=undefined
+) {
+    // create proxy
+    let proxy = new Proxy(
+        JSON.parse(localStorage[`5eink:${tag}`] || "{}"),
+        {
+            set(target, property, value, receiver) {
+                // do actual setting
+                target[property] = value
+                // store value in local browser cache
+                localStorage.setItem(`5eink:${tag}`, JSON.stringify(target))
+                // execute callback
+                callback?.(target)
+                // reflect success
+                return Reflect.set(target, property, value, receiver);
+            }
         }
-    }
-)
+    )
+    // run callback once on init
+    callback?.(proxy)
+
+    return proxy
+}
