@@ -16,8 +16,27 @@
     let mode = $state.raw()
     // unique id chosen for the character
     let id = $state.raw()
-    // value pointing to the character
-    let value = $state.raw("")
+    // value of controls
+    let value = $state({
+        url: "",
+        github: {
+            username: "",
+            repo: "",
+            file: ""
+        },
+        file: undefined
+    })
+    // final computed location for the character information
+    let computed = $derived.by(() => {
+        // url control is already good to go
+        if (mode === "url") {
+            return value.url
+        }
+        // github needs constructing
+        if (mode === "github") {
+            return `https://${value.github.username}.github.io/${value.github.repo}/${value.github.file}`
+        }
+    })
 </script>
 
 <Dialog
@@ -52,6 +71,9 @@
                     <p>Specify a web URL below to load your character from it.</p>
                     <p>They will be loaded from the URL each time you open 5e-Ink, meaning if you make changes to the hosted file they will automatically be applied here after a refresh.</p>
                 {/if}
+                {#if currentMode === "github"}
+                    <p>Load your character from a GitHub Pages site by specifying your username, the repository, and the file path within it.</p>
+                {/if}
             {/snippet}
         </Select>
         {#if mode}
@@ -64,19 +86,48 @@
         {/if}
         {#if mode === "url"}
             <TextInput 
-                bind:value={value}
+                bind:value={value.url}
                 label="Link to your character"
                 placeholder="https://mywebsite.com/my-character.json"
                 stretch
             />
+        {/if}
+        {#if mode === "github"}
+            <TextInput 
+                label="GitHub username"
+                bind:value={value.github.username}
+                placeholder="TEParsons"
+                stretch
+            />
+            <TextInput 
+                label="GitHub repository"
+                bind:value={value.github.repo}
+                placeholder="5e-ink-characters"
+                stretch
+            />
+            <TextInput 
+                label="Path to JSON file"
+                bind:value={value.github.file}
+                placeholder="{id || "my-character"}.json"
+                stretch
+            />
+            <a 
+                href={computed}
+                class=github-url
+                class:disabled={!value.github.username || !value.github.repo || !value.github.file}
+            >
+                https://{value.github.username || "<...>"}.github.io/{value.github.repo || "<...>"}/{value.github.file || "<...>"}
+            </a>
+
+            
         {/if}
     </div>
 
     {#snippet buttons()}
         <DialogButton 
             action=OK 
-            onclick={evt => linkedCharacters[id] = $state.snapshot(value)}
-            disabled={!mode || !id || !value}
+            onclick={evt => linkedCharacters[id] = $state.snapshot(computed)}
+            disabled={!mode || !id || !computed}
         />
         <DialogButton action=CANCEL />
     {/snippet}
@@ -87,6 +138,15 @@
         display: flex;
         flex-direction: column;
         gap: 1rem;
+    }
+
+    .github-url {
+        color: var(--einkui-color-overlay);
+    }
+    .github-url.disabled {
+        pointer-events: none;
+        cursor: default;
+        color: var(--einkui-color-crust);
     }
 </style>
 
