@@ -22,7 +22,9 @@ export const linkedCharacters = CachedObject("characters", (target) => {
             )
         } catch {
             // if that fails, assume it's JSON data
-            profiles[id] = JSON.parse(value)
+            try {
+                profiles[id] = JSON.parse(value)
+            } catch {}
         }
     }
     // iterate through profiles for unlinked characters
