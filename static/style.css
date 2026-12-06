@@ -1,34 +1,3 @@
-:root {
-    --head: var(--einkui-font-main), sans-serif;
-    --body: var(--einkui-font-main), sans-serif;
-    --mono: var(--einkui-font-mono), mono;
-    --emoji: var(--einkui-font-symbol);
-
-    --base: var(--einkui-color-base);
-    --mantle: var(--einkui-color-mantle);
-    --crust: var(--einkui-color-overlay);
-    --text-on-base: var(--einkui-color-text-on-base);
-    --text-on-mantle: var(--einkui-color-text-on-mantle);
-    --text-on-crust: var(--einkui-color-text-on-overlay);
-
-    --red: #AD1F1F;
-    --purple: #AD1F7B;
-    --blue: #1F8AAD;
-    --green: #32AD1F;
-    --yellow: #AD8A1F;
-    --orange: #AD581F;
-    --text-on-red: var(--text-on-base);
-    --text-on-purple: var(--text-on-base);
-    --text-on-blue: var(--text-on-base);
-    --text-on-green: var(--text-on-base);
-    --text-on-yellow: var(--text-on-base);
-    --text-on-orange: var(--text-on-base);
-
-    font-size: 12pt;
-    font-family: var(--body);
-    color: var(--text-on-base);
-    transition: background-color .2s, border-color .2s, color .2s, opacity .2s;
-}
 
 body {
     margin: 0;

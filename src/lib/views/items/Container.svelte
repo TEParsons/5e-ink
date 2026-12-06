@@ -78,8 +78,8 @@
 
     .add-item-btn {
         padding: .5rem;
-        background-color: var(--base);
-        color: var(--crust);
+        background-color: var(--einkui-color-base);
+        color: var(--einkui-color-crust);
         text-align: right;
     }
 
@@ -101,6 +101,6 @@
         margin: 0;
     }
     .icon {
-        font-family: var(--emoji);
+        font-family: var(--einkui-font-emoji);
     }
 </style>

@@ -119,7 +119,7 @@
         display: flex;
         flex-direction: column;
         align-items: stretch;
-        background-color: var(--base);
-        color: var(--text-on-base);
+        background-color: var(--einkui-color-base);
+        color: var(--einkui-color-text-on-base);
     }
 </style>

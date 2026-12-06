@@ -60,8 +60,8 @@
 
 <style>
     dialog {
-        border: 2px solid var(--mantle);
-        background-color: var(--base);
+        border: 2px solid var(--einkui-color-mantle);
+        background-color: var(--einkui-color-base);
         border-radius: 0;
         width: calc(100% - 2rem);
         max-width: 20cm;
