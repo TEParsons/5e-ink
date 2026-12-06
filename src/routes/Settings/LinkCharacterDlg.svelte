@@ -3,6 +3,7 @@
     import { Select, Option } from "@svelte/einkui/select";
     import { TextInput } from "@svelte/einkui/input";
     import { Card } from "@svelte/einkui/card";
+    import { Checkbox } from "@svelte/einkui/checkbox";
     import { linkedCharacters } from "$lib/character";
 
     let {
@@ -22,7 +23,9 @@
         github: {
             username: "",
             repo: "",
-            file: ""
+            branch: "",
+            file: "",
+            pages: true
         },
         file: undefined
     })
@@ -34,7 +37,12 @@
         }
         // github needs constructing
         if (mode === "github") {
-            return `https://${value.github.username}.github.io/${value.github.repo}/${value.github.file}`
+            if (value.github.pages) {
+                return `https://${value.github.username}.github.io/${value.github.repo}/${value.github.file}`
+            } else {
+                return `https://raw.githubusercontent.com/${value.github.username}/${value.github.repo}/refs/heads/${value.github.branch}/${value.github.file}`
+            }
+            
         }
     })
 </script>
@@ -72,7 +80,7 @@
                     <p>They will be loaded from the URL each time you open 5e-Ink, meaning if you make changes to the hosted file they will automatically be applied here after a refresh.</p>
                 {/if}
                 {#if currentMode === "github"}
-                    <p>Load your character from a GitHub Pages site by specifying your username, the repository, and the file path within it.</p>
+                    <p>Load your character from a GitHub file (either in the repo, or hosted on GitHub Pages) by specifying your username, the repository, and the file path within it.</p>
                 {/if}
             {/snippet}
         </Select>
@@ -111,15 +119,29 @@
                 placeholder="{id || "my-character"}.json"
                 stretch
             />
+            <Checkbox 
+                label="Hosted on GitHub Pages?"
+                bind:checked={value.github.pages}
+            />
+            {#if !value.github.pages}
+                <TextInput 
+                    label="Branch"
+                    bind:value={value.github.branch}
+                    placeholder="main"
+                    stretch
+                />
+            {/if}
             <a 
                 href={computed}
                 class=github-url
                 class:disabled={!value.github.username || !value.github.repo || !value.github.file}
             >
-                https://{value.github.username || "<...>"}.github.io/{value.github.repo || "<...>"}/{value.github.file || "<...>"}
+                {#if value.github.pages}
+                    https://{value.github.username || "<...>"}.github.io/{value.github.repo || "<...>"}/{value.github.file || "<...>"}
+                {:else}
+                    https://raw.githubusercontent.com/{value.github.username || "<...>"}/{value.github.repo || "<...>"}/refs/heads/{value.github.branch || "<...>"}/{value.github.file || "<...>"}
+                {/if}
             </a>
-
-            
         {/if}
     </div>
 
