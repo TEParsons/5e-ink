@@ -48,37 +48,33 @@
 <section id=personality>
     <h3>Personality</h3>
     <div class=cards>
-        <Card>
-            {#snippet header()}
-                <b>Traits</b>
-            {/snippet}
+        <Card
+            header="**Traits**"
+        >
             <Text 
                 value={character.details.personality.traits} 
                 paragraph
             />
         </Card>
-        <Card>
-            {#snippet header()}
-                <b>Ideals</b>
-            {/snippet}
+        <Card
+            header="**Ideals**"
+        >
             <Text 
                 value={character.details.personality.ideals} 
                 paragraph
             />
         </Card>
-        <Card>
-            {#snippet header()}
-                <b>Bonds</b>
-            {/snippet}
+        <Card
+            header="**Bonds**"
+        >
             <Text 
                 value={character.details.personality.bonds} 
                 paragraph
             />
         </Card>
-        <Card>
-            {#snippet header()}
-                <b>Flaws</b>
-            {/snippet}
+        <Card
+            header="**Flaws**"
+        >
             <Text 
                 value={character.details.personality.flaws} 
                 paragraph

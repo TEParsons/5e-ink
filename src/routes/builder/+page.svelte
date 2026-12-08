@@ -1,0 +1,65 @@
+<script>
+    import { onMount } from "svelte";
+    import { init } from "@svelte/einkui";
+    import { Notebook, NotebookPage } from "@svelte/einkui/notebook";
+    import AbilitiesPage from "./Abilities.svelte";
+    import BioPage from "./Bio.svelte"
+    import SettingsPage from "./Settings.svelte";
+    import { cache, setCharacter, getCharacter } from "$lib/character";
+
+    // get character
+    let character = $derived(
+        getCharacter()
+    )
+    // init ui
+    onMount(() => {
+        init()
+    })
+</script>
+
+<div class=content>
+    <Notebook
+        comfy
+        center
+        disabled={!character}
+    >
+        <NotebookPage
+            icon="📋"
+            aria-label="Abilities"
+            stretch
+            comfy
+        >
+            <AbilitiesPage />
+        </NotebookPage>
+        <NotebookPage
+            icon="👤"
+            aria-label="Biography"
+            stretch
+            comfy
+        >
+            <BioPage />
+        </NotebookPage>
+        <NotebookPage
+            icon="≡"
+            aria-label="Settings"
+            initial
+            stretch
+            comfy
+        >
+            <SettingsPage />
+        </NotebookPage>
+    </Notebook>
+</div>
+
+<style>
+    .content {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        background-color: var(--einkui-color-base);
+        color: var(--einkui-color-text-on-base);
+    }
+</style>

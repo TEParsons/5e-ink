@@ -37,7 +37,7 @@ export const linkedCharacters = CachedObject("characters", (target) => {
         }
     }
     // iterate through profiles for unlinked characters
-    for (let id in Object.keys(profiles).filter(id => !(id in linkedCharacters))) {
+    for (let id in Object.keys(profiles).filter(id => !(id in target))) {
         // delete them
         delete profiles[id]
     }
@@ -49,7 +49,7 @@ export class Character {
     // static stats
 
     details = $state({
-        name: undefined,
+        name: "Unnamed Character",
         pronouns: undefined,
         alignment: undefined,
         avatar: undefined,
@@ -60,9 +60,9 @@ export class Character {
             bonds: undefined,
             flaws: undefined
         },
-        organisations: [],
-        allies: [],
-        enemies: []
+        organisations: {},
+        allies: {},
+        enemies: {}
     })
     scores = $state({
         str: undefined,
@@ -114,13 +114,15 @@ export class Character {
     ) {
         // store ID
         this.id = id
-        // apply stats
-        Object.assign(this.details, $state.snapshot(profiles[id].details))
-        Object.assign(this.scores, $state.snapshot(profiles[id].scores))
-        Object.assign(this.class, $state.snapshot(profiles[id].class))
-        Object.assign(this.species, $state.snapshot(profiles[id].species))
-        Object.assign(this.background, $state.snapshot(profiles[id].background))
-        Object.assign(this.custom, $state.snapshot(profiles[id].custom))
+        // load stats if present
+        if (id in profiles) {
+            Object.assign(this.details, $state.snapshot(profiles[id].details))
+            Object.assign(this.scores, $state.snapshot(profiles[id].scores))
+            Object.assign(this.class, $state.snapshot(profiles[id].class))
+            Object.assign(this.species, $state.snapshot(profiles[id].species))
+            Object.assign(this.background, $state.snapshot(profiles[id].background))
+            Object.assign(this.custom, $state.snapshot(profiles[id].custom))
+        }
         // load current and inventory if present
         if (id in cache) {
             Object.assign(this.current, cache[id].current)
@@ -145,7 +147,9 @@ export class Character {
         Object.keys(this.class).forEach(cls => this.current.hitdice[cls] = 0)
         Object.keys(this.spellslots).forEach(lvl => this.current.spellslots[lvl] = 0)
         // restore inventory from static attributes
-        Object.assign(this.inventory, $state.snapshot(profiles[this.id].inventory))
+        if (this.id in profiles) {
+            Object.assign(this.inventory, $state.snapshot(profiles[this.id].inventory))
+        }
     }
 
     /**
@@ -164,6 +168,13 @@ export class Character {
         }
 
         return stringify ? JSON.stringify(data) : data
+    }
+
+    /**
+     * Save the character's JSON profile to browser cache
+     */
+    saveJSON() {
+        linkedCharacters[this.id] = this.getJSON(true)
     }
 
     /**
