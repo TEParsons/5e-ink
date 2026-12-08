@@ -21,10 +21,6 @@
     let character = $derived(
         getCharacter()
     )
-    // if no class has a spellcasting ability, we don't need a spells page
-    let caster = $derived(
-        Object.values(character?.class || {}).every(val => val.spellcasting)
-    )
     // setup load/save behaviour
     $effect(() => {
         if (character) {
@@ -73,16 +69,15 @@
         >
             <CombatPage />
         </NotebookPage>
-        {#if caster}
-            <NotebookPage
-                icon="✨"
-                aria-label="Spells"
-                stretch
-                comfy
-            >
-                <SpellsPage />
-            </NotebookPage>
-        {/if}
+        <NotebookPage
+            icon="✨"
+            aria-label="Spells"
+            stretch
+            comfy
+            hidden={!character?.caster}
+        >
+            <SpellsPage />
+        </NotebookPage>
         <NotebookPage
             icon="🪎"
             aria-label="Inventory"

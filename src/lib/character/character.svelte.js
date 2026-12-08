@@ -273,6 +273,11 @@ export class Character {
         // TODO
     }
 
+    /** @type {boolean} Is this character a spellcaster? */
+    caster = $derived(
+        Object.values(character?.class || {}).every(val => val.spellcasting)
+    )
+
     /** @type {number} Total level, accounting for all classes */
     level = $derived(Object.values(this.class).reduce(
         (partial, val) => partial + Object.keys(val.levels).length,
