@@ -1,8 +1,8 @@
 <script>
     import { getContext } from "svelte";
     
-    import HealthCtrl from "./HealthCtrl.svelte";
-    import DeathSavesCtrl from "./DeathSavesCtrl.svelte";
+    import HealthCtrl from "$lib/ctrls/HealthCtrl.svelte";
+    import DeathSavesCtrl from "$lib/ctrls/DeathSavesCtrl.svelte";
     import { TraitView, SpellView, ActionView, AttackView, ItemView } from "$lib/views";
     import { Array, ArrayItem } from "@svelte/einkui/array";
     import { Checkbox } from "@svelte/einkui/checkbox";

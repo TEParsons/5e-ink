@@ -1,6 +1,5 @@
 <script>
     import { getContext, setContext } from "svelte";
-    import ItemCtrl from "./ItemCtrl.svelte";
     import { Array, ArrayItem } from "@svelte/einkui/array";
     import { Card } from "@svelte/einkui/card";
     import { Icon } from "@svelte/einkui/icon";

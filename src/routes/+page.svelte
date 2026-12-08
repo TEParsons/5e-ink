@@ -1,12 +1,12 @@
 <script>
     import { onMount, setContext } from "svelte";
     import { init } from "@svelte/einkui";
-    import AbilitiesPage from "./Abilities/Page.svelte";
-    import SpellsPage from "./Spells/Page.svelte";
-    import CombatPage from "./Combat/Page.svelte";
-    import InventoryPage from "./Inventory/Page.svelte";
-    import BioPage from "./Bio/Page.svelte";
-    import SettingsPage from "./Settings/Page.svelte";
+    import AbilitiesPage from "./Abilities.svelte";
+    import SpellsPage from "./Spells.svelte";
+    import CombatPage from "./Combat.svelte";
+    import InventoryPage from "./Inventory.svelte";
+    import BioPage from "./Bio.svelte";
+    import SettingsPage from "./Settings.svelte";
     import { Notebook, NotebookPage, NotebookGap } from "@svelte/einkui/notebook";
     import { cache, setCharacter, getCharacter } from "$lib/character";
 

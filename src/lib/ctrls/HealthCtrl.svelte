@@ -5,7 +5,6 @@
     import { Button } from "@svelte/einkui/button";
     import { getCharacter } from "$lib/character";
     import { SlotsSlider, ProgressSlider } from "@svelte/einkui/slider";
-    import DeathSavesCtrl from "./DeathSavesCtrl.svelte";
 
     let character = $derived(getCharacter())
 

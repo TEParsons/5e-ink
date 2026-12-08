@@ -3,7 +3,7 @@
     import { Icon } from "@svelte/einkui/icon";
     import { Select, Option } from "@svelte/einkui/select";
     import { Tooltip } from "@svelte/einkui/tooltip";
-    import LinkCharacterDlg from "./LinkCharacterDlg.svelte";
+    import LinkCharacterDlg from "$lib/dialogs/LinkCharacterDlg.svelte";
     import { getProfiles, setCharacter, getCharacter } from "$lib/character";
 
     let character = $derived(getCharacter())
