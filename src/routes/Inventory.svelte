@@ -1,5 +1,6 @@
 <script>
     import { getContext, setContext } from "svelte";
+    import { base } from '$app/paths';
     import { Array, ArrayItem } from "@svelte/einkui/array";
     import { Card } from "@svelte/einkui/card";
     import { Icon } from "@svelte/einkui/icon";
@@ -35,7 +36,7 @@
             ghost
         >
             <Icon 
-                src="/assets/coins/{unit}.svg#root"
+                src="{base}/assets/coins/{unit}.svg#root"
                 alt={unit}
                 square
             />

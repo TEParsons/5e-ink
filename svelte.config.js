@@ -9,14 +9,12 @@ const config = {
 		adapter: adapter({
 			pages: './dist',
 			assets: './dist',
-			fallback: 'index.html',
+			fallback: '404.html',
 			precompress: false,
 			strict: true
 		}),
 		paths: {
 			base: process.argv.includes('dev') ? "" : "/5e-ink",
-			assets: process.argv.includes('dev') ? "" : "https://teparsons.github.io/5e-ink",
-			relative: true
 		},
 		prerender: {
 			entries: ['*'],  
@@ -24,5 +22,4 @@ const config = {
 	}
 };
 
-export const prerender = true;
 export default config;
