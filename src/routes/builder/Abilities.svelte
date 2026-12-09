@@ -1,0 +1,52 @@
+<script>
+    import { Card } from "@svelte/einkui/card";
+    import { Stepper } from "@svelte/einkui/stepper"
+    import { sentenceCase } from "text-case";
+    import { getCharacter } from "$lib/character";
+    import { polarity } from "$lib/utils";
+
+    let character = $derived(
+        getCharacter()
+    )
+</script>
+
+<section id=ability-scores>
+    <h3>Ability scores</h3>
+    <p>These are your scores <i>before</i> taking into account any additions by your class, species, background, level, etc.</p>
+    <div class=cards>
+        {#each Object.entries(character.abilities) as [key, {score, modifier}]}
+            <Card
+                header={sentenceCase(key)}
+                center
+                comfy
+            >
+                <Stepper 
+                    large
+                    bind:value={character.scores[key]}
+                />
+                <span style:font-size=1.2em>
+                    {polarity(modifier)}
+                </span>
+                {#if score !== character.scores[key]}
+                    <span style:color=var(--einkui-color-mantle)>
+                        Claculated: {score}
+                    </span>
+                {/if}
+            </Card>
+        {/each}
+    </div>
+</section>
+
+<section id=custom>
+    <h3>Custom</h3>
+    <p>Add any custom advancement not covered by your species, class or background here</p>
+    <!-- TODO add custom advancement -->
+</section>
+
+<style>
+    .cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 1rem;
+    }
+</style>

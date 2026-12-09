@@ -32,49 +32,6 @@
             ["neutral evil", "Neutral Evil characters pursue their own desires and ambitions without caring at all for the harm it might cause others. They think nothing of putting a whole population of people in danger if it gets them the things they want, such as wealth or power."],
             ["chaotic evil", "Characters that are Chaotic Evil harm others without hesitation and may even go out of their way to do so. They might do this out of bloodlust, out of hatred, or just a general desire to watch the world burn. Characters who kill with reckless abandon or spite tend to be Chaotic Evil."]
         ]
-    
-    let subspecies = {
-        dragonborn: [
-            "black",
-            "blue",
-            "brass",
-            "bronze",
-            "copper",
-            "gold",
-            "green",
-            "red",
-            "silver",
-            "white"
-        ],
-        dwarf: [
-            "hill",
-            "mountain"
-        ],
-        elf: [
-            "drow",
-            "high",
-            "wood"
-        ],
-        goliath: [
-            "cloud",
-            "fire",
-            "frost",
-            "hill",
-            "stone",
-            "storm"
-        ],
-        human: [
-            "standard",
-            "variant"
-        ],
-        tiefling: [
-            "abyssal",
-            "cthonic",
-            "infernal"
-        ]      
-    }
-
-    $inspect(character.details)
 </script>
 
 {#snippet entriesArray(key)}

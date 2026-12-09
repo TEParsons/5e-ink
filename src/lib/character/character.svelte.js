@@ -65,12 +65,12 @@ export class Character {
         enemies: {}
     })
     scores = $state({
-        str: undefined,
-        con: undefined,
-        dex: undefined,
-        int: undefined,
-        wis: undefined,
-        chr: undefined
+        str: 10,
+        con: 10,
+        dex: 10,
+        int: 10,
+        wis: 10,
+        chr: 10
     })
     class = $state({})
     species = $state({
@@ -339,7 +339,8 @@ export class Character {
     /** @type {object{string: 0|0.5|1|2}} Proficiency multiplier for applicable skills */
     proficiencies = $derived.by(() => {
         let output = {
-            skills: {}
+            skills: {},
+            saves: {}
         }
         // make sure skills each have an entry
         Object.keys(this._skillBases).forEach(

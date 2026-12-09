@@ -3,7 +3,10 @@
     import { init } from "@svelte/einkui";
     import { Notebook, NotebookPage } from "@svelte/einkui/notebook";
     import AbilitiesPage from "./Abilities.svelte";
-    import BioPage from "./Bio.svelte"
+    import ClassPage from "./Class.svelte";
+    import SpeciesPage from "./Species.svelte";
+    import InventoryPage from "./Inventory.svelte";
+    import BioPage from "./Bio.svelte";
     import SettingsPage from "./Settings.svelte";
     import { cache, setCharacter, getCharacter } from "$lib/character";
 
@@ -30,6 +33,30 @@
             comfy
         >
             <AbilitiesPage />
+        </NotebookPage>
+        <NotebookPage
+            icon="🎓"
+            aria-label="Class"
+            stretch
+            comfy
+        >
+            <ClassPage />
+        </NotebookPage>
+        <NotebookPage
+            icon="🧬"
+            aria-label="Species"
+            stretch
+            comfy
+        >
+            <SpeciesPage />
+        </NotebookPage>
+        <NotebookPage
+            icon="🪎"
+            aria-label="Inventory"
+            stretch
+            comfy
+        >
+            <InventoryPage />
         </NotebookPage>
         <NotebookPage
             icon="👤"
