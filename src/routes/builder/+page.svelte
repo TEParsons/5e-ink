@@ -93,7 +93,7 @@
     :global(.notebook-page),
     :global(dialog) {
         width: 100%;
-        max-width: 45rem;
+        max-width: min(45rem, 90vw);
         margin: auto;
     }
 </style>
