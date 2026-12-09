@@ -29,7 +29,7 @@
                 </span>
                 {#if score !== character.scores[key]}
                     <span style:color=var(--einkui-color-mantle)>
-                        Claculated: {score}
+                        Calculated: {score}
                     </span>
                 {/if}
             </Card>
