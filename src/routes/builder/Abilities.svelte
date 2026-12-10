@@ -38,6 +38,14 @@
     </div>
 </section>
 
+<section id=background>
+    <h3>Background</h3>
+    <p>Add any advancements bestowed by your character's background.</p>
+    <AdvancementCtrl 
+        bind:advancement={character.background}
+    />
+</section>
+
 <section id=custom>
     <h3>Custom</h3>
     <p>Add any custom advancement not covered by your species, class or background here</p>

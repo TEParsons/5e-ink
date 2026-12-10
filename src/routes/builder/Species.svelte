@@ -260,8 +260,9 @@
 </script>
 
 <section id=species>
+    <h3>Species</h3>
+    Your character's species will impart an advancement; choose from the list below, then add any modifications you'd like to homebrew in.
     <Select 
-        label=Species
         bind:selection={
             () => character.species?.name,
             (value) => Object.assign(character.species, species[value])
@@ -282,8 +283,9 @@
 </section>
 {#if character.species?.name in subspecies}
     <section id=subspecies>
+        <h3>Subspecies</h3>
+        Your character's species has subspecies, each will grant a different advancement. Choose one from below.
         <Select
-            label=Subspecies
             bind:selection={
                 () => character.species?.subtype?.name,
                 (value) => Object.assign(character.species.subtype, subspecies[character.species.name][value])
@@ -296,6 +298,10 @@
                 />
             {/each}
         </Select>
+
+        <AdvancementCtrl 
+            bind:advancement={character.species.subtype}
+        />
     </section>
 {/if}
 

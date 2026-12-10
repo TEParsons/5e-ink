@@ -1,5 +1,5 @@
 <script>
-    import { Proficiencies, SkillProficiencies } from "./sections";
+    import { Buffs, Proficiencies, SkillProficiencies } from "./sections";
     import { Card } from "@svelte/einkui/card";
     import { Button } from "@svelte/einkui/button";
     import { Array, ArrayItem } from "@svelte/einkui/array"
@@ -15,6 +15,22 @@
         edgeless
         comfy
     >
+        <ArrayItem>
+            <div class=section>
+                {#if advancement?.buffs}
+                    <Buffs 
+                        bind:buffs={advancement.buffs}
+                    />
+                {:else}
+                    <Button 
+                        label="+ Add buffs"
+                        onclick={evt => advancement.buffs = {}}
+                        small
+                    />
+                {/if}
+            </div>
+        </ArrayItem>
+
         <ArrayItem>
             <div class=section>
                 {#if advancement?.proficiencies}
