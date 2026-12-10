@@ -92,6 +92,7 @@
 
     :global(.notebook-page),
     :global(dialog) {
+        box-sizing: border-box;
         width: 100%;
         max-width: min(45rem, 90vw);
         margin: auto;
