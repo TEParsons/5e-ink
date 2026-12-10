@@ -1,6 +1,7 @@
 
 <script>
     import { Select, Option } from "@svelte/einkui/select";
+    import { AdvancementCtrl } from "$lib/ctrls/advancement";
     import { getCharacter } from "$lib/character";
     import { sentenceCase } from "text-case";
 
@@ -18,13 +19,7 @@
                 "tools": [
                 ],
                 "languages": [
-                    "common",
-                    "ataithan",
-                    "uttic",
-                    "kaiprite",
-                    "low savonic",
-                    "atkani",
-                    "high dracean"
+                    "common"
                 ],
                 "armour": []
             },
@@ -99,7 +94,7 @@
                 }
             },
             "proficiencies": {
-                "weapons": ["battleaxe", "handaxe", "lighthammer", "warhammer"],
+                "weapons": ["simple"],
                 "tools": ["brewer"],
                 "languages": ["common", "dwarvish"],
                 "armour": []
@@ -144,10 +139,7 @@
             "size": "medium",
             "proficiencies": {
                 "weapons": [
-                    "battleaxe",
-                    "handaxe",
-                    "lighthammer",
-                    "warhammer"
+                    "simple"
                 ],
                 "tools": [
                     "brewer"
@@ -283,7 +275,13 @@
             />
         {/each}
     </Select>
-    {#if character.species?.name in subspecies}
+
+    <AdvancementCtrl 
+        bind:advancement={character.species}
+    />
+</section>
+{#if character.species?.name in subspecies}
+    <section id=subspecies>
         <Select
             label=Subspecies
             bind:selection={
@@ -298,5 +296,13 @@
                 />
             {/each}
         </Select>
-    {/if}
-</section>
+    </section>
+{/if}
+
+<style>
+    section {
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+    }
+</style>

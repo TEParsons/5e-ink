@@ -4,6 +4,7 @@
     import { sentenceCase } from "text-case";
     import { getCharacter } from "$lib/character";
     import { polarity } from "$lib/utils";
+    import { AdvancementCtrl } from "$lib/ctrls/advancement";
 
     let character = $derived(
         getCharacter()
@@ -40,7 +41,9 @@
 <section id=custom>
     <h3>Custom</h3>
     <p>Add any custom advancement not covered by your species, class or background here</p>
-    <!-- TODO add custom advancement -->
+    <AdvancementCtrl 
+        bind:advancement={character.custom}
+    />
 </section>
 
 <style>

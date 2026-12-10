@@ -1,0 +1,53 @@
+<script>
+    import { Proficiencies, SkillProficiencies } from "./sections";
+    import { Card } from "@svelte/einkui/card";
+    import { Button } from "@svelte/einkui/button";
+    import { Array, ArrayItem } from "@svelte/einkui/array"
+
+    let {
+        advancement=$bindable()
+    } = $props()
+
+</script>
+
+<Card>
+    <Array
+        edgeless
+        comfy
+    >
+        <ArrayItem>
+            <div class=section>
+                {#if advancement?.proficiencies}
+                    <Proficiencies 
+                        bind:proficiencies={advancement.proficiencies}
+                    />
+                    {#if advancement?.proficiencies?.skills}
+                        <SkillProficiencies 
+                            bind:proficiencies={advancement.proficiencies.skills}
+                        />
+                    {:else}
+                        <Button 
+                            label="+ Add skill proficiencies"
+                            onclick={evt => advancement.proficiencies.skills = {}}
+                            small
+                        />
+                    {/if}
+                {:else}
+                    <Button 
+                        label="+ Add proficiencies"
+                        onclick={evt => advancement.proficiencies = {}}
+                        small
+                    />
+                {/if}
+            </div>
+        </ArrayItem>
+    </Array>
+</Card>
+
+<style>
+    .section {
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+    }
+</style>
