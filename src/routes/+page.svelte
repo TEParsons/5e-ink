@@ -117,4 +117,12 @@
         background-color: var(--einkui-color-base);
         color: var(--einkui-color-text-on-base);
     }
+
+    :global(.notebook-page),
+    :global(dialog) {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: min(55rem, 90vw);
+        margin: auto;
+    }
 </style>

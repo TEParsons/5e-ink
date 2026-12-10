@@ -56,8 +56,13 @@
 
 <style>
     .cards {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
+        display: flex;
+        flex-wrap: wrap;
         gap: 1rem;
+    }
+    .cards > :global(*) {
+        flex: 1 1 calc((100% - 2rem) / 3);
+        min-width: min(15rem, 100%);
+        box-sizing: border-box;
     }
 </style>
