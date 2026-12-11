@@ -6,6 +6,7 @@
     import { Checkbox } from "@svelte/einkui/checkbox";
     import { Character, linkedCharacters } from "$lib/character";
     import { ValueScope } from "ajv/dist/compile/codegen";
+    import { untrack } from "svelte";
 
     let {
         shown=$bindable()
@@ -28,8 +29,21 @@
             file: "",
             pages: true
         },
-        file: undefined,
+        file: {
+            files: undefined,
+            content: undefined
+        },
         string: undefined
+    })
+    // load any files asynchronously
+    $effect(() => {
+        for (let file of value.file.files || []) {
+            file.text().then(
+                content => value.file.content = content
+            )
+            // only load the first file
+            break
+        }
     })
     // final computed location for the character information
     let computed = $derived.by(() => {
@@ -45,6 +59,10 @@
                 return `https://raw.githubusercontent.com/${value.github.username}/${value.github.repo}/refs/heads/${value.github.branch}/${value.github.file}`
             }
             
+        }
+        // file needs to be loaded
+        if (mode === "file") {
+            return value.file.content
         }
         // string needs absolutely nothing
         if (mode === "string") {
@@ -80,6 +98,12 @@
                 stretch
                 comfy
             />
+            <Option 
+                label="JSON file"
+                value="file"
+                stretch
+                comfy
+            />
             <Option
                 label="JSON string"
                 value="string"
@@ -93,6 +117,9 @@
                 {/if}
                 {#if currentMode === "github"}
                     <p>Load your character from a GitHub file (either in the repo, or hosted on GitHub Pages) by specifying your username, the repository, and the file path within it.</p>
+                {/if}
+                {#if currentMode === "file"}
+                    <p>Load a JSON file with a character in it, if you've made a character using the 5e-Ink Builder then you can use the "Download character" button to get it as a JSON file.</p>
                 {/if}
                 {#if currentMode === "string"}
                     <p>Write / paste a JSON string to load a character from it. You'll need to get the syntax and structure exactly right, so this isn't for the faint of heart!</p>
@@ -157,6 +184,12 @@
                     https://raw.githubusercontent.com/{value.github.username || "<...>"}/{value.github.repo || "<...>"}/refs/heads/{value.github.branch || "<...>"}/{value.github.file || "<...>"}
                 {/if}
             </a>
+        {/if}
+        {#if mode === "file"}
+            <input 
+                type=file 
+                bind:files={value.file.files}
+            />
         {/if}
         {#if mode === "string"}
             <TextInput 
