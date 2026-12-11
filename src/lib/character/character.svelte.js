@@ -37,7 +37,7 @@ export const linkedCharacters = CachedObject("characters", (target) => {
         }
     }
     // iterate through profiles for unlinked characters
-    for (let id in Object.keys(profiles).filter(id => !(id in target))) {
+    for (let id of Object.keys(profiles).filter(id => !(id in target))) {
         // delete them
         delete profiles[id]
     }
@@ -175,6 +175,43 @@ export class Character {
      */
     saveJSON() {
         linkedCharacters[this.id] = this.getJSON(true)
+    }
+
+    /**
+     * Download character to a JSON file
+    */
+    downloadJSON() {
+        // get character as JSON
+        let content = this.getJSON(true)
+        // blobbify content
+        let blob = new Blob([content], { type: "application/json" });
+        let url = URL.createObjectURL(blob);
+        // create temporary a element (this is dumb)
+        let a = document.createElement('a');
+        document.body.appendChild(a);
+        // assign blob and filename
+        a.href = url;
+        a.download = `${this.id}.json`;
+        // click the a element (again, very dumb)
+        a.click();
+        // remove the a element (i can't believe this is genuinely how this works)
+        document.body.removeChild(a);
+        // clear the blob
+        URL.revokeObjectURL(url);
+    }
+
+    /**
+     * Delete this character from 5e-Ink
+     */
+    delete() {
+        // remove cache
+        delete cache[this.id]
+        // remove profile
+        delete linkedCharacters[this.id]
+        // reset current character
+        if (character === this) {
+            character = undefined
+        }
     }
 
     /**

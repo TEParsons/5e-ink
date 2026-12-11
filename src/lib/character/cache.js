@@ -21,6 +21,16 @@ export function CachedObject(
                 callback?.(target)
                 // reflect success
                 return Reflect.set(target, property, value, receiver);
+            },
+            deleteProperty(target, property) {
+                // do actual deletion
+                delete target[property]
+                // store value in local browser cache
+                localStorage.setItem(`5eink:${tag}`, JSON.stringify(target))
+                // execute callback
+                callback?.(target)
+                // reflect success
+                return Reflect.deleteProperty(target, property);
             }
         }
     )

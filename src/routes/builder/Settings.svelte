@@ -20,29 +20,6 @@
     let temp = $state({
         id: ""
     })
-
-    /**
-     * Download character to a JSON file
-    */
-    function download() {
-        // get character as JSON
-        let content = character.getJSON(true)
-        // blobbify content
-        let blob = new Blob([content], { type: "application/json" });
-        let url = URL.createObjectURL(blob);
-        // create temporary a element (this is dumb)
-        let a = document.createElement('a');
-        document.body.appendChild(a);
-        // assign blob and filename
-        a.href = url;
-        a.download = `${character.id}.json`;
-        // click the a element (again, very dumb)
-        a.click();
-        // remove the a element (i can't believe this is genuinely how this works)
-        document.body.removeChild(a);
-        // clear the blob
-        URL.revokeObjectURL(url);
-    }
 </script>
 
 <section id=logo>
@@ -156,13 +133,20 @@
         <Button 
             label="Download character"
             tooltip="Download this character as a JSON file. This allows you to upload them to a hosting service (such as GitHub) and link to them from 5e-Ink on any device!"
-            onclick={download}
+            onclick={evt => character.downloadJSON()}
+            comfy
+            stretch
+            center
+        />
+        <Button 
+            label="Delete character"
+            tooltip="Remove this character from 5e-Ink. If added from a remote location (such as GitHub), this won't delete them on that location, but if they only exist here then this will fully delete them!"
+            onclick={evt => character.delete()}
             confirmation
             comfy
             stretch
             center
         />
-        
     {/if}
 </section>
 
