@@ -643,6 +643,7 @@ export class Character {
 
 var character = $state.raw();
 export function setCharacter(id) {
+    console.info("Setting character:", id)
     character = new Character(id)
 }
 export function getCharacter() {

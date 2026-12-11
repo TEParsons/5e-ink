@@ -4,7 +4,8 @@
     import { TextInput } from "@svelte/einkui/input";
     import { Card } from "@svelte/einkui/card";
     import { Checkbox } from "@svelte/einkui/checkbox";
-    import { linkedCharacters } from "$lib/character";
+    import { Character, linkedCharacters } from "$lib/character";
+    import { ValueScope } from "ajv/dist/compile/codegen";
 
     let {
         shown=$bindable()
@@ -27,7 +28,8 @@
             file: "",
             pages: true
         },
-        file: undefined
+        file: undefined,
+        string: undefined
     })
     // final computed location for the character information
     let computed = $derived.by(() => {
@@ -43,6 +45,10 @@
                 return `https://raw.githubusercontent.com/${value.github.username}/${value.github.repo}/refs/heads/${value.github.branch}/${value.github.file}`
             }
             
+        }
+        // string needs absolutely nothing
+        if (mode === "string") {
+            return value.string
         }
     })
 </script>
@@ -74,6 +80,12 @@
                 stretch
                 comfy
             />
+            <Option
+                label="JSON string"
+                value="string"
+                stretch
+                comfy
+            />
             {#snippet extra(currentMode)}
                 {#if currentMode === "url"}
                     <p>Specify a web URL below to load your character from it.</p>
@@ -81,6 +93,9 @@
                 {/if}
                 {#if currentMode === "github"}
                     <p>Load your character from a GitHub file (either in the repo, or hosted on GitHub Pages) by specifying your username, the repository, and the file path within it.</p>
+                {/if}
+                {#if currentMode === "string"}
+                    <p>Write / paste a JSON string to load a character from it. You'll need to get the syntax and structure exactly right, so this isn't for the faint of heart!</p>
                 {/if}
             {/snippet}
         </Select>
@@ -142,6 +157,14 @@
                     https://raw.githubusercontent.com/{value.github.username || "<...>"}/{value.github.repo || "<...>"}/refs/heads/{value.github.branch || "<...>"}/{value.github.file || "<...>"}
                 {/if}
             </a>
+        {/if}
+        {#if mode === "string"}
+            <TextInput 
+                label="JSON string"
+                bind:value={value.string}
+                lines=20
+                stretch
+            />
         {/if}
     </div>
 
