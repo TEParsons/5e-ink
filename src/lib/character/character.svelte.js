@@ -167,7 +167,7 @@ export class Character {
             custom: $state.snapshot(this.custom),
         }
 
-        return stringify ? JSON.stringify(data) : data
+        return stringify ? JSON.stringify(data, undefined, 4) : data
     }
 
     /**
