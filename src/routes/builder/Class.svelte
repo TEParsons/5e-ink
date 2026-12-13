@@ -86,8 +86,6 @@
     let temp = $state({
         newClass: undefined
     })
-
-    $inspect(character.class)
 </script>
 
 <section id=general>
