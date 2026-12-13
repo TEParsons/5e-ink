@@ -134,7 +134,7 @@
     </Array>
 </section>
 
-{#if actions.length || attacks.length}
+{#if actions.length || character.attacks.length}
     <section id=actions>
         <h3>Actions</h3>
         <Array
