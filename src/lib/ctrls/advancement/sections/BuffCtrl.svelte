@@ -6,17 +6,25 @@
     let {
         buff=$bindable(),
         label,
-        actions=["add", "set"]
+        actions=["add", "set"],
+        showLabel=false
     } = $props()
 </script>
 <div class=container>
     {#if buff}
         <Select
             bind:selection={
-                () => Object.keys(buff || {}).at?.(0),
-                (value) => buff = {[value]: 0}
+                () => actions.filter(key => key in buff).at?.(0),
+                (value) => {
+                    for (let key of actions) {
+                        if (key in buff) {
+                            delete buff[key]
+                        }
+                    }
+                    buff[value] = buff[value] || 0
+                }
             }
-            label={label}
+            label={showLabel ? label : ""}
         >
             {#if actions.includes("add")}
                 <Option 

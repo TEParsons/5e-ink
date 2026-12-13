@@ -1,5 +1,5 @@
 <script>
-    import { Buffs, Proficiencies, SkillProficiencies, TraitCtrl, ActionCtrl } from "./sections";
+    import { Buffs, Proficiencies, SkillProficiencies, Pools, TraitCtrl, ActionCtrl } from "./sections";
     import { Card } from "@svelte/einkui/card";
     import { Button } from "@svelte/einkui/button";
     import { Array, ArrayItem } from "@svelte/einkui/array"
@@ -63,6 +63,15 @@
 
         <ArrayItem>
             <div class=section>
+                <h4>Pools</h4>
+                
+                <Pools bind:pools={advancement.pools} />
+            </div>
+        </ArrayItem>
+
+        <ArrayItem>
+            <div class=section>
+                <h4>Traits</h4>
                 {#each Object.entries(advancement?.traits || []) as [i, trait]}
                     <TraitCtrl 
                         bind:trait={advancement.traits[i]}
@@ -84,6 +93,7 @@
 
         <ArrayItem>
             <div class=section>
+                <h4>Actions</h4>
                 {#each Object.entries(advancement?.actions || []) as [i, action]}
                     <ActionCtrl 
                         bind:action={advancement.actions[i]}

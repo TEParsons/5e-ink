@@ -136,7 +136,6 @@
                 </div>
                 <div class=levels>
                     {#each Object.keys(character.class[key].levels || {}) as lvl}
-                        {console.log(lvl)}
                         <AdvancementCtrl 
                             title="Level {lvl}"
                             bind:advancement={character.class[key].levels[lvl]}

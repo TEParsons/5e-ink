@@ -16,6 +16,7 @@
     bind:buff={buffs.maxhealth}
     label="Max health"
     actions={["add", "perlevel", "set"]}
+    showLabel
 />
 {#if buffs.movement}
     {#each [
@@ -30,6 +31,7 @@
             bind:buff={buffs.movement[movementType]}
             label="{sentenceCase(movementType)} speed"
             actions={["add", "perlevel", "sub", "set"]}
+            showLabel
         />
     {/each}
 {:else}
@@ -52,6 +54,7 @@
             bind:buff={buffs.scores[score]}
             label={sentenceCase(score)}
             actions={["add", "sub", "set"]}
+            showLabel
         />
     {/each}
 {:else}
