@@ -5,12 +5,16 @@
     import { Array, ArrayItem } from "@svelte/einkui/array"
 
     let {
+        title=undefined,
         advancement=$bindable()
     } = $props()
 
 </script>
 
 <Card>
+    {#if title}
+        <h4>{title}</h4>
+    {/if}
     <Array
         edgeless
         comfy
