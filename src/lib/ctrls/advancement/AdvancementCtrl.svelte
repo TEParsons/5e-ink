@@ -1,5 +1,5 @@
 <script>
-    import { Buffs, Proficiencies, SkillProficiencies, TraitCtrl } from "./sections";
+    import { Buffs, Proficiencies, SkillProficiencies, TraitCtrl, ActionCtrl } from "./sections";
     import { Card } from "@svelte/einkui/card";
     import { Button } from "@svelte/einkui/button";
     import { Array, ArrayItem } from "@svelte/einkui/array"
@@ -76,6 +76,27 @@
                             advancement.traits = []
                         }
                         advancement.traits.push({})
+                    }}
+                    small
+                />
+            </div>
+        </ArrayItem>
+
+        <ArrayItem>
+            <div class=section>
+                {#each Object.entries(advancement?.actions || []) as [i, action]}
+                    <ActionCtrl 
+                        bind:action={advancement.actions[i]}
+                        remove={evt => delete advancement.actions[i]}
+                    />
+                {/each}
+                <Button 
+                    label="+ Add action"
+                    onclick={evt => {
+                        if (!advancement.actions) {
+                            advancement.actions = []
+                        }
+                        advancement.actions.push({})
                     }}
                     small
                 />
