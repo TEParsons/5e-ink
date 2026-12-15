@@ -26,18 +26,24 @@
                 <DetailsButton
                     label={item.name}
                     title={item.name}
+                    onopen={evt => temp = character.inventory.items[i]}
                     stretch
                     square
                     ghost
                 >
                     <ItemCtrl 
-                        bind:item={character.inventory.items[i]}
+                        bind:item={temp}
                     />
                     <DialogButton 
                         label="Delete item"
                         onclick={evt => delete character.inventory.items[i]}
                         confirmation
                     />
+                    <DialogButton 
+                        onclick={evt => character.inventory.items[i] = $state.snapshot(temp)}
+                        action=OK
+                    />
+                    <DialogButton action=CANCEL />
                 </DetailsButton>
             </ArrayItem>
         {/each}
