@@ -7,6 +7,7 @@
     import { AttackView, ActionView } from "$lib/views";
     import ItemSchema from "$lib/schemas/item.schema.json";
     import { onMount } from "svelte";
+    import { sentenceCase } from "text-case";
 
     let {
         item,
