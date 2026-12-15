@@ -62,61 +62,60 @@
             }
         },
         "damage": {
-            "type": "object",
-            "properties": {
-                "type": {
-                    "type": "string",
-                    "enum": [
-                        "acid", 
-                        "bludgeoning", 
-                        "cold",
-                        "fire", 
-                        "force", 
-                        "lightning", 
-                        "necrotic", 
-                        "piercing", 
-                        "poison", 
-                        "psychic", 
-                        "radiant", 
-                        "slashing", 
-                        "thunder"
-                    ],
-                    "default": "bludgeoning"
-                },
-                "dice": {
-                    "type": "object",
-                    "properties": {
-                        "d4": {
-                            "type": "number",
-                            "default": 1
-                        },
-                        "d6": {
-                            "type": "number",
-                            "default": 0
-                        },
-                        "d8": {
-                            "type": "number",
-                            "default": 0
-                        },
-                        "d10": {
-                            "type": "number",
-                            "default": 0
-                        },
-                        "d12": {
-                            "type": "number",
-                            "default": 0
-                        },
-                        "d20": {
-                            "type": "number",
-                            "default": 0
-                        },
-                        "d100": {
-                            "type": "number",
-                            "default": 0
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "acid", 
+                            "bludgeoning", 
+                            "cold",
+                            "fire", 
+                            "force", 
+                            "lightning", 
+                            "necrotic", 
+                            "piercing", 
+                            "poison", 
+                            "psychic", 
+                            "radiant", 
+                            "slashing", 
+                            "thunder"
+                        ],
+                        "default": "bludgeoning"
+                    },
+                    "dice": {
+                        "type": "object",
+                        "properties": {
+                            "die": {
+                                "type": "string",
+                                "enum": [
+                                    "d4",
+                                    "d6",
+                                    "d8",
+                                    "d10",
+                                    "d12",
+                                    "d20",
+                                    "d100"
+                                ],
+                                "default": "d4"
+                            },
+                            "quantity": {
+                                "type": "number",
+                                "default": 1
+                            }
                         }
+                    },
+                    "flat": {
+                        "type": "number",
+                        "default": 0
+                    },
+                    "modifier": {
+                        "type": "boolean",
+                        "default": true
                     }
                 }
-                
             }
         }
     }

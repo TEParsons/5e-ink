@@ -10,6 +10,44 @@
     let {
         attack
     } = $props();
+
+    let damageStr = $derived.by(() => {
+        let totals = {}
+        // work out totals from all damage specified
+        for (let { type, dice, flat, modifier } of attack.damage) {
+            // make sure totals has an entry for this damage type
+            if (!totals[type]) {
+                totals[type] = {
+                    dice: {},
+                    flat: 0
+                }
+            }
+            // add die
+            if (dice) {
+                totals[type].dice[dice.die] = (totals[type][dice.die] || 0) + dice.quantity
+            }
+            // add flat
+            totals[type].flat += flat || 0
+            // add modifier
+            if (modifier) {
+                totals[type].flat += character.abilities[attack.attackstat]?.modifier || 0
+            }
+        }
+        // construct array of strings for each damage type
+        let output = []
+        // iterate through types
+        for (let [type, total] of Object.entries(totals)) {
+            // start with dice
+            let dice = [];
+            for (let [die, quantity] of Object.entries(total.dice)) {
+                dice.push(`${quantity}${die}`)
+            }
+            // add to output
+            output.push(`${dice.join(" + ")}${total.flat ? polarity(total.flat) : ""} ${type} damage`)
+        }
+        // stringify
+        return output.join(" + ")
+    })
 </script>
 
 {#if attack.description}
@@ -24,7 +62,7 @@
         <b>{attack.name}.</b> {attack.distance.range ? "Ranged" : "Melee"} weapon attack:
     </i>
     {polarity(
-        character.abilities[attack.attackstat].modifier + character.proficiency * (character.proficiencies[attack.weapontype] || 0)
+        character.abilities[attack.attackstat]?.modifier + character.proficiency * (character.proficiencies[attack.weapontype] || 0)
     )}
     to hit, 
     {#if attack.distance.range}
@@ -38,15 +76,7 @@
     {/if}
     . 
     <i>Hit:</i> 
-    {#each Object.keys(AttackSchema.properties.damage.properties.dice.properties) as die}
-        {#if attack.damage.dice[die]}
-            {attack.damage.dice[die]}{die}
-        {/if}
-    {/each}
-    {polarity(
-        character.abilities[attack.attackstat].modifier
-    )}
-    {attack.damage.type} damage.
+    {damageStr}.
 </p>
 
 <style>
