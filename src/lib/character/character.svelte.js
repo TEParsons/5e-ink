@@ -369,7 +369,7 @@ export class Character {
                 source: "subclass"
             }}
         ),
-        ...this.inventory.items.map(
+        ...this.inventory.items.filter(item => item?.equipped).map(
             item => {return {
                 ...item?.grants,
                 source: item.type
