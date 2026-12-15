@@ -1,7 +1,7 @@
 
 <script>
     import { Select, Option } from "@svelte/einkui/select";
-    import { AdvancementCtrl } from "$lib/ctrls/advancement";
+    import { Advancement } from "$lib/ctrls";
     import { getCharacter } from "$lib/character";
     import { sentenceCase } from "text-case";
 
@@ -277,7 +277,7 @@
         {/each}
     </Select>
 
-    <AdvancementCtrl 
+    <Advancement 
         bind:advancement={character.species}
     />
 </section>
@@ -299,7 +299,7 @@
             {/each}
         </Select>
 
-        <AdvancementCtrl 
+        <Advancement 
             bind:advancement={character.species.subtype}
         />
     </section>

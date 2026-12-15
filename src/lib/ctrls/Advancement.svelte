@@ -1,5 +1,9 @@
 <script>
-    import { Buffs, Proficiencies, SkillProficiencies, Pools, Spellslots, TraitCtrl, ActionCtrl } from "./sections";
+    import { Buffs, Proficiencies, SkillProficiencies, Pools, Spellslots } from "./advancementSections";
+    import Trait from "./Trait.svelte";
+    import Action from "./Action.svelte";
+    import Attack from "./Attack.svelte";
+    import Buff from "./Buff.svelte";
     import { Card } from "@svelte/einkui/card";
     import { Button } from "@svelte/einkui/button";
     import { Array, ArrayItem } from "@svelte/einkui/array"
@@ -96,7 +100,7 @@
             <div class=section>
                 <h4>Traits</h4>
                 {#each Object.entries(advancement?.traits || []) as [i, trait]}
-                    <TraitCtrl 
+                    <Trait 
                         bind:trait={advancement.traits[i]}
                         remove={evt => delete advancement.traits[i]}
                     />
@@ -118,7 +122,7 @@
             <div class=section>
                 <h4>Actions</h4>
                 {#each Object.entries(advancement?.actions || []) as [i, action]}
-                    <ActionCtrl 
+                    <Action 
                         bind:action={advancement.actions[i]}
                         remove={evt => delete advancement.actions[i]}
                     />

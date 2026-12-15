@@ -5,7 +5,7 @@
     import { Checkbox } from "@svelte/einkui/checkbox";
     import { Select, Option } from "@svelte/einkui/select";
     import { Dialog, DialogButton } from "@svelte/einkui/dialog";
-    import BuffCtrl from "./BuffCtrl.svelte";
+    import BuffCtrl from "../Buff.svelte";
     import { getCharacter } from "$lib/character";
 
     let character = $derived(

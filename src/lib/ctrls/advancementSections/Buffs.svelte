@@ -2,7 +2,7 @@
     import { Select, Option } from "@svelte/einkui/select";
     import { Button } from "@svelte/einkui/button";
     import { NumberInput } from "@svelte/einkui/input";
-    import BuffCtrl from "./BuffCtrl.svelte";
+    import BuffCtrl from "../Buff.svelte";
     import { sentenceCase } from "text-case";
 
     let {

@@ -3,7 +3,7 @@
     import { Button, RadioButton } from "@svelte/einkui/button";
     import { Dialog, DialogButton } from "@svelte/einkui/dialog";
     import { Array, ArrayItem } from "@svelte/einkui/array";
-    import { AdvancementCtrl } from "$lib/ctrls/advancement";
+    import { Advancement } from "$lib/ctrls";
     import { getCharacter } from "$lib/character";
     import { sentenceCase } from "text-case";
 
@@ -136,7 +136,7 @@
                 </div>
                 <div class=levels>
                     {#each Object.keys(character.class[key].levels || {}) as lvl}
-                        <AdvancementCtrl 
+                        <Advancement 
                             title="Level {lvl}"
                             bind:advancement={character.class[key].levels[lvl]}
                         />
