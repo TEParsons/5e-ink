@@ -7,7 +7,6 @@
     } = $props()
 </script>
 
-<h4>Proficiencies</h4>
 <Chips 
     bind:value={proficiencies.armour}
     label="Armour"

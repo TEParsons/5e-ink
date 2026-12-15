@@ -11,7 +11,6 @@
 </script>
 
 
-<h4>Buffs</h4>
 <BuffCtrl 
     bind:buff={buffs.maxhealth}
     label="Max health"

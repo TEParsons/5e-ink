@@ -3,10 +3,10 @@
     import Trait from "./Trait.svelte";
     import Action from "./Action.svelte";
     import Attack from "./Attack.svelte";
-    import Buff from "./Buff.svelte";
     import { Card } from "@svelte/einkui/card";
     import { Button } from "@svelte/einkui/button";
     import { Array, ArrayItem } from "@svelte/einkui/array"
+    import { sentenceCase } from "text-case";
 
     let {
         title=undefined,
@@ -24,6 +24,7 @@
     >
         <ArrayItem>
             <div class=section>
+                <h4>Buffs</h4>
                 {#if advancement?.buffs}
                     <Buffs 
                         bind:buffs={advancement.buffs}
@@ -40,6 +41,7 @@
 
         <ArrayItem>
             <div class=section>
+                <h4>Proficiencies</h4>
                 {#if advancement?.proficiencies}
                     <Proficiencies 
                         bind:proficiencies={advancement.proficiencies}
@@ -96,49 +98,44 @@
             </div>
         </ArrayItem>
 
-        <ArrayItem>
-            <div class=section>
-                <h4>Traits</h4>
-                {#each Object.entries(advancement?.traits || []) as [i, trait]}
-                    <Trait 
-                        bind:trait={advancement.traits[i]}
-                        remove={evt => delete advancement.traits[i]}
+        {#each ["traits", "attacks", "actions"] as key}
+            <ArrayItem>
+                <div class=section>
+                    <h4>{sentenceCase(key)}</h4>
+                    {#each Object.entries(advancement?.[key] || []) as [i, value]}
+                        {#if key === "traits"}
+                            <Trait
+                                bind:trait={advancement.traits[i]}
+                                remove={evt => delete advancement.traits[i]}
+                            />
+                        {/if}
+                        {#if key === "attacks"}
+                            <Attack
+                                bind:attack={advancement.attacks[i]}
+                                remove={evt => delete advancement.attacks[i]}
+                            />
+                        {/if}
+                        {#if key === "actions"}
+                            <Action
+                                bind:action={advancement.actions[i]}
+                                remove={evt => delete advancement.actions[i]}
+                            />
+                        {/if}
+                        
+                    {/each}
+                    <Button 
+                        label="+ Add {key.slice(0, -1)}"
+                        onclick={evt => {
+                            if (!advancement[key]) {
+                                advancement[key] = []
+                            }
+                            advancement[key].push({})
+                        }}
+                        small
                     />
-                {/each}
-                <Button 
-                    label="+ Add trait"
-                    onclick={evt => {
-                        if (!advancement.traits) {
-                            advancement.traits = []
-                        }
-                        advancement.traits.push({})
-                    }}
-                    small
-                />
-            </div>
-        </ArrayItem>
-
-        <ArrayItem>
-            <div class=section>
-                <h4>Actions</h4>
-                {#each Object.entries(advancement?.actions || []) as [i, action]}
-                    <Action 
-                        bind:action={advancement.actions[i]}
-                        remove={evt => delete advancement.actions[i]}
-                    />
-                {/each}
-                <Button 
-                    label="+ Add action"
-                    onclick={evt => {
-                        if (!advancement.actions) {
-                            advancement.actions = []
-                        }
-                        advancement.actions.push({})
-                    }}
-                    small
-                />
-            </div>
-        </ArrayItem>
+                </div>
+            </ArrayItem>
+        {/each}
     </Array>
 </Card>
 
