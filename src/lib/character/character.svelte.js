@@ -126,7 +126,11 @@ export class Character {
         // load current and inventory if present
         if (id in cache) {
             Object.assign(this.current, cache[id].current)
-            Object.assign(this.inventory, cache[id].inventory)
+            if (cache[id].inventory) {
+                Object.assign(this.inventory, cache[id].inventory)
+            } else if (this.id in profiles) {
+                Object.assign(this.inventory, $state.snapshot(profiles[this.id].inventory))
+            }
         } else {
             // reset character to create a blank entry in cache
             this.reset()
