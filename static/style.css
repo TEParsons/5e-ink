@@ -26,6 +26,10 @@ p {
 }
 
 blockquote {
-    border-left: 1px solid var(--einkui-color-overlay);
-    padding-left: .5rem;
+    border-left: 2px solid var(--einkui-color-overlay);
+    padding: .5rem;
+    margin-left: 0;
+}
+blockquote blockquote {
+    margin-left: .5rem;
 }

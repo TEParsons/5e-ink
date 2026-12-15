@@ -12,7 +12,7 @@
 
     let {
         action=$bindable(),
-        remove=() => {d}
+        remove=() => {}
     } = $props()
 </script>
 
