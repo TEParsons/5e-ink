@@ -1,62 +1,19 @@
 <script>
-    import { getContext, setContext } from "svelte";
-    import { base } from '$app/paths';
     import { Array, ArrayItem } from "@svelte/einkui/array";
-    import { Card } from "@svelte/einkui/card";
-    import { Icon } from "@svelte/einkui/icon";
-    import { Button } from "@svelte/einkui/button";
-    import { NumberInput } from "@svelte/einkui/input";
     import { DetailsButton } from "@svelte/einkui/details";
-    import { sentenceCase } from "text-case";
+    import { DialogButton } from "@svelte/einkui/dialog";
+    import { Button } from "@svelte/einkui/button";
     import { ItemView } from "$lib/views";
-    import { sortCoins } from "$lib/utils";
+    import { CurrencyCtrl, ItemCtrl } from "$lib/ctrls";
     import { getCharacter } from "$lib/character";
 
-    let stats = getContext("stats");
     let character = $derived(getCharacter());
-
-    let sortedCoins = $derived(sortCoins(character.inventory.currency))
+    
+    let temp = $state({})
 </script>
 
 <section id=currency>
-    {#if !Object.entries(character.inventory.currency).every(
-        ([unit, value]) => value === sortedCoins[unit]
-    )}
-        <Button 
-            label="Sort"
-            onclick={evt => Object.assign(character.inventory.currency, sortedCoins)}
-        />
-    {/if}
-
-    {#each [
-        "copper", "silver", "electrum", "gold", "platinum"
-    ] as unit}
-        <Card
-            flush
-            ghost
-        >
-            <Icon 
-                src="{base}/assets/coins/{unit}.svg#root"
-                alt={unit}
-                square
-            />
-            <NumberInput
-                bind:value={character.inventory.currency[unit]}
-                min=0
-                interval=1
-                comfy
-                large
-            >
-                {#snippet title()}
-                    <Icon 
-                        src="/assets/coins/{unit}.svg#root"
-                        alt={unit}
-                    />
-                    {sentenceCase(unit)}
-                {/snippet}
-            </NumberInput>
-        </Card>
-    {/each}
+    <CurrencyCtrl bind:currency={character.inventory.currency} />
 </section>
 
 {#each [true, false] as equipped}
@@ -82,6 +39,22 @@
                     </DetailsButton>
                 </ArrayItem>
             {/each}
+            <DetailsButton 
+                title="New item"
+                label="+ Add item"
+                onopen={evt => temp = {equipped: equipped}}
+                square
+                stretch
+                ghost
+            >
+                <ItemCtrl bind:item={temp} />
+
+                <DialogButton 
+                    onclick={evt => character.inventory.items.push($state.snapshot(temp))}
+                    action=OK
+                />
+                <DialogButton action=CANCEL />
+            </DetailsButton>
         </Array>
     </section>
 {/each}

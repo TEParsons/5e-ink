@@ -90,6 +90,9 @@
                 }
             }
         },
+        "quantity": {
+            "type": "number"
+        },
         "description": {
             "type": "string",
             "default": ""

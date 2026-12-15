@@ -29,7 +29,7 @@
 
 
 <i>
-    {item.type}
+    {sentenceCase(item.type)}
     {#if item.weight}
         |
         {#if item.weight}
@@ -52,18 +52,6 @@
         paragraph
     />
 {/if}
-<!-- {#each item.grants?.attacks || [] as attack}
-    <h4>{attack.name}</h4>
-    <AttackView 
-        attack={attack}
-    />
-{/each}
-{#each item.grants?.actions || [] as action}
-    <h4>Action: {action.name}</h4>
-    <ActionView 
-        action={action}
-    />
-{/each} -->
 <div class=ctrls>
     {#if typeof item.quantity === "number"}
         <NumberInput 
