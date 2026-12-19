@@ -1,6 +1,7 @@
 <script>
     import { Card } from "@svelte/einkui/card";
     import { Button, RadioButton } from "@svelte/einkui/button";
+    import { TextInput} from "@svelte/einkui/input";
     import { Dialog, DialogButton } from "@svelte/einkui/dialog";
     import { Array, ArrayItem } from "@svelte/einkui/array";
     import { Advancement } from "$lib/ctrls";
@@ -142,11 +143,38 @@
                         />
                     {/each}
                 </div>
+                {#if "subtype" in character.class[key]}
+                    <div class=subclass>
+                        <h4>Subclass</h4>
+                        <TextInput 
+                            placeholder="Subclass name"
+                            bind:value={character.class[key].subtype.name}
+                        />
+                        {#each Object.entries(character.class[key].subtype.advancements || []) as [i, advancement]}
+                            <Advancement 
+                                bind:advancement={character.class[key].subtype.advancements[i]}
+                            >
+                                {#snippet title()}
+                                    <TextInput 
+                                        label="Name"
+                                        bind:value={advancement.name}
+                                    />
+                                {/snippet}
+                            </Advancement>
+                        {/each}
+                    </div>
+                {/if}
                 <div class=ctrls>
                     <Button 
                         label="+ Add level"
                         onclick={evt => character.class[key].levels[nextLevel] = {}}
                     />
+                    {#if !("subtype" in character.class[key])}
+                        <Button 
+                            label="+ Add subclass"
+                            onclick={evt => character.class[key].subtype = {}}
+                        />
+                    {/if}
                     <div class=gap></div>
                     <Button 
                         label="Remove class"
@@ -218,7 +246,8 @@
         flex: 0 0 calc(100% / 3);
         padding: 0.5rem;
     }
-    .levels {
+    .levels,
+    .subclass {
         display: flex;
         flex-direction: column;
         gap: 1rem;

@@ -16,8 +16,10 @@
 </script>
 
 <Card>
-    {#if title}
+    {#if typeof title === "string"}
         <h4>{title}</h4>
+    {:else if title}
+        {@render title()}
     {/if}
     <Array
         edgeless
