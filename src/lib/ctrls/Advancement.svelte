@@ -3,6 +3,7 @@
     import Trait from "./Trait.svelte";
     import Action from "./Action.svelte";
     import Attack from "./Attack.svelte";
+    import Spell from "./Spell.svelte";
     import { Card } from "@svelte/einkui/card";
     import { Button } from "@svelte/einkui/button";
     import { Array, ArrayItem } from "@svelte/einkui/array"
@@ -77,22 +78,45 @@
 
         <ArrayItem>
             <div class=section>
-                <h4>Spellslots</h4>
                 
-                {#if advancement?.casting?.spellslots}
-                    <Spellslots 
-                        bind:spellslots={advancement.casting.spellslots}
-                    />
+                {#if advancement.casting}
+                    <h4>Spellslots</h4>
+                    {#if advancement.casting.spellslots}
+                        <Spellslots 
+                            bind:spellslots={advancement.casting.spellslots}
+                        />
+                    {:else}
+                        <Button 
+                            label="+ Add spellslots"
+                            onclick={evt => advancement.casting.spellslots = {}}
+                            small
+                        />
+                    {/if}
+                    <h4>Spells</h4>
+                    {#each ["cantrips", "spells"] as key}
+                        {#each Object.entries(advancement.casting[key] || []) as [i, value]}
+                            <Spell
+                                bind:spell={advancement.casting[key][i]}
+                                remove={evt => delete advancement.casting[key][i]}
+                                cantrip={key === "cantrips"}
+                            />
+                        {/each}
+                        <Button 
+                            label="+ Add {key.slice(0, -1)}"
+                            onclick={evt => {
+                                if (!advancement.casting[key]) {
+                                    advancement.casting[key] = []
+                                }
+                                advancement.casting[key].push({})
+                            }}
+                            small
+                        />
+                    {/each}
                 {:else}
+                    <h4>Casting</h4>
                     <Button 
-                        label="+ Add spellslots"
-                        onclick={evt => {
-                            if (!("casting" in advancement)) {
-                                advancement.casting = {}
-                            }
-                            advancement.casting.spellslots = {}
-                        }}
-                        small
+                        label="+ Add casting"
+                        onclick={evt => advancement.casting = {}}
                     />
                 {/if}
             </div>

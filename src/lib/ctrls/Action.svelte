@@ -14,6 +14,10 @@
         action=$bindable(),
         remove=() => {}
     } = $props()
+
+    $effect(() => {
+        if (!action.time) attack.time = {}
+    })
 </script>
 
 <Card
@@ -24,31 +28,33 @@
             label=Name
             bind:value={action.name}
         />
-        Time
-        <div class=time-ctrls>
-            <NumberInput 
-                bind:value={action.time.amount}
-            />
-            <Select
-                bind:selection={action.time.type}
-            >
-                <Option 
-                    value="action"
-                    label="Action"
-                    initial
+        {#if action.time}
+            Time
+            <div class=time-ctrls>
+                <NumberInput 
+                    bind:value={action.time.amount}
                 />
-                <Option 
-                    value="bonusaction"
-                    label="Bonus action"
-                    initial
-                />
-                <Option 
-                    value="reaction"
-                    label="Reaction"
-                    initial
-                />
-            </Select>
-        </div>
+                <Select
+                    bind:selection={action.time.type}
+                >
+                    <Option 
+                        value="action"
+                        label="Action"
+                        initial
+                    />
+                    <Option 
+                        value="bonusaction"
+                        label="Bonus action"
+                        initial
+                    />
+                    <Option 
+                        value="reaction"
+                        label="Reaction"
+                        initial
+                    />
+                </Select>
+            </div>
+        {/if}
         {#if "pool" in action}
             <Select 
                 label="Pool"

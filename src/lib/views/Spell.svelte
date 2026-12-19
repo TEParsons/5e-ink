@@ -2,6 +2,7 @@
     import { Text } from "@svelte/einkui/text";
     import { SlotsSlider } from "@svelte/einkui/slider";
     import { DialogButton } from "@svelte/einkui/dialog";
+    import { Chips } from "@svelte/einkui/chips";
     import { sentenceCase } from "text-case";
     import { onMount } from "svelte";
     import { SpellView } from "$lib/views";
@@ -25,6 +26,13 @@
 
     let character = $derived(getCharacter())
 
+
+    // labels for components
+    let componentLabels = {
+        V: "Verbal",
+        S: "Somatic",
+        M: "Material"
+    }
     // make any changes to a buffer
     let temp = $state({});
     function resetTemp() {
@@ -101,8 +109,13 @@
         </span>
     </span>
     <span class=attribute>
-        <b>Components</b> {spell.components.join(", ")}
+        <b>Components</b>
+        <Chips
+            value={spell.components.map(comp => componentLabels[comp] || comp)}
+            readonly
+        />
     </span>
+    
 </p>
 
 <Text 
@@ -156,6 +169,7 @@
     .attribute {
         display: flex;
         flex-direction: row;
+        align-items: center;
         gap: .5rem
     }
     .pools-ctrl {
