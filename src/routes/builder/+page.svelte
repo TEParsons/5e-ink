@@ -94,7 +94,8 @@
     :global(dialog) {
         box-sizing: border-box;
         width: 100%;
-        max-width: min(55rem, 90vw);
-        margin: auto;
+    }
+    :global(.notebook-page.comfy) {
+        padding: 2em calc(max(50% - 25rem, 2em)) !important;
     }
 </style>
