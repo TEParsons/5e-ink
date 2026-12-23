@@ -14,7 +14,7 @@ const config = {
 			strict: true
 		}),
 		paths: {
-			base: process.argv.includes('dev') ? "" : "https://teparsons.github.io/5e-ink",
+			base: process.argv.includes('dev') ? "" : "/5e-ink",
 		},
 		prerender: {
 			entries: ['*'],  
