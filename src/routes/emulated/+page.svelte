@@ -1,10 +1,11 @@
 <script>
     import { Emulator } from "@svelte/einkui/emulator";
+    import { base } from '$app/paths';
 </script>
 
 <div class=page>
     <Emulator 
-        src=".."
+        src={base}
     />
 </div>
 
