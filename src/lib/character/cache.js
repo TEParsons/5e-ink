@@ -1,3 +1,5 @@
+import { browser } from '$app/environment';
+
 /**
  * Proxied object which updates a tag in the browser tag whenever it changes
  * 
@@ -8,6 +10,8 @@ export function CachedObject(
     tag, 
     callback=undefined
 ) {
+    // create noop alias when there's no browser
+    if (!browser) localStorage = {}
     // create proxy
     let proxy = new Proxy(
         JSON.parse(localStorage[`5eink:${tag}`] || "{}"),
