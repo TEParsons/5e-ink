@@ -11,7 +11,7 @@ export function CachedObject(
     callback=undefined
 ) {
     // create noop alias when there's no browser
-    if (!browser) let localStorage = {}
+    let localStorage = browser ? localStorage : {}
     // create proxy
     let proxy = new Proxy(
         JSON.parse(localStorage[`5eink:${tag}`] || "{}"),
