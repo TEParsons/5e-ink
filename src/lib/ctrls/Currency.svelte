@@ -45,7 +45,7 @@
         >
             {#snippet title()}
                 <Icon 
-                    src="/assets/coins/{unit}.svg#root"
+                    src="{base}/assets/coins/{unit}.svg#root"
                     alt={unit}
                 />
                 {sentenceCase(unit)}
