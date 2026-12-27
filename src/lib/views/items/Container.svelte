@@ -1,6 +1,6 @@
 <script>
     import { getContext } from "svelte";
-    import Dialog from "$lib/ui/Dialog.svelte";
+    import { Dialog } from "@svelte/einkui/dialog";
     import { TextCtrl } from "$lib/ui/ctrls";
     import { recursiveDefaults } from "$lib/schemas";
     import { ItemView } from "$lib/views";
