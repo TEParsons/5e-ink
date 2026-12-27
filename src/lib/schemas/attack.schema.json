@@ -42,6 +42,9 @@
                     "type": "number",
                     "default": 0
                 },
+                "aoe": {
+                    "$ref": "aoe"
+                },
                 "thrown": {
                     "type": "object",
                     "properties": {
@@ -56,6 +59,9 @@
                         "maxrange": {
                             "type": "number",
                             "default": 0
+                        },
+                        "aoe": {
+                            "$ref": "aoe"
                         }
                     }
                 }

@@ -61,28 +61,25 @@
     <span class=attribute>
         <b>Range</b>
         <span>
-            {#if ["self", "touch"].includes(spell.range?.distance)}
-                {sentenceCase(spell.range.distance)}
-            {:else if spell.range?.distance}
-                {spell.range.distance}ft.
+            {#if ["self", "touch"].includes(spell.distance)}
+                {sentenceCase(spell.distance)}
+            {:else if spell.distance}
+                {spell.distance}ft.
             {/if}
         </span>
     </span>
     <span class=attribute>
-        <b>Area</b>
+        <b>Area of effect</b>
         <span>
-            {#each Object.keys(spell.range?.aoe || {}) as shape}
-                {#if shape === "targets"}
-                    {spell.range.aoe.targets}target{spell.range.aoe.targets > 1 ? "s" : ""}
-                {/if}
-                {#if ["radius", "cube", "cone"].includes(shape)}
-                    {spell.range.aoe[shape]} ft. {shape}
-                {/if}
-                {#if ["line", "rectangle", "cylinder"].includes(shape)}
-                    {spell.range.aoe[shape].wide}ft. x
-                    {spell.range.aoe[shape].long}ft. {shape}
-                {/if}
-            {/each}
+            {#if spell.aoe.type === "targets"}
+                {spell.aoe.size} target{spell.aoe.size > 1 ? "s" : ""}
+            {:else if ["radius", "cube", "cone"].includes(spell.aoe.type)}
+                {spell.aoe.size} ft. {spell.aoe.type}
+            {:else if ["line", "rectangle"].includes(spell.aoe.type)}
+                {spell.aoe.size.wide}ft. x {spell.aoe.size.long}ft. {spell.aoe.type}
+            {:else if ["cylinder"].includes(spell.aoe.type)}
+                {spell.aoe.size.long}ft. tall {spell.aoe.type} ({spell.aoe.size.wide}ft. radius)
+            {/if}
         </span>
     </span>
     <span class=attribute>

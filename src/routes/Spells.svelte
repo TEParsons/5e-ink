@@ -26,6 +26,8 @@
             ([cls, stats]) => [cls, character.abilities[stats.spellcasting] || {}]
         )
     )
+
+    $inspect(character.spells)
 </script>
 
 <section id=stats>

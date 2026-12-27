@@ -5,7 +5,6 @@
     import { Card } from "@svelte/einkui/card";
     import { Checkbox } from "@svelte/einkui/checkbox";
     import { Character, linkedCharacters } from "$lib/character";
-    import { ValueScope } from "ajv/dist/compile/codegen";
     import { untrack } from "svelte";
 
     let {

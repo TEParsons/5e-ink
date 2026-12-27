@@ -13,6 +13,7 @@
             "type": "string",
             "default": "first",
             "enum": [
+                "cantrip",
                 "first",
                 "second",
                 "third",
@@ -24,86 +25,23 @@
                 "ninth"
             ]
         },
-        "range": {
-            "type": "object",
-            "properties": {
-                "distance": {
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "type": "string",
-                            "enum": [
-                                "self",
-                                "touch"
-                            ]
-                        }
-                    ]
+        "aoe": {
+            "$ref": "aoe"
+        },
+        "distance": {
+            "oneOf": [
+                {
+                    "type": "number"
                 },
-                "aoe": {
-                    "type": "object",
-                    "properties": {
-                        "targets": {
-                            "oneOf": [
-                                {
-                                    "type": "integer"
-                                },
-                                {
-                                    "type": "string",
-                                    "enum": [
-                                        "visible",
-                                        "audible",
-                                        "range"
-                                    ]
-                                }
-                            ]
-                        },
-                        "radius": {
-                            "type": "number"
-                        },
-                        "cube": {
-                            "type": "number"
-                        },
-                        "cone": {
-                            "type": "number"
-                        },
-                        "cylinder": {
-                            "type": "object",
-                            "properties": {
-                                "wide": {
-                                    "type": "number"
-                                },
-                                "long": {
-                                    "type": "number"
-                                }
-                            }
-                        },
-                        "line": {
-                            "type": "object",
-                            "properties": {
-                                "wide": {
-                                    "type": "number"
-                                },
-                                "long": {
-                                    "type": "number"
-                                }
-                            }
-                        },
-                        "rectangle": {
-                            "type": "object",
-                            "properties": {
-                                "wide": {
-                                    "type": "number"
-                                },
-                                "long": {
-                                    "type": "number"
-                                }
-                            }
-                        }
-                    }
+                {
+                    "type": "string",
+                    "const": "self"
+                },
+                {
+                    "type": "string",
+                    "const": "touch"
                 }
-            }
+            ]
         },
         "time": {
             "type": "object",

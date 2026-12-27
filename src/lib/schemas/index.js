@@ -11,6 +11,7 @@ import WeaponItemSchema from "./items/weapon.schema.json";
 import ArmourItemSchema from "./items/armour.schema.json";
 import ToolItemSchema from "./items/tool.schema.json";
 import ConsumableItemSchema from "./items/consumable.schema.json";
+import AoeSchema from "./concepts/aoe.schema.json";
 
 
 // map item types to their params schemas
@@ -36,7 +37,8 @@ let ajv = new Ajv({
         TraitSchema,
         PoolSchema,
         AdvancementSchema,
-        CharacterSchema
+        CharacterSchema,
+        AoeSchema
     ]
 });
 // extra keyword to let me add notes

@@ -1,0 +1,49 @@
+{
+    "$id": "aoe",
+    "title": "Area Of Effect",
+    "description": "Describes the area of effect for an attack or spell",
+    "type": "object",
+    "properties": {
+        "type": {
+            "type": "string",
+            "enum": [
+                "targets",
+                "radius",
+                "cube",
+                "cone",
+                "cylinder",
+                "line",
+                "rectangle"
+            ]
+        },
+        "size": {
+            "oneOf": [
+                {
+                    "type": "number"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "wide": {
+                            "type": "number"
+                        },
+                        "long": {
+                            "type": "number"
+                        }
+                    }
+                }
+            ]
+        },
+        "requires": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "visible",
+                    "audible"
+                ]
+            },
+            "default": []
+        }
+    }
+}
