@@ -26,6 +26,19 @@
             ([cls, stats]) => [cls, character.abilities[stats.spellcasting] || {}]
         )
     )
+
+    /**
+     * Work out time label
+    */
+    function getTimeLabel(time) {
+        if (time.type === "time") {
+            return Object.entries(time.amount).map(
+                ([unit, value]) => `${value} ${value > 1 ? unit : unit.slice(0, -1)}`
+            ).join(" ")
+        } else {
+            return `${time.amount} ${timeLabels[time.type] || sentenceCase(time.type)}`
+        }
+    }
 </script>
 
 <section id=stats>
@@ -101,7 +114,6 @@
         >
             {#each spells as spell}
                 <ArrayItem>
-                    {@const timeLbl = `${spell.time.amount} ${timeLabels[spell.time.type] || sentenceCase(spell.time.type)}`}
                     <DetailsButton
                         title={spell.name}
                         stretch
@@ -110,7 +122,7 @@
                     >
                         {#snippet label()}
                             <div class=spell-summary>
-                                <span>{spell.name}</span> <span>{spell.time.amount} {timeLabels[spell.time.type] || sentenceCase(spell.time.type)}</span>
+                                <span>{spell.name}</span> <span>{getTimeLabel(spell.time)}</span>
                             </div>
                         {/snippet}
                         

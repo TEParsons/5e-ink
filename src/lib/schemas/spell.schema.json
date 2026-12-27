@@ -52,16 +52,27 @@
                     "enum": [
                         "action",
                         "bonusaction",
-                        "reaction"
+                        "reaction",
+                        "time"
                     ],
                     "default": "action"
                 },
                 "amount": {
-                    "type": "integer",
-                    "default": 1
+                    "oneOf": [
+                        {
+                            "type": "integer",
+                            "default": 1
+                        },
+                        {
+                            "$ref": "time"
+                        }
+                    ]
+                },
+                "ritual": {
+                    "$ref": "time"
                 }
             }
-        }, 
+        },
         "duration": {
             "type": "object",
             "required": ["type"],
@@ -76,18 +87,7 @@
                     ]
                 },
                 "maximum": {
-                    "type": "object",
-                    "properties": {
-                        "rounds": {
-                            "type": "number"
-                        },
-                        "minutes": {
-                            "type": "number"
-                        },
-                        "hours": {
-                            "type": "number"
-                        }
-                    }
+                    "$ref": "time"
                 }
             }
         }, 

@@ -25,6 +25,24 @@
     })
 </script>
 
+{#snippet timeCtrl(time)}
+    <div class=horiz-ctrls>
+        {#each ["seconds", "minutes", "hours", "days"] as key}
+           {#if key in time}
+                <NumberInput 
+                    label={sentenceCase(key)}
+                    bind:value={time[key]}
+                />
+            {:else}
+                <Button 
+                    label="Add {key}"
+                    onclick={evt => time[key] = 0}
+                />
+           {/if}
+        {/each}
+    </div>
+{/snippet}
+
 <Card
     comfy
 >
@@ -136,11 +154,21 @@
         {#if spell.time}
             Casting time
             <div class=horiz-ctrls>
-                <NumberInput 
-                    bind:value={spell.time.amount}
-                />
+                {#if ["action", "bonusaction", "reaction"].includes(spell.time.type)}
+                    <NumberInput 
+                        bind:value={spell.time.amount}
+                    />
+                {/if}
                 <Select
-                    bind:selection={spell.time.type}
+                    bind:selection={
+                        () => spell.time.type,
+                        (value) => {
+                            spell.time.type = value
+                            if (value === "time" && typeof spell.time.amount !== "object") {
+                                spell.time.amount = {}
+                            }
+                        }
+                    }
                 >
                     <Option 
                         value="action"
@@ -150,15 +178,36 @@
                     <Option 
                         value="bonusaction"
                         label="Bonus action"
-                        initial
                     />
                     <Option 
                         value="reaction"
                         label="Reaction"
-                        initial
+                    />
+                    <Option 
+                        value="time"
+                        label="Time"
                     />
                 </Select>
             </div>
+            {#if spell.time.type === "time" && typeof spell.time.amount === "object"}
+                {@render timeCtrl(spell.time.amount)}
+            {/if}
+        {/if}
+        <Checkbox 
+            label="Ritual casting?"
+            bind:checked={
+                () => "ritual" in spell.time,
+                (value) => {
+                    if (value) {
+                        spell.time.ritual = {}
+                    } else {
+                        delete spell.time.ritual
+                    }
+                }
+            }
+        />
+        {#if spell.time.ritual}
+            {@render timeCtrl(spell.time.ritual)}
         {/if}
         <Chips 
             label="Components"

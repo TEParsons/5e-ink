@@ -85,8 +85,21 @@
     <span class=attribute>
         <b>Time</b> 
         <span>
-            {spell.time.amount}
-            {sentenceCase(spell.time.type)}
+            {#if spell.time.type === "time"}
+                {#each Object.entries(spell.time.amount) as [unit, value]}
+                    {value} {(value > 1 ? unit : unit.slice(0, -1))}
+                {/each}
+            {:else}
+                {spell.time.amount}
+                {sentenceCase(spell.time.type)}
+            {/if}
+            {#if spell.time.ritual}
+                (
+                {#each Object.entries(spell.time.ritual) as [unit, value]}
+                    {value} {(value > 1 ? unit : unit.slice(0, -1))}
+                {/each}
+                as ritual)
+            {/if}
         </span>
     </span>
     <span class=attribute>
@@ -99,8 +112,8 @@
             }[spell.duration.type]}
             {#if spell.duration.maximum}
                 , up to
-                {#each Object.keys(spell.duration.maximum) as unit}
-                    {spell.duration.maximum[unit]} {unit.slice(0, -1)}{(spell.duration.maximum > 1 ? "s" : "")}
+                {#each Object.entries(spell.duration.maximum) as [unit, value]}
+                    {value} {(value > 1 ? unit : unit.slice(0, -1))}
                 {/each}
             {/if}
         </span>

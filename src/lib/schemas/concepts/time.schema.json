@@ -1,0 +1,29 @@
+{
+    "$id": "time",
+    "title": "Time",
+    "description": "Denotes an amount of time",
+    "type": "object",
+    "properties": {
+        "seconds": {
+            "type": "number"
+        },
+        "minutes": {
+            "type": "number"
+        },
+        "hours": {
+            "type": "number"
+        },
+        "days": {
+            "type": "number"
+        },
+        "weeks": {
+            "type": "number"
+        },
+        "months": {
+            "type": "number"
+        },
+        "years": {
+            "type": "number"
+        }
+    }
+}
