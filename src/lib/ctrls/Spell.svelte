@@ -61,6 +61,78 @@
                 />
             {/each}
         </Select>
+        Range
+        <div class=horiz-ctrls>
+            <Select
+                bind:selection={
+                    () => !isNaN(Number(spell.distance)) ? 0 : spell.distance,
+                    (value) => spell.distance = value
+                }
+            >
+                <Option 
+                    value=self
+                    label=Self
+                />
+                <Option 
+                    value=touch
+                    label=Touch
+                />
+                <Option 
+                    value=0
+                    label=Number
+                />
+            </Select>
+            {#if !isNaN(Number(spell.distance))}
+                <NumberInput 
+                    bind:value={spell.distance}
+                />ft.
+            {/if}
+        </div>
+        Area of effect
+        <div class=horiz-ctrls>
+            <Select
+                bind:selection={spell.aoe.type}
+            >
+                {#each [
+                    "targets",
+                    "radius",
+                    "cube",
+                    "cone",
+                    "cylinder",
+                    "line",
+                    "rectangle"
+                ] as aoeType}
+                    <Option 
+                        value={aoeType}
+                        label={sentenceCase(aoeType)}
+                    />
+                {/each}
+            </Select>
+            {#if ["targets", "radius", "cube", "cone"].includes(spell.aoe.type)}
+                <NumberInput 
+                    bind:value={spell.aoe.size}
+                />
+                {#if spell.aoe.type === "targets"}
+                    targets
+                {:else}
+                    ft.
+                {/if}
+            {:else if ["line", "rectangle", "cylinder"].includes(spell.aoe.type)}
+                <NumberInput 
+                    bind:value={spell.aoe.size.wide}
+                />ft. 
+                x 
+                <NumberInput 
+                    bind:value={spell.aoe.size.long}
+                />ft.
+            {/if}
+        </div>
+        <Chips 
+            bind:value={spell.aoe.requires}
+            options={["visible", "audible"]}
+            label="Requires target to be..."
+            unique
+        />
         {#if spell.time}
             Casting time
             <div class=horiz-ctrls>
