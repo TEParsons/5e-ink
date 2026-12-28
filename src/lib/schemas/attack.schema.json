@@ -16,6 +16,19 @@
             ],
             "default": "simple"
         },
+        "mastery": {
+            "type": "string",
+            "enum": [
+                "cleave",
+                "graze",
+                "nick",
+                "push",
+                "sap",
+                "slow",
+                "topple",
+                "vex"
+            ]
+        },
         "attackstat": {
             "type": "string",
             "enum": [

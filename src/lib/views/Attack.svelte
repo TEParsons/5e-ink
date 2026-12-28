@@ -11,6 +11,41 @@
         attack
     } = $props();
 
+    let masteries = {
+        "cleave": {
+            "name": "Cleave",
+            "description": "When you hit a creature with a melee attack roll using this weapon, you can make another melee attack with it against a second creature within 5 feet of the first and within your reach. On a hit, the second creature takes the weapon's damage, without your ability modifier unless that modifier is negative. Once per turn."
+        },
+        "graze": {
+            "name": "Graze",
+            "description": "When your attack roll with this weapon misses a creature, it still takes damage equal to the ability modifier you used for the attack. The damage is the same type as the weapon's."
+        },
+        "nick": {
+            "name": "Nick",
+            "description": "The extra attack granted by the Light property can be made as part of the Attack action instead of as a Bonus Action. Once per turn."
+        },
+        "push": {
+            "name": "Push",
+            "description": "When you hit a creature that is Large or smaller with this weapon, you can push it up to 10 feet straight away from you, with no saving throw."
+        },
+        "sap": {
+            "name": "Sap",
+            "description": "When you hit a creature with this weapon, it has Disadvantage on its next attack roll before the start of your next turn."
+        },
+        "slow": {
+            "name": "Slow",
+            "description": "When you hit a creature with this weapon and damage it, you can reduce its Speed by 10 feet until the start of your next turn. Multiple hits do not reduce it further."
+        },
+        "topple": {
+            "name": "Topple",
+            "description": "When you hit a creature with this weapon, you can force it to make a Constitution saving throw (DC 8 + your Proficiency Bonus + the ability modifier used for the attack). On a failure, it has the Prone condition."
+        },
+        "vex": {
+            "name": "Vex",
+            "description": "When you hit a creature with this weapon and damage it, you have Advantage on your next attack roll against that creature before the end of your next turn."
+        }
+    }
+
     let damageStr = $derived.by(() => {
         let totals = {}
         // work out totals from all damage specified
@@ -78,6 +113,9 @@
     <i>Hit:</i> 
     {damageStr}.
 </p>
+{#if attack.mastery}
+    <b>Mastery ({masteries[attack.mastery].name})</b>: {masteries[attack.mastery].description}
+{/if}
 
 <style>
     p {

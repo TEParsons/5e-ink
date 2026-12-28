@@ -48,6 +48,28 @@
                 />
             {/each}
         </Select>
+        {#if attack.mastery}
+            <Select
+                label="Mastery"
+                bind:selection={attack.mastery}
+            >
+                {#each ["cleave", "graze", "nick", "push", "sap", "slow", "topple", "vex"] as mastery}
+                    <Option 
+                        value={mastery}
+                        label={sentenceCase(mastery)}
+                    />
+                {/each}
+                <Option 
+                    value={undefined}
+                    label=None
+                />
+            </Select>
+        {:else}
+            <Button 
+                label="+ Add mastery"
+                onclick={evt => attack.mastery = "cleave"}
+            />
+        {/if}
         <Select
             label="Attack stat"
             bind:selection={attack.attackstat}
